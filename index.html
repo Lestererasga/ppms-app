@@ -1670,7 +1670,7 @@ a.btn,a.btn:hover,a.btn:focus{text-decoration:none}
     </div>
   </div>
   <div id="toastHost" class="toast-host"></div>
-  <script>window.PPMS_HOSTED = Object.freeze({"apiUrl":"https://script.google.com/macros/s/AKfycbzgQI_UCMRFzPixdaV9UJcOYarYSSo3Li1ync-rRffrAjtX0rnvtwAN_dYWmaTqvrTb/exec","api":1,"build":"2026-12-18 02:18 UTC 5d32d24"});</script>
+  <script>window.PPMS_HOSTED = Object.freeze({"apiUrl":"https://script.google.com/macros/s/AKfycbzgQI_UCMRFzPixdaV9UJcOYarYSSo3Li1ync-rRffrAjtX0rnvtwAN_dYWmaTqvrTb/exec","api":1,"build":"2026-12-18 02:40 UTC 54135c6"});</script>
 <script>
 let PPMS_USER = null;
 let PPMS_PLATFORMS = [];
@@ -2169,20 +2169,24 @@ function renderDashboard(stats) {
  */
 let PPMS_DETECTOR = null; // Promise of a BarcodeDetector, or null where the browser can't read barcodes
 // What the live scanner is doing, for the scanner check (?scancheck).
-const PPMS_SCAN_STATS = { formats: '', camera: '', video: '', tries: 0, reads: 0, errors: 0, lastError: '', lastMs: 0, lastCodes: '', waiting: '' };
+const PPMS_SCAN_STATS = { reader: '', camera: '', video: '', tries: 0, reads: 0, errors: 0, lastError: '', lastMs: 0, lastCodes: '', waiting: '' };
 function getBarcodeDetector() {
   if (!PPMS_DETECTOR) PPMS_DETECTOR = makeBarcodeDetector();
   return PPMS_DETECTOR;
 }
 async function makeBarcodeDetector() {
-  if (!window.BarcodeDetector) return null;
-  try {
-    const available = typeof BarcodeDetector.getSupportedFormats === 'function' ? await BarcodeDetector.getSupportedFormats() : null;
-    PPMS_SCAN_STATS.formats = available ? available.join(' ') || 'none' : 'not listed';
-    if (available && !available.length) return null; // the browser has the API but reads no barcode types
-    const formats = available ? PPMS_BARCODE_FORMATS.filter(format => available.includes(format)) : [];
-    return formats.length ? new BarcodeDetector({ formats }) : new BarcodeDetector();
-  } catch (err) { return null; }
+  if (window.BarcodeDetector) {
+    try {
+      const available = typeof BarcodeDetector.getSupportedFormats === 'function' ? await BarcodeDetector.getSupportedFormats() : null;
+      if (!available || available.length) { // an empty list: the browser has the API but reads nothing
+        const formats = available ? PPMS_BARCODE_FORMATS.filter(format => available.includes(format)) : [];
+        PPMS_SCAN_STATS.reader = 'phone · types: ' + (available ? available.join(' ') : 'not listed');
+        return formats.length ? new BarcodeDetector({ formats }) : new BarcodeDetector();
+      }
+    } catch (ignored) {}
+  }
+  PPMS_SCAN_STATS.reader = 'built into PPMS · Code 128 only (this browser has no barcode reader)';
+  return builtinBarcodeReader(); // iPhones and some Android browsers: PPMS reads Code 128 itself
 }
 
 /** Open a photo file: { image, width, height, close() }. */
@@ -2238,6 +2242,216 @@ function codesFromResults(results) {
     if (!seen || seen.area < area) found.set(value, { value: value, format: String(result.format || ''), area: area });
   });
   return Array.from(found.values()).sort((a, b) => b.area - a.area).map(code => ({ value: code.value, format: code.format }));
+}
+
+/* ---------- Built-in barcode reader (Code 128) ----------
+ * iPhones, and some Android browsers, have no BarcodeDetector. Order numbers on Shopee, Lazada and TikTok Shop
+ * labels are Code 128 barcodes, so on those phones PPMS reads Code 128 itself: it looks along many lines across
+ * the picture (rows, and columns for a label turned sideways), turns each line into bar and space widths, and
+ * accepts a code only when its start, stop and check symbols are all right. QR codes need the phone's reader.
+ * BEGIN PPMS_CODE128 (tests/tests.js runs this block on its own)
+ */
+const CODE128_PATTERNS = ('212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 ' +
+  '122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 ' +
+  '212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 ' +
+  '313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 ' +
+  '121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 ' +
+  '121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 ' +
+  '113141 114131 311141 411131 211412 211214 211232 233111').split(' ').map(p => p.split('').map(Number)); // 0–105, then the stop (106; its last bar is checked apart)
+
+/** How far 6 bar/space widths starting at runs[at] are from a pattern (0 = exact), or Infinity. */
+function code128Variance(runs, at, pattern) {
+  let total = 0;
+  for (let k = 0; k < 6; k++) total += runs[at + k];
+  const unit = total / 11;
+  let variance = 0;
+  for (let k = 0; k < 6; k++) {
+    const diff = Math.abs(runs[at + k] - pattern[k] * unit);
+    if (diff > unit * 0.7) return Infinity;
+    variance += diff;
+  }
+  return variance / total;
+}
+function code128Symbol(runs, at, from, to) {
+  let best = -1, bestVariance = 0.25;
+  for (let code = from; code <= to; code++) {
+    const variance = code128Variance(runs, at, CODE128_PATTERNS[code]);
+    if (variance < bestVariance) { bestVariance = variance; best = code; }
+  }
+  return best;
+}
+/** The text of start + data symbols (code sets A, B and C, shifts; FNC codes add nothing). */
+function code128Text(codes) {
+  let set = codes[0] - 103; // 0 = A, 1 = B, 2 = C
+  let text = '';
+  let shift = false;
+  for (let k = 1; k < codes.length; k++) {
+    const code = codes[k];
+    const current = shift ? 1 - set : set;
+    shift = false;
+    if (current === 2) {
+      if (code < 100) text += (code < 10 ? '0' : '') + code;
+      else if (code === 100) set = 1;
+      else if (code === 101) set = 0;
+    } else if (code < 96) {
+      text += String.fromCharCode(current === 1 ? code + 32 : code < 64 ? code + 32 : code - 64);
+    } else if (code === 98) shift = true;
+    else if (code === 99) set = 2;
+    else if (code === 100 && current === 0) set = 1;
+    else if (code === 101 && current === 1) set = 0;
+  }
+  return text.replace(/[\u0000-\u001f\u007f]/g, '');
+}
+/** Find a whole Code 128 symbol sequence in bar/space widths (runs[0] is light, then dark, light, …). */
+function code128FromRuns(runs) {
+  for (let i = 1; i + 25 <= runs.length; i += 2) {
+    const start = code128Symbol(runs, i, 103, 105);
+    if (start < 0) continue;
+    let width = 0;
+    for (let k = 0; k < 6; k++) width += runs[i + k];
+    if (runs[i - 1] < width / 11 * 3) continue; // a light margin comes before the start
+    const codes = [start];
+    let j = i + 6;
+    let stopped = false;
+    while (j + 7 <= runs.length) {
+      let w = 0;
+      for (let k = 0; k < 6; k++) w += runs[j + k];
+      if (w < width * 0.72 || w > width * 1.38) break;
+      const code = code128Symbol(runs, j, 0, 106);
+      if (code < 0 || (code >= 103 && code <= 105)) break;
+      if (code === 106) {
+        const lastBar = runs[j + 6] / (w / 11); // 2 modules
+        stopped = lastBar > 1.1 && lastBar < 3.2;
+        break;
+      }
+      codes.push(code);
+      width = w; // follows a slow change in size across the code (a label at an angle)
+      j += 6;
+    }
+    if (!stopped || codes.length < 3) continue; // start, at least one data symbol, check
+    const check = codes.pop();
+    let sum = codes[0];
+    for (let k = 1; k < codes.length; k++) sum += codes[k] * k;
+    if (sum % 103 !== check) continue;
+    const text = code128Text(codes);
+    if (text) return { text: text, first: i, last: j + 6 };
+  }
+  return null;
+}
+/** Bar/space widths along one line of brightness values, with edges placed between pixels. */
+function code128Runs(line, n, threshold, margin) {
+  const runs = [];
+  let dark = false;
+  let lastEdge = 0;
+  let cross = 0; // where the line last crossed the threshold
+  for (let x = 1; x < n; x++) {
+    const t = threshold(x);
+    const a = line[x - 1] - threshold(x - 1), b = line[x] - t;
+    if ((a < 0) !== (b < 0)) cross = x - 1 + a / (a - b);
+    if (!dark && line[x] < t - margin) { runs.push(cross - lastEdge); lastEdge = cross; dark = true; }
+    else if (dark && line[x] > t + margin) { runs.push(cross - lastEdge); lastEdge = cross; dark = false; }
+  }
+  runs.push(n - lastEdge);
+  return runs;
+}
+const CODE128_SUMS = { sums: new Float64Array(0) };
+/** Read a Code 128 barcode along one line of brightness values: { text, from, to } in pixels, or null.
+ *  The line is not smoothed sideways: at a few pixels per bar, smoothing merges thin bars and spaces. */
+function code128ReadLine(line, n) {
+  if (CODE128_SUMS.sums.length < n + 1) CODE128_SUMS.sums = new Float64Array(n + 1);
+  const s = line, sums = CODE128_SUMS.sums;
+  let min = 255, max = 0;
+  for (let x = 0; x < n; x++) {
+    const v = s[x];
+    sums[x + 1] = sums[x] + v;
+    if (v < min) min = v;
+    if (v > max) max = v;
+  }
+  if (max - min < 32) return null; // no contrast: nothing printed here
+  const half = Math.max(6, Math.min(48, Math.round(n / 32)));
+  const local = x => { const a = Math.max(0, x - half), b = Math.min(n, x + half + 1); return (sums[b] - sums[a]) / (b - a); };
+  const middle = (min + max) / 2;
+  const margin = Math.max(2, (max - min) * 0.04);
+  for (const threshold of [local, () => middle]) {
+    const runs = code128Runs(s, n, threshold, margin);
+    let hit = code128FromRuns(runs);
+    let reversed = false;
+    if (!hit) {
+      const back = runs.slice().reverse();
+      if (back.length % 2 === 0) back.unshift(0); // keep a light width first
+      hit = code128FromRuns(back);
+      if (hit) { reversed = true; runs.splice(0, runs.length, ...back); }
+    }
+    if (!hit) continue;
+    let from = 0;
+    for (let k = 0; k < hit.first; k++) from += runs[k];
+    let to = from;
+    for (let k = hit.first; k <= hit.last; k++) to += runs[k];
+    return reversed ? { text: hit.text, from: n - to, to: n - from } : { text: hit.text, from: from, to: to };
+  }
+  return null;
+}
+/** Every Code 128 barcode in RGBA pixels, as BarcodeDetector would report them, largest first. */
+function code128Scan(data, width, height) {
+  const found = new Map();
+  const line = new Float32Array(Math.max(width, height));
+  const note = (text, x0, x1, y0, y1) => {
+    const box = found.get(text);
+    if (!box) found.set(text, { x0: x0, x1: x1, y0: y0, y1: y1 });
+    else { box.x0 = Math.min(box.x0, x0); box.x1 = Math.max(box.x1, x1); box.y0 = Math.min(box.y0, y0); box.y1 = Math.max(box.y1, y1); }
+  };
+  const lum = i => data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
+  const rows = Math.max(1, Math.min(96, Math.floor(height / 5)));
+  for (let r = 0; r < rows; r++) {
+    const y = Math.min(height - 1, Math.round((r + 0.5) * height / rows));
+    const y0 = Math.max(0, y - 1), y1 = Math.min(height - 1, y + 1);
+    for (let x = 0; x < width; x++) {
+      let sum = 0;
+      for (let yy = y0; yy <= y1; yy++) sum += lum((yy * width + x) * 4);
+      line[x] = sum / (y1 - y0 + 1);
+    }
+    const hit = code128ReadLine(line, width);
+    if (hit) note(hit.text, hit.from, hit.to, y, y);
+  }
+  const columns = Math.max(1, Math.min(48, Math.floor(width / 10)));
+  for (let c = 0; c < columns; c++) {
+    const x = Math.min(width - 1, Math.round((c + 0.5) * width / columns));
+    const x0 = Math.max(0, x - 1), x1 = Math.min(width - 1, x + 1);
+    for (let y = 0; y < height; y++) {
+      let sum = 0;
+      for (let xx = x0; xx <= x1; xx++) sum += lum((y * width + xx) * 4);
+      line[y] = sum / (x1 - x0 + 1);
+    }
+    const hit = code128ReadLine(line, height);
+    if (hit) note(hit.text, x, x, hit.from, hit.to);
+  }
+  return Array.from(found.entries()).map(([text, box]) => ({
+    rawValue: text, format: 'code_128',
+    boundingBox: { x: box.x0, y: box.y0, width: Math.max(1, box.x1 - box.x0), height: Math.max(1, box.y1 - box.y0) }
+  })).sort((a, b) => b.boundingBox.width * b.boundingBox.height - a.boundingBox.width * a.boundingBox.height);
+}
+/* END PPMS_CODE128 */
+
+/** A BarcodeDetector stand-in that reads Code 128 with the code above. */
+function builtinBarcodeReader() {
+  const work = document.createElement('canvas');
+  return {
+    builtin: true,
+    async detect(source) {
+      let canvas = source;
+      if (!(source instanceof HTMLCanvasElement)) {
+        const w = source.videoWidth || source.naturalWidth || source.width, h = source.videoHeight || source.naturalHeight || source.height;
+        if (!w || !h) return [];
+        const scale = Math.min(1, 3000 / Math.max(w, h)); // a full-size photo: plenty of pixels at 3000
+        work.width = Math.round(w * scale);
+        work.height = Math.round(h * scale);
+        work.getContext('2d', { willReadFrequently: true }).drawImage(source, 0, 0, work.width, work.height);
+        canvas = work;
+      }
+      const pixels = canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, canvas.width, canvas.height);
+      return code128Scan(pixels.data, pixels.width, pixels.height);
+    }
+  };
 }
 
 /* Labels often carry several codes (Order ID, tracking number, QR code). PPMS remembers which kind of
@@ -2385,7 +2599,7 @@ async function detectLiveFrame(detector, video) {
   PPMS_SCAN_STATS.video = `${w}×${h}`;
   PPMS_SCAN_STATS.tries++;
   try {
-    canvas.getContext('2d').drawImage(video, Math.round((w - cw) / 2), Math.round((h - ch) / 2), cw, ch, 0, 0, cw, ch);
+    canvas.getContext('2d', { willReadFrequently: true }).drawImage(video, Math.round((w - cw) / 2), Math.round((h - ch) / 2), cw, ch, 0, 0, cw, ch);
     const codes = codesFromResults(await detector.detect(canvas));
     PPMS_SCAN_STATS.lastMs = Math.round(performance.now() - started);
     if (codes.length) {
@@ -2423,7 +2637,7 @@ if (PPMS_SCAN_CHECK) {
     const st = PPMS_SCAN_STATS;
     box.textContent = [
       'Scanner check · ' + (window.PPMS_HOSTED ? 'build ' + window.PPMS_HOSTED.build : 'Google page'),
-      'Reader: ' + (window.BarcodeDetector ? 'yes · types: ' + (st.formats || '…') : 'NO (this browser cannot read barcodes)'),
+      'Reader: ' + (st.reader || '…'),
       'Camera: ' + (st.camera || '…') + ' · frames ' + (st.video || '…'),
       `Tries ${st.tries} · reads ${st.reads} · last try ${st.lastMs} ms · errors ${st.errors}${st.lastError ? ' (' + st.lastError + ')' : ''}`,
       'Waiting for: ' + (st.waiting || '—'),
@@ -3009,7 +3223,7 @@ function updateFastModeAvailability() {
   const card = document.getElementById('fastModeCard');
   if (card) card.classList.toggle('hidden', !fastModeSupported());
   const text = document.getElementById('fastModeText');
-  if (text && liveCameraPossible() && window.BarcodeDetector) text.textContent = 'Point the camera at the label: PPMS beeps when it reads the Order ID. Take the photo, save, next order.';
+  if (text && liveCameraPossible()) text.textContent = 'Point the camera at the label: PPMS beeps when it reads the Order ID. Take the photo, save, next order.';
 }
 function fastKey(platform, orderId) { return platform + '|' + normalizeOrderIdClient(orderId); }
 function fastBlocked() { const s = FAST.check && FAST.check.status; return s === 'exists' || s === 'waiting' || s === 'saved-here'; }
