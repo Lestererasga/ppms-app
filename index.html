@@ -1670,7 +1670,7 @@ a.btn,a.btn:hover,a.btn:focus{text-decoration:none}
     </div>
   </div>
   <div id="toastHost" class="toast-host"></div>
-  <script>window.PPMS_HOSTED = Object.freeze({"apiUrl":"https://script.google.com/macros/s/AKfycbzgQI_UCMRFzPixdaV9UJcOYarYSSo3Li1ync-rRffrAjtX0rnvtwAN_dYWmaTqvrTb/exec","api":1,"build":"2026-12-18 02:05 UTC 5da947e"});</script>
+  <script>window.PPMS_HOSTED = Object.freeze({"apiUrl":"https://script.google.com/macros/s/AKfycbzgQI_UCMRFzPixdaV9UJcOYarYSSo3Li1ync-rRffrAjtX0rnvtwAN_dYWmaTqvrTb/exec","api":1,"build":"2026-12-18 02:18 UTC 5d32d24"});</script>
 <script>
 let PPMS_USER = null;
 let PPMS_PLATFORMS = [];
@@ -2168,6 +2168,8 @@ function renderDashboard(stats) {
  * the live picture several times a second, and photos are taken without leaving PPMS.
  */
 let PPMS_DETECTOR = null; // Promise of a BarcodeDetector, or null where the browser can't read barcodes
+// What the live scanner is doing, for the scanner check (?scancheck).
+const PPMS_SCAN_STATS = { formats: '', camera: '', video: '', tries: 0, reads: 0, errors: 0, lastError: '', lastMs: 0, lastCodes: '', waiting: '' };
 function getBarcodeDetector() {
   if (!PPMS_DETECTOR) PPMS_DETECTOR = makeBarcodeDetector();
   return PPMS_DETECTOR;
@@ -2176,6 +2178,7 @@ async function makeBarcodeDetector() {
   if (!window.BarcodeDetector) return null;
   try {
     const available = typeof BarcodeDetector.getSupportedFormats === 'function' ? await BarcodeDetector.getSupportedFormats() : null;
+    PPMS_SCAN_STATS.formats = available ? available.join(' ') || 'none' : 'not listed';
     if (available && !available.length) return null; // the browser has the API but reads no barcode types
     const formats = available ? PPMS_BARCODE_FORMATS.filter(format => available.includes(format)) : [];
     return formats.length ? new BarcodeDetector({ formats }) : new BarcodeDetector();
@@ -2285,12 +2288,16 @@ async function openRearCamera(video) {
   const stream = await navigator.mediaDevices.getUserMedia({
     video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
   const track = stream.getVideoTracks()[0] || null;
+  video.srcObject = stream;
+  await video.play().catch(() => {});
   try { // keep refocusing as the phone moves, where the camera supports it
     const caps = track && track.getCapabilities ? track.getCapabilities() : {};
     if (caps.focusMode && caps.focusMode.indexOf('continuous') !== -1) await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
-  } catch (ignored) {}
-  video.srcObject = stream;
-  await video.play().catch(() => {});
+    const settings = track && track.getSettings ? track.getSettings() : {};
+    PPMS_SCAN_STATS.camera = `${settings.width || '?'}×${settings.height || '?'}` +
+      ` · focus ${settings.focusMode || '?'} (can: ${(caps.focusMode || []).join(', ') || '?'})` +
+      (caps.zoom ? ` · zoom ${caps.zoom.min}–${caps.zoom.max}` : '') + (caps.torch ? ' · light' : '');
+  } catch (err) { PPMS_SCAN_STATS.camera = 'settings unknown: ' + (err && err.name || err); }
   return { stream: stream, track: track };
 }
 
@@ -2355,6 +2362,76 @@ function makeLivePicker(platform) {
   return picker;
 }
 
+/*
+ * Reading barcodes from the live picture. Each frame is copied to a canvas first (phones read canvases as
+ * reliably as photos). Two tries in three use only the middle of the picture, where the label is aimed, at the
+ * camera's full resolution: a dense label barcode needs every pixel, and a smaller image is read faster.
+ * The third try uses the whole picture, for a label held off-centre or sideways.
+ */
+let PPMS_SCAN_CANVAS = null;
+let PPMS_SCAN_TICK = 0;
+async function detectLiveFrame(detector, video) {
+  const w = video.videoWidth, h = video.videoHeight;
+  if (!detector || !w || !h) return [];
+  const whole = ++PPMS_SCAN_TICK % 3 === 0;
+  const portrait = h > w;
+  const cw = whole ? w : Math.round(w * (portrait ? 0.92 : 0.7));
+  const ch = whole ? h : Math.round(h * (portrait ? 0.42 : 0.7));
+  if (!PPMS_SCAN_CANVAS) PPMS_SCAN_CANVAS = document.createElement('canvas');
+  const canvas = PPMS_SCAN_CANVAS;
+  if (canvas.width !== cw) canvas.width = cw;
+  if (canvas.height !== ch) canvas.height = ch;
+  const started = performance.now();
+  PPMS_SCAN_STATS.video = `${w}×${h}`;
+  PPMS_SCAN_STATS.tries++;
+  try {
+    canvas.getContext('2d').drawImage(video, Math.round((w - cw) / 2), Math.round((h - ch) / 2), cw, ch, 0, 0, cw, ch);
+    const codes = codesFromResults(await detector.detect(canvas));
+    PPMS_SCAN_STATS.lastMs = Math.round(performance.now() - started);
+    if (codes.length) {
+      PPMS_SCAN_STATS.reads++;
+      PPMS_SCAN_STATS.lastCodes = codes.map(code => `${code.value} (${code.format}, ${whole ? 'whole' : 'middle'})`).join(', ');
+    }
+    return codes;
+  } catch (err) {
+    PPMS_SCAN_STATS.errors++;
+    PPMS_SCAN_STATS.lastError = String(err && (err.name + ': ' + err.message) || err);
+    return [];
+  }
+}
+
+/* Scanner check: open the hosted page with ?scancheck once, and fast mode and the live scanner show what the
+   camera and the barcode reader are doing (for a screenshot when a phone doesn't read labels). */
+const PPMS_SCAN_CHECK = (function () {
+  try {
+    if (/[?&#]scancheck\b/.test(location.search + location.hash)) sessionStorage.setItem('ppms.scancheck', '1');
+    return sessionStorage.getItem('ppms.scancheck') === '1';
+  } catch (err) { return false; }
+})();
+if (PPMS_SCAN_CHECK) {
+  setInterval(() => {
+    let box = document.getElementById('ppmsScanCheck');
+    const show = (typeof FAST !== 'undefined' && FAST.open) || !!FORM_SCAN.stream;
+    if (!show) { if (box) box.remove(); return; }
+    if (!box) {
+      box = document.createElement('pre');
+      box.id = 'ppmsScanCheck';
+      box.style.cssText = 'position:fixed;left:6px;right:6px;top:calc(56px + env(safe-area-inset-top));z-index:2147483647;margin:0;padding:6px 8px;' +
+        'background:rgba(0,0,0,.72);color:#fff;font:11px/1.35 ui-monospace,monospace;white-space:pre-wrap;border-radius:8px;pointer-events:none';
+      document.body.appendChild(box);
+    }
+    const st = PPMS_SCAN_STATS;
+    box.textContent = [
+      'Scanner check · ' + (window.PPMS_HOSTED ? 'build ' + window.PPMS_HOSTED.build : 'Google page'),
+      'Reader: ' + (window.BarcodeDetector ? 'yes · types: ' + (st.formats || '…') : 'NO (this browser cannot read barcodes)'),
+      'Camera: ' + (st.camera || '…') + ' · frames ' + (st.video || '…'),
+      `Tries ${st.tries} · reads ${st.reads} · last try ${st.lastMs} ms · errors ${st.errors}${st.lastError ? ' (' + st.lastError + ')' : ''}`,
+      'Waiting for: ' + (st.waiting || '—'),
+      'Last read: ' + (st.lastCodes || '—')
+    ].join('\n');
+  }, 500);
+}
+
 /* ---------- Upload form: the camera button next to Order ID ----------
  * On the hosted page it opens a live scanner: point the camera at the label, it beeps. Inside Google's
  * page, or when the camera can't start, it opens the camera app and reads the barcode from the photo. */
@@ -2408,8 +2485,7 @@ async function startLiveFormScan() {
   const loop = async () => {
     if (FORM_SCAN.stream !== stream) return;
     if (!document.hidden && video.readyState >= 2) {
-      let codes = [];
-      try { codes = codesFromResults(await detector.detect(video)); } catch (ignored) {}
+      const codes = await detectLiveFrame(detector, video);
       if (FORM_SCAN.stream !== stream) return;
       const pick = FORM_SCAN.picker(codes);
       if (pick) { onLiveFormPick(pick); return; }
@@ -3029,9 +3105,13 @@ function fastDetectLoop() {
   if (!FAST.open || !FAST.live) return;
   const next = () => { clearTimeout(FAST.detectTimer); if (FAST.open && FAST.live) FAST.detectTimer = setTimeout(fastDetectLoop, 150); };
   const video = document.getElementById('fcVideo');
-  const wanted = !FAST.orderId && (FAST.state === 'scan' || FAST.state === 'need-id') && !!FAST.platform && Date.now() >= FAST.quietUntil;
-  if (!wanted || !FAST.detector || !FAST.stream || FAST.saving || FAST.busy || FAST.shooting || document.hidden || video.readyState < 2 || isFastTyping()) return next();
-  FAST.detector.detect(video).then(results => onFastLiveCodes(codesFromResults(results))).catch(() => {}).then(next);
+  const waiting = FAST.orderId ? 'order number already in' : !(FAST.state === 'scan' || FAST.state === 'need-id') ? 'state ' + FAST.state
+    : !FAST.platform ? 'platform' : Date.now() < FAST.quietUntil ? 'short pause' : !FAST.detector ? 'barcode reader' : !FAST.stream ? 'camera'
+    : FAST.saving || FAST.busy || FAST.shooting ? 'save or photo in progress' : document.hidden ? 'page in front' : video.readyState < 2 ? 'camera picture'
+    : isFastTyping() ? 'typing closed' : '';
+  PPMS_SCAN_STATS.waiting = waiting;
+  if (waiting) return next();
+  detectLiveFrame(FAST.detector, video).then(onFastLiveCodes).catch(() => {}).then(next);
 }
 
 function onFastLiveCodes(codes) {
