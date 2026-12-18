@@ -290,6 +290,7 @@ tbody tr:hover td{background:#fbfcfe}
 .optional-media[open]>summary{border-bottom:1px solid #e9edf4;background:#f7f9ff}
 .optional-media[open] .optional-summary-action{background:#e7f5ed;color:#16734a}
 .optional-media-grid{padding:13px}
+.optional-media-grid .video-card{grid-column:1/-1} /* photos 2-5 fill two rows; the video gets its own */
 .mobile-entry-hint{display:none}
 
 @media(max-width:700px){
@@ -1234,7 +1235,22 @@ body.fast-capture-open .toast-host{top:calc(70px + env(safe-area-inset-top));bot
 .fc-shutter span{width:60px;height:60px;border-radius:50%;background:#fff}
 .fc-shutter:active:not(:disabled){transform:scale(.94)}
 .fc-shutter:disabled{opacity:.28}
-.fc-review{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px}
+.fc-review{display:flex;gap:8px}
+.fc-review .btn{flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px}
+.fc-review .fc-save{flex:1.25 1 0}
+/* Photo | Video switch, the red record button, and the video in the strip of photos */
+.fc-mode{display:flex;gap:4px;width:max-content;margin:0 auto;padding:3px;border-radius:999px;background:rgba(255,255,255,.1)}
+.fc-mode button{min-height:36px;min-width:86px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#cfd6e4;font-size:14px;font-weight:800}
+.fc-mode button[aria-pressed="true"]{background:#fff;color:#111827}
+.fc-mode button:disabled:not([aria-pressed="true"]){opacity:.45}
+.fc-shutter.is-video span{background:#ef4444}
+.fc-shutter.is-recording{border-color:#ef4444}
+.fc-shutter.is-recording span{width:30px;height:30px;border-radius:7px;background:#ef4444;animation:fcRecPulse 1.2s ease-in-out infinite}
+.fc-status.tone-rec #fcTitle::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:#ef4444;vertical-align:1px;animation:fcRecPulse 1.2s ease-in-out infinite}
+@keyframes fcRecPulse{50%{opacity:.5}}
+.fc-thumb-video{position:relative;display:inline-grid;place-items:end center;flex:0 0 auto;width:44px;height:44px;overflow:hidden;border:2px solid #ef4444;border-radius:8px;background:#111827}
+.fc-thumbs .fc-thumb-video img{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0}
+.fc-thumb-video i{position:relative;margin-bottom:2px;padding:0 3px;border-radius:4px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;font-style:normal;font-weight:800;line-height:14px}
 .fc-review .btn,.fc-dup .btn,.fc-type .btn{min-height:50px;border-radius:12px;font-size:15px;font-weight:800}
 .fc-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.14)}
 .fc-ghost:disabled{opacity:.4}
@@ -1496,7 +1512,7 @@ a.btn,a.btn:hover,a.btn:focus{text-decoration:none}
         </div>
         <div id="hostedAppNotice" class="hosted-notice hidden" role="note"></div>
         <div class="panel form-panel">
-          <form id="uploadForm" onsubmit="submitPackage(event)"><input type="hidden" name="sessionToken" id="uploadSessionToken" value=""><input type="hidden" name="videoDuration" id="videoDuration" value=""><input type="file" class="hidden" name="primaryPhotoThumb" id="primaryPhotoThumb" tabindex="-1" aria-hidden="true"><input type="file" class="hidden" name="photo2Thumb" id="photo2Thumb" tabindex="-1" aria-hidden="true"><input type="file" class="hidden" name="photo3Thumb" id="photo3Thumb" tabindex="-1" aria-hidden="true">
+          <form id="uploadForm" onsubmit="submitPackage(event)"><input type="hidden" name="sessionToken" id="uploadSessionToken" value=""><input type="hidden" name="videoDuration" id="videoDuration" value=""><input type="file" class="hidden" name="primaryPhotoThumb" id="primaryPhotoThumb" tabindex="-1" aria-hidden="true"><input type="file" class="hidden" name="photo2Thumb" id="photo2Thumb" tabindex="-1" aria-hidden="true"><input type="file" class="hidden" name="photo3Thumb" id="photo3Thumb" tabindex="-1" aria-hidden="true"><input type="file" class="hidden" name="photo4Thumb" id="photo4Thumb" tabindex="-1" aria-hidden="true"><input type="file" class="hidden" name="photo5Thumb" id="photo5Thumb" tabindex="-1" aria-hidden="true">
             <div class="form-section-heading"><div class="form-section-number">01</div><div><h3>Order information</h3><p>Select the sales channel and identify the order.</p></div></div>
             <div class="form-grid">
               <div class="field field-platform"><label id="platformLabel">E-commerce platform <em>*</em></label><select id="platform" name="platform" aria-hidden="true" tabindex="-1"><option value="">Select platform</option><option>Shopee</option><option>Lazada</option><option>TikTok Shop</option><option>Website</option></select><div class="platform-quick-picks" role="group" aria-labelledby="platformLabel"><button type="button" class="platform-pick brand-shopee" data-platform="Shopee" aria-pressed="false" onclick="setPlatform('Shopee')">Shopee</button><button type="button" class="platform-pick brand-lazada" data-platform="Lazada" aria-pressed="false" onclick="setPlatform('Lazada')">Lazada</button><button type="button" class="platform-pick brand-tiktok" data-platform="TikTok Shop" aria-pressed="false" onclick="setPlatform('TikTok Shop')">TikTok Shop</button><button type="button" class="platform-pick brand-website" data-platform="Website" aria-pressed="false" onclick="setPlatform('Website')">Website</button></div></div>
@@ -1527,8 +1543,20 @@ a.btn,a.btn:hover,a.btn:focus{text-decoration:none}
                 <input class="file-input" type="file" id="photo3" name="photo3" accept="image/jpeg,image/png" capture="environment" onchange="previewFile(this,'photo3Preview')">
                 <div class="preview-box" id="photo3Preview"></div>
               </div>
+              <div class="media-card">
+                <div class="media-card-top"><div><strong><span class="media-index">04</span> Additional photo</strong><small>Optional supporting angle</small></div><span class="tag">Optional</span></div>
+                <label class="file-drop" for="photo4"><span class="file-icon"><svg><use href="#i-photo"/></svg></span><b>Add another photo</b><small>JPG or PNG · Optional</small></label>
+                <input class="file-input" type="file" id="photo4" name="photo4" accept="image/jpeg,image/png" capture="environment" onchange="previewFile(this,'photo4Preview')">
+                <div class="preview-box" id="photo4Preview"></div>
+              </div>
+              <div class="media-card">
+                <div class="media-card-top"><div><strong><span class="media-index">05</span> Additional photo</strong><small>Optional supporting angle</small></div><span class="tag">Optional</span></div>
+                <label class="file-drop" for="photo5"><span class="file-icon"><svg><use href="#i-photo"/></svg></span><b>Add another photo</b><small>JPG or PNG · Optional</small></label>
+                <input class="file-input" type="file" id="photo5" name="photo5" accept="image/jpeg,image/png" capture="environment" onchange="previewFile(this,'photo5Preview')">
+                <div class="preview-box" id="photo5Preview"></div>
+              </div>
               <div class="media-card video-card">
-                <div class="media-card-top"><div><strong><span class="media-index">04</span> Product video</strong><small>Optional product documentation</small></div><span class="tag">Optional</span></div>
+                <div class="media-card-top"><div><strong><span class="media-index">06</span> Product video</strong><small>Optional product documentation</small></div><span class="tag">Optional</span></div>
                 <label class="file-drop" for="productVideo"><span class="file-icon"><svg><use href="#i-video"/></svg></span><b>Choose a short video</b><small>MP4 or MOV · Up to 30 seconds · Max 20 MB</small></label>
                 <input class="file-input" type="file" id="productVideo" name="productVideo" accept="video/mp4,video/quicktime" onchange="previewVideo(this,'videoPreview')">
                 <div class="preview-box" id="videoPreview"></div>
@@ -1630,6 +1658,7 @@ a.btn,a.btn:hover,a.btn:focus{text-decoration:none}
   </div>
   <div id="fastCapture" class="fast-capture hidden" role="dialog" aria-modal="true" aria-labelledby="fcTitle" style="--fc-autosave:2500ms">
     <input type="file" id="fcCameraInput" class="hidden" accept="image/jpeg,image/png" capture="environment" tabindex="-1" aria-hidden="true" onchange="onFastCameraFile(this)">
+    <input type="file" id="fcVideoInput" class="hidden" accept="video/*" capture="environment" tabindex="-1" aria-hidden="true" onchange="onFastVideoFile(this)">
     <div class="fc-stage">
       <video id="fcVideo" autoplay muted playsinline></video>
       <div class="fc-guide" aria-hidden="true"><span></span></div>
@@ -1652,6 +1681,10 @@ a.btn,a.btn:hover,a.btn:focus{text-decoration:none}
         <button type="submit" class="btn btn-primary">OK</button>
         <button type="button" class="btn fc-ghost" onclick="cancelFastTyping()">Cancel</button>
       </form>
+      <div id="fcMode" class="fc-mode hidden" role="group" aria-label="Photo or video">
+        <button type="button" data-mode="photo" onclick="setFastMode('photo')" aria-pressed="true">Photo</button>
+        <button type="button" id="fcModeVideo" data-mode="video" onclick="setFastMode('video')" aria-pressed="false">Video</button>
+      </div>
       <div id="fcControls" class="fc-controls">
         <button type="button" id="fcLeftBtn" class="fc-side" onclick="fastLeftAction()">Type order number</button>
         <button type="button" id="fcShutter" class="fc-shutter" onclick="fastShutter()" aria-label="Take the package photo with the camera" disabled><span></span></button>
@@ -1659,8 +1692,9 @@ a.btn,a.btn:hover,a.btn:focus{text-decoration:none}
       </div>
       <div id="fcAlt" class="fc-alt hidden"></div>
       <div id="fcReview" class="fc-review hidden">
-        <button type="button" class="btn fc-ghost" onclick="retakeFastPhoto()">Retake</button>
-        <button type="button" id="fcMoreBtn" class="btn fc-ghost" onclick="addFastPhoto()">+ Photo</button>
+        <button type="button" id="fcRetakeBtn" class="btn fc-ghost" onclick="retakeFastPhoto()">Retake</button>
+        <button type="button" id="fcMoreBtn" class="btn fc-ghost" onclick="addFastPhoto()">+&nbsp;Photo</button>
+        <button type="button" id="fcVideoBtn" class="btn fc-ghost" onclick="addFastVideo()">+&nbsp;Video</button>
         <button type="button" id="fcSaveBtn" class="btn btn-primary fc-save" onclick="fastSaveNow()"><i aria-hidden="true"></i><span id="fcSaveLabel">Save</span></button>
       </div>
       <div id="fcDup" class="fc-dup hidden">
@@ -1670,7 +1704,7 @@ a.btn,a.btn:hover,a.btn:focus{text-decoration:none}
     </div>
   </div>
   <div id="toastHost" class="toast-host"></div>
-  <script>window.PPMS_HOSTED = Object.freeze({"apiUrl":"https://script.google.com/macros/s/AKfycbwIgmKnEBVebh2EAv19Ai1fv5XA7WWg9X72YHg-ZvNV_1P0Bjz8v_GlZ7AnS1p8Kuo4xQ/exec","api":1,"build":"2026-12-18 03:25 UTC 5633ad5"});</script>
+  <script>window.PPMS_HOSTED = Object.freeze({"apiUrl":"https://script.google.com/macros/s/AKfycbwIgmKnEBVebh2EAv19Ai1fv5XA7WWg9X72YHg-ZvNV_1P0Bjz8v_GlZ7AnS1p8Kuo4xQ/exec","api":1,"build":"2026-12-18 03:58 UTC 1c29cb5"});</script>
 <script>
 let PPMS_USER = null;
 let PPMS_PLATFORMS = [];
@@ -1698,7 +1732,10 @@ let PPMS_PHOTO_VIEW = {}; // mediaId -> { url, full }
 let PPMS_VIEWER_RETURN_FOCUS = null;
 // Upload queue (see "Upload queue" below): uploads wait on this device until PPMS confirms them.
 const PPMS_QUEUE_DB_NAME = 'ppms-upload-queue';
-const PPMS_UPLOAD_FILE_FIELDS = ['primaryPhoto', 'primaryPhotoThumb', 'photo2', 'photo2Thumb', 'photo3', 'photo3Thumb', 'productVideo'];
+const PPMS_UPLOAD_FILE_FIELDS = ['primaryPhoto', 'primaryPhotoThumb', 'photo2', 'photo2Thumb', 'photo3', 'photo3Thumb',
+  'photo4', 'photo4Thumb', 'photo5', 'photo5Thumb', 'productVideo'];
+// The photo fields, in slot order: up to 5 photos per package (PPMS_CONFIG.MAX_PHOTOS on the server).
+const PPMS_PHOTO_FIELDS = ['primaryPhoto', 'photo2', 'photo3', 'photo4', 'photo5'];
 const PPMS_UPLOAD_WATCHDOG_MS = 4 * 60 * 1000; // no answer by then: retry later (a retry can't duplicate)
 const PPMS_STALE_SENDING_MS = PPMS_UPLOAD_WATCHDOG_MS + 30 * 1000;
 let PPMS_QUEUE_DB = null;
@@ -1710,14 +1747,16 @@ let PPMS_QUEUE_RUNNING = false;
 let PPMS_QUEUE_EXPANDED = false; // the panel lists the first 3 uploads until "Show all" is tapped
 // Fast mode (see "Fast mode" below): one photo → Order ID read from the label → saved, then the next order.
 const FAST_AUTOSAVE_MS = 2500;
-const FAST_MAX_PHOTOS = 3;
-const FAST_PHOTO_FIELDS = ['primaryPhoto', 'photo2', 'photo3'];
+const FAST_MAX_PHOTOS = PPMS_PHOTO_FIELDS.length;
+const FAST_PHOTO_FIELDS = PPMS_PHOTO_FIELDS;
 const FAST = { open: false, state: 'scan', detector: null, platform: '', orderId: '', check: null, checkSeq: 0, photos: [], codes: [], choices: null,
   choiceHint: '', orderCode: null, busy: '', captureFor: '', altHtml: '', countdown: null, waitTimer: null, counting: false, waitingCheck: false,
   saving: false, saved: 0, savedKeys: new Set(), lastSaved: null, wakeLock: null, audio: null, keys: '', keyAt: 0, note: null, autoSave: false,
   // Live camera (hosted page only): live = this session uses it; stream/track = the camera while it runs.
   live: false, stream: null, track: null, torch: false, imageCapture: null, startingCamera: null, shooting: false, detectTimer: null,
-  picker: null, quietUntil: 0, ignoreKey: '', ignoreUntil: 0 };
+  picker: null, quietUntil: 0, ignoreKey: '', ignoreUntil: 0,
+  // Video (optional, one per package): mode = the Photo | Video switch; video = the recorded clip; recording = while it records.
+  mode: 'photo', video: null, recording: null, lastWasVideo: false };
 const PPMS_BARCODE_FORMATS = ['code_128','code_39','ean_13','ean_8','upc_a','upc_e','itf','qr_code','codabar'];
 // Brand colours per sales channel (classes in Styles.html).
 const PPMS_PLATFORM_BRANDS = { 'Shopee': 'shopee', 'Lazada': 'lazada', 'TikTok Shop': 'tiktok', 'Website': 'website' };
@@ -2813,7 +2852,7 @@ function revokePreviewUrl(targetId) {
 
 function clearOrderId() { document.getElementById('orderId').value = ''; document.getElementById('orderId').focus(); }
 function resetPreviews() {
-  ['primaryPreview','photo2Preview','photo3Preview','videoPreview'].forEach(id => {
+  ['primaryPreview','photo2Preview','photo3Preview','photo4Preview','photo5Preview','videoPreview'].forEach(id => {
     revokePreviewUrl(id);
     document.getElementById(id).innerHTML = '';
   });
@@ -3083,7 +3122,7 @@ async function submitPackage(event) {
   button.textContent = 'Preparing media…';
   result.className = 'inline-result hidden';
   try {
-    for (const id of ['primaryPhoto','photo2','photo3']) {
+    for (const id of PPMS_PHOTO_FIELDS) {
       const input = document.getElementById(id);
       if (input.files && input.files[0]) await replaceInputFile(input, photoStampFor(orderId, platform));
       await prepareThumbnailInput(input, document.getElementById(id + 'Thumb'));
@@ -3107,7 +3146,7 @@ async function submitPackage(event) {
     platform: platform,
     orderId: orderId,
     videoDuration: document.getElementById('videoDuration').value || '',
-    photoCount: ['primaryPhoto', 'photo2', 'photo3'].filter(name => files[name]).length,
+    photoCount: PPMS_PHOTO_FIELDS.filter(name => files[name]).length,
     hasVideo: !!files.productVideo,
     createdAt: Date.now(), attempts: 0, status: 'waiting', lastError: '', nextTryAt: 0, lastTriedAt: 0
   };
@@ -3297,6 +3336,7 @@ async function startFastCameraNow() {
 }
 
 function stopFastCamera() {
+  if (FAST.recording) stopFastRecording('hidden');
   stopCameraStream(FAST.stream, document.getElementById('fcVideo'));
   FAST.stream = null;
   FAST.track = null;
@@ -3426,8 +3466,10 @@ function openFastCamera(purpose) {
   input.click();
 }
 function fastShutter() {
+  if (FAST.recording) { stopFastRecording('tap'); return; }
   if (!FAST.open || FAST.saving || FAST.busy || FAST.shooting || (FAST.state !== 'scan' && FAST.state !== 'photo')) return;
   if (!FAST.platform) { FAST.note = { tone: 'warn', text: 'Choose the platform for this order first.' }; renderFast(); return; }
+  if (fastVideoMode()) { if (!fastBlocked() && !FAST.video) startFastVideo(); return; }
   if (fastBlocked() || FAST.photos.length >= FAST_MAX_PHOTOS) return;
   if (fastLiveOn()) { takeLivePhoto(); return; }
   openFastCamera('package');
@@ -3474,6 +3516,7 @@ async function onFastCameraFile(input) {
 function addFastPhotoCanvas(canvas, takenAt, codes, flash) {
   if (FAST.photos.length >= FAST_MAX_PHOTOS) { renderFast(); return; }
   FAST.photos.push({ canvas: canvas, takenAt: takenAt, thumb: fastThumbUrl(canvas) });
+  FAST.lastWasVideo = false;
   if (flash) fastFlash();
   if (FAST.orderId) {
     FAST.state = 'review';
@@ -3537,7 +3580,7 @@ function cancelFastChoice() {
 }
 /** The Order ID for these photos is wrong: pick another code from the photo, scan or type it. */
 function fastChangeId() {
-  if (!FAST.open || FAST.saving || FAST.busy || !FAST.photos.length) return;
+  if (!FAST.open || FAST.saving || FAST.busy || FAST.recording || !(FAST.photos.length || FAST.video)) return;
   stopFastCountdown();
   // The live camera must not read the same wrong code again at once.
   FAST.ignoreKey = normalizeOrderIdClient(FAST.orderId);
@@ -3562,8 +3605,8 @@ function fastChangeId() {
 /** A scanned, typed or photographed Order ID. */
 function acceptFastOrder(value, source, code) {
   value = String(value || '').trim();
-  if (!FAST.open || !value || FAST.saving || FAST.busy) return;
-  if (FAST.orderId && FAST.photos.length) return; // these photos already belong to an order (Change number first)
+  if (!FAST.open || !value || FAST.saving || FAST.busy || FAST.recording) return;
+  if (FAST.orderId && (FAST.photos.length || FAST.video)) return; // these photos already belong to an order (Change number first)
   if (value.length > 120) { FAST.note = { tone: 'bad', text: 'That code is too long to be an Order ID. Scan the order barcode.' }; renderFast(); return; }
   FAST.orderId = value;
   FAST.orderCode = source === 'photo' || source === 'camera' ? (code || null) : null; // remembered when saved
@@ -3646,7 +3689,7 @@ function toggleFastAutoSave() {
 }
 /** The Save button. */
 function fastSaveNow() {
-  if (!FAST.open || FAST.saving || FAST.busy || !FAST.photos.length || !FAST.orderId) return;
+  if (!FAST.open || FAST.saving || FAST.busy || FAST.recording || !FAST.photos.length || !FAST.orderId) return;
   stopFastCountdown();
   fastSaveWhenChecked();
 }
@@ -3693,8 +3736,19 @@ function stopFastCountdown() {
 }
 
 function retakeFastPhoto() {
-  if (FAST.saving || FAST.busy) return;
+  if (FAST.saving || FAST.busy || FAST.recording) return;
   stopFastCountdown();
+  if (FAST.video && FAST.lastWasVideo) { // "Redo video"
+    FAST.video = null;
+    FAST.lastWasVideo = false;
+    FAST.mode = 'video';
+    FAST.state = 'photo';
+    FAST.note = null;
+    hideFastTyping();
+    renderFast();
+    if (!fastRecordsInPage()) openFastVideoInput();
+    return;
+  }
   FAST.photos.pop();
   FAST.note = null;
   if (!FAST.orderId) { FAST.codes = []; FAST.choices = null; }
@@ -3711,8 +3765,218 @@ function addFastPhoto() {
   renderFast();
   if (!fastLiveOn()) fastShutter();
 }
+/* ---------- Fast mode video (optional, one per package) ----------
+   The Photo | Video switch beside the shutter, once the order number is in (or + Video after a photo).
+   With the live camera (hosted page) PPMS records the clip itself: no sound, about 2.5 Mbit/s, so even
+   30 seconds stays near 9 MB. Otherwise the phone's camera app records it and PPMS checks its size and
+   length. One photo is still required: the video goes with the photos, never instead of them. */
+const FAST_VIDEO_MAX_SECONDS = 30;                 // PPMS_CONFIG.MAX_VIDEO_SECONDS
+const FAST_VIDEO_MAX_BYTES = 20 * 1024 * 1024;     // PPMS_CONFIG.MAX_VIDEO_BYTES
+const FAST_VIDEO_STOP_BYTES = 17 * 1024 * 1024;    // stop recording here: the last second still has to fit
+const FAST_VIDEO_BITRATE = 2500000;
+const FAST_VIDEO_RECORD_TYPES = ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+const FAST_VIDEO_SAVE_TYPES = ['video/mp4', 'video/quicktime', 'video/webm']; // PPMS_CONFIG.ALLOWED_VIDEO_MIME_TYPES
+
+function fastVideoMode() { return FAST.mode === 'video' && FAST.state === 'photo' && !!FAST.orderId; }
+/** The first recording format this browser offers, or '' (then the camera app records the video). */
+function fastRecordType() {
+  if (!window.MediaRecorder || typeof MediaRecorder.isTypeSupported !== 'function') return '';
+  return FAST_VIDEO_RECORD_TYPES.find(type => { try { return MediaRecorder.isTypeSupported(type); } catch (err) { return false; } }) || '';
+}
+/** PPMS records the video itself in a live-camera session (even while the camera restarts); otherwise the camera app does. */
+function fastRecordsInPage() { return FAST.live && !!fastRecordType(); }
+function fastClock(seconds) {
+  const s = Math.max(0, Math.floor(Number(seconds) || 0));
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+function fastVideoType(file) {
+  const type = String(file.type || '').split(';')[0].trim().toLowerCase();
+  if (type) return type;
+  const name = String(file.name || '').toLowerCase();
+  return /\.mov$/.test(name) ? 'video/quicktime' : /\.webm$/.test(name) ? 'video/webm' : /\.mp4$/.test(name) ? 'video/mp4' : '';
+}
+function fastVideoExtension(type) { return type === 'video/webm' ? 'webm' : type === 'video/quicktime' ? 'mov' : 'mp4'; }
+
+function setFastMode(mode) {
+  if (FAST.recording || FAST.saving || FAST.busy) return;
+  FAST.mode = mode === 'video' && !FAST.video ? 'video' : 'photo';
+  FAST.note = null;
+  renderFast();
+}
+/** + Video after a photo. */
+function addFastVideo() {
+  if (FAST.saving || FAST.busy || FAST.recording || FAST.video || !FAST.orderId) return;
+  stopFastCountdown();
+  FAST.mode = 'video';
+  FAST.state = 'photo';
+  FAST.note = null;
+  renderFast();
+  if (!fastRecordsInPage()) openFastVideoInput(); // straight to the camera app, like + Photo
+}
+function startFastVideo() {
+  if (!fastRecordsInPage()) { openFastVideoInput(); return; }
+  if (!FAST.stream) { // the live camera is starting again (PPMS was in the background, or another app had it)
+    FAST.note = { tone: 'info', text: 'The camera is starting again. Tap the red button in a moment.' };
+    renderFast();
+    if (document.visibilityState === 'visible') startFastCamera().then(ok => { if (ok) fastDetectLoop(); });
+    return;
+  }
+  startFastRecording(fastRecordType());
+}
+function openFastVideoInput() {
+  if (!FAST.open || FAST.saving || FAST.busy) return;
+  const input = document.getElementById('fcVideoInput');
+  input.value = '';
+  input.click();
+}
+
+function startFastRecording(type) {
+  if (!FAST.stream) return;
+  let recorder;
+  try { recorder = new MediaRecorder(FAST.stream, { mimeType: type, videoBitsPerSecond: FAST_VIDEO_BITRATE }); }
+  catch (err) {
+    try { recorder = new MediaRecorder(FAST.stream, { videoBitsPerSecond: FAST_VIDEO_BITRATE }); }
+    catch (err2) { FAST.note = { tone: 'bad', text: 'This phone could not start recording. Take photos instead, or record with the camera app.' }; renderFast(); return; }
+  }
+  const rec = { recorder: recorder, chunks: [], bytes: 0, startedAt: Date.now(), duration: 0, thumb: '', stopReason: '', discard: false, finished: false, timer: null };
+  try {
+    const video = document.getElementById('fcVideo');
+    const frame = document.createElement('canvas');
+    frame.width = video.videoWidth; frame.height = video.videoHeight;
+    frame.getContext('2d').drawImage(video, 0, 0);
+    rec.thumb = fastThumbUrl(frame);
+  } catch (ignored) {}
+  recorder.ondataavailable = event => {
+    if (!event.data || !event.data.size) return;
+    rec.chunks.push(event.data);
+    rec.bytes += event.data.size;
+    if (rec.bytes >= FAST_VIDEO_STOP_BYTES) stopFastRecording('size');
+  };
+  recorder.onstop = () => finishFastRecording(rec);
+  try { recorder.start(1000); }
+  catch (err) { FAST.note = { tone: 'bad', text: 'This phone could not start recording. Take photos instead, or record with the camera app.' }; renderFast(); return; }
+  FAST.recording = rec;
+  stopFastCountdown();
+  rec.timer = setInterval(() => {
+    if ((Date.now() - rec.startedAt) / 1000 >= FAST_VIDEO_MAX_SECONDS) stopFastRecording('time');
+    else renderFastRecordingClock();
+  }, 250);
+  fastBeep(988, 60);
+  if (navigator.vibrate) navigator.vibrate(20);
+  renderFast();
+}
+function stopFastRecording(reason) {
+  const rec = FAST.recording;
+  if (!rec || rec.stopReason) return;
+  rec.stopReason = reason || 'tap';
+  rec.duration = Math.min(FAST_VIDEO_MAX_SECONDS, (Date.now() - rec.startedAt) / 1000);
+  clearInterval(rec.timer);
+  try { if (rec.recorder.state !== 'inactive') rec.recorder.stop(); else finishFastRecording(rec); }
+  catch (ignored) { finishFastRecording(rec); }
+  renderFast();
+}
+/** Closing fast mode, or the next order: drop a recording that is still running. */
+function discardFastRecording() {
+  const rec = FAST.recording;
+  if (!rec) return;
+  rec.discard = true;
+  clearInterval(rec.timer);
+  FAST.recording = null;
+  try { if (rec.recorder.state !== 'inactive') rec.recorder.stop(); } catch (ignored) {}
+}
+function finishFastRecording(rec) {
+  if (rec.finished) return;
+  rec.finished = true;
+  clearInterval(rec.timer);
+  if (FAST.recording === rec) FAST.recording = null;
+  if (rec.discard || !FAST.open) return;
+  const type = String(rec.recorder.mimeType || (rec.chunks[0] && rec.chunks[0].type) || 'video/mp4').split(';')[0].trim().toLowerCase();
+  const blob = new Blob(rec.chunks, { type: type });
+  const duration = rec.duration || Math.min(FAST_VIDEO_MAX_SECONDS, (Date.now() - rec.startedAt) / 1000);
+  let problem = '';
+  if (!blob.size || duration < 1) problem = 'The video was too short. Tap the red button to record again.';
+  else if (blob.size > FAST_VIDEO_MAX_BYTES) problem = `This video is ${formatBytes(blob.size)}; the limit is 20 MB. Record a shorter one.`;
+  else if (FAST_VIDEO_SAVE_TYPES.indexOf(type) === -1) problem = 'This phone records videos in a format PPMS can’t keep. Take photos instead.';
+  if (problem) { FAST.note = { tone: 'bad', text: problem }; renderFast(); return; }
+  const note = rec.stopReason === 'size' ? `Recording stopped at ${fastClock(duration)}: the video reached the size limit.`
+    : rec.stopReason === 'time' ? 'Recording stopped at 0:30, the longest a video can be.'
+    : rec.stopReason === 'hidden' ? `Recording stopped at ${fastClock(duration)} when PPMS went to the background.` : '';
+  keepFastVideo({ blob: blob, type: type, name: 'package-video.' + fastVideoExtension(type), duration: duration, thumb: rec.thumb }, note);
+}
+function renderFastRecordingClock() {
+  const rec = FAST.recording;
+  if (!rec || !FAST.open) return;
+  document.getElementById('fcTitle').textContent = 'Recording ' + fastClock((Date.now() - rec.startedAt) / 1000) + ' / ' + fastClock(FAST_VIDEO_MAX_SECONDS);
+}
+
+/** A video came back from the camera app: check its type, size and length like the upload form does. */
+async function onFastVideoFile(input) {
+  const file = input.files && input.files[0];
+  input.value = '';
+  if (!file || !FAST.open || FAST.saving || FAST.video || !FAST.orderId) return;
+  const type = fastVideoType(file);
+  const fail = text => { FAST.note = { tone: 'bad', text: text }; renderFast(); };
+  if (FAST_VIDEO_SAVE_TYPES.indexOf(type) === -1) return fail('PPMS keeps MP4, MOV or WebM videos. Record it again with the phone’s camera.');
+  if (file.size > FAST_VIDEO_MAX_BYTES) return fail(`This video is ${formatBytes(file.size)}; the limit is 20 MB. Record a shorter one (about 10 seconds with the camera app).`);
+  FAST.busy = 'Checking the video…';
+  renderFast();
+  let duration = 0;
+  let thumb = '';
+  try { duration = await readVideoDuration(file); } catch (ignored) {}
+  if (duration > 0 && duration <= FAST_VIDEO_MAX_SECONDS) { try { thumb = await videoFileThumb(file); } catch (ignored) {} }
+  FAST.busy = '';
+  if (!FAST.open) return;
+  if (!(duration > 0) || !Number.isFinite(duration)) return fail('This video’s length could not be read. Record it again.');
+  if (duration > FAST_VIDEO_MAX_SECONDS) return fail(`This video is ${fastClock(duration)} long; videos can be at most 0:30.`);
+  keepFastVideo({ blob: file, type: type, name: 'package-video.' + fastVideoExtension(type), duration: duration, thumb: thumb }, '');
+}
+/** A small picture from early in a video file, for the strip of photos. '' when the browser can't draw it. */
+function videoFileThumb(file) {
+  return new Promise(resolve => {
+    const url = URL.createObjectURL(file);
+    const video = document.createElement('video');
+    let done = false;
+    const finish = thumb => { if (done) return; done = true; URL.revokeObjectURL(url); video.removeAttribute('src'); video.load(); resolve(thumb || ''); };
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = 'auto';
+    video.onloadeddata = () => { try { video.currentTime = Math.min(0.5, (video.duration || 1) / 2); } catch (err) { finish(''); } };
+    video.onseeked = () => {
+      try {
+        const frame = document.createElement('canvas');
+        frame.width = video.videoWidth; frame.height = video.videoHeight;
+        frame.getContext('2d').drawImage(video, 0, 0);
+        finish(fastThumbUrl(frame));
+      } catch (err) { finish(''); }
+    };
+    video.onerror = () => finish('');
+    setTimeout(() => finish(''), 5000);
+    video.src = url;
+  });
+}
+function keepFastVideo(video, note) {
+  FAST.video = video;
+  FAST.lastWasVideo = true;
+  FAST.mode = 'photo';
+  fastBeep(1318, 60);
+  if (navigator.vibrate) navigator.vibrate(20);
+  if (FAST.photos.length) {
+    FAST.state = 'review';
+    FAST.note = note ? { tone: 'info', text: note } : null;
+    startFastCountdown();
+  } else {
+    FAST.state = 'photo';
+    FAST.note = { tone: 'ok', text: (note ? note + ' ' : '') + `✓ Video added (${fastClock(video.duration)}). Now take the package photo: one photo is required.` };
+  }
+  renderFast();
+}
+
 function resetFastOrder() {
   stopFastCountdown();
+  discardFastRecording();
+  FAST.video = null;
+  FAST.mode = 'photo';
+  FAST.lastWasVideo = false;
   FAST.photos = [];
   FAST.orderId = '';
   FAST.orderCode = null;
@@ -3733,7 +3997,8 @@ function fastScanNext() {
 }
 function fastLeftAction() {
   if (FAST.state === 'scan') return showFastTyping();
-  if (FAST.state === 'photo' && FAST.photos.length) { FAST.state = 'review'; startFastCountdown(); return renderFast(); } // changed their mind about another photo
+  if (FAST.state === 'photo' && FAST.photos.length) { FAST.mode = 'photo'; FAST.state = 'review'; startFastCountdown(); return renderFast(); } // changed their mind about another photo or the video
+  if (FAST.video && !confirm(`Discard the video for order ${FAST.orderId}? It hasn’t been saved.`)) return;
   fastScanNext(); // Rescan
 }
 function fastRightAction() {
@@ -3783,7 +4048,7 @@ function cancelFastTyping() { hideFastTyping(); renderFast(); }
 
 /** Stamp the photos, keep them on this phone, and let the upload queue send them. */
 async function saveFastPackage() {
-  if (!FAST.open || FAST.saving || FAST.busy || !FAST.photos.length || !FAST.orderId) return;
+  if (!FAST.open || FAST.saving || FAST.busy || FAST.recording || !FAST.photos.length || !FAST.orderId) return;
   if (!FAST.platform) { FAST.note = { tone: 'warn', text: 'Choose the platform for this order, then tap Save.' }; renderFast(); return; }
   if (fastBlocked()) { renderFast(); return; }
   stopFastCountdown();
@@ -3795,8 +4060,10 @@ async function saveFastPackage() {
   const platform = FAST.platform;
   const orderCode = FAST.orderCode;
   const photos = FAST.photos.slice();
+  const video = FAST.video;
   const files = {};
   try {
+    if (video) files.productVideo = { name: video.name, type: video.type, data: await video.blob.arrayBuffer() };
     for (let i = 0; i < photos.length; i++) {
       const field = FAST_PHOTO_FIELDS[i];
       const stamp = photoStampFor(orderId, platform);
@@ -3816,8 +4083,8 @@ async function saveFastPackage() {
     return;
   }
   const item = {
-    id: newClientUploadId(), owner: String(PPMS_USER.email || '').toLowerCase(), platform: platform, orderId: orderId, videoDuration: '',
-    photoCount: photos.length, hasVideo: false, createdAt: Date.now(), attempts: 0, status: 'waiting', lastError: '', nextTryAt: 0, lastTriedAt: 0
+    id: newClientUploadId(), owner: String(PPMS_USER.email || '').toLowerCase(), platform: platform, orderId: orderId,
+    videoDuration: video ? video.duration.toFixed(2) : '', photoCount: photos.length, hasVideo: !!video, createdAt: Date.now(), attempts: 0, status: 'waiting', lastError: '', nextTryAt: 0, lastTriedAt: 0
   };
   let kept = false;
   try { await queueAdd(item, files); kept = true; } catch (ignored) {}
@@ -3866,9 +4133,15 @@ function finishFastSave(orderId, platform, packageId, orderCode) {
 function closeFastCapture(force) {
   if (!FAST.open) return;
   if (!force && FAST.saving) return; // a save takes a moment: let it finish
-  if (!force && FAST.photos.length && !confirm(`Discard the photo${FAST.photos.length > 1 ? 's' : ''}${FAST.orderId ? ' for order ' + FAST.orderId : ''}? ${FAST.photos.length > 1 ? 'They haven’t' : 'It hasn’t'} been saved.`)) return;
+  const unsaved = FAST.photos.length + (FAST.video || FAST.recording ? 1 : 0);
+  const what = [FAST.photos.length ? (FAST.photos.length > 1 ? 'photos' : 'photo') : '', FAST.video || FAST.recording ? 'video' : ''].filter(Boolean).join(' and ');
+  if (!force && unsaved && !confirm(`Discard the ${what}${FAST.orderId ? ' for order ' + FAST.orderId : ''}? ${unsaved > 1 ? 'They haven’t' : 'It hasn’t'} been saved.`)) return;
   FAST.open = false;
   stopFastCountdown();
+  discardFastRecording();
+  FAST.video = null;
+  FAST.mode = 'photo';
+  FAST.lastWasVideo = false;
   clearTimeout(FAST.detectTimer);
   stopFastCamera();
   FAST.live = false;
@@ -3926,7 +4199,13 @@ function renderFast() {
   let tone = '';
   let title = '';
   let detail = '';
-  if (FAST.busy) {
+  const videoMode = fastVideoMode();
+  const recording = !!FAST.recording;
+  if (recording) {
+    tone = 'rec';
+    title = 'Recording ' + fastClock((Date.now() - FAST.recording.startedAt) / 1000) + ' / ' + fastClock(FAST_VIDEO_MAX_SECONDS);
+    detail = FAST.recording.stopReason ? 'Finishing the video…' : 'Tap the red button to stop. Videos can be up to 0:30.';
+  } else if (FAST.busy) {
     tone = 'info'; title = FAST.busy; detail = 'One moment…';
   } else if (FAST.saving) {
     tone = 'info'; title = 'Saving order ' + FAST.orderId + '…'; detail = 'Adding the stamp and keeping it on this phone.';
@@ -3955,7 +4234,10 @@ function renderFast() {
         : FAST.counting ? 'Saving in a moment. Tap Retake or + Photo to wait.' : 'Check the photo, then tap Save.';
       if (status === 'new' && !FAST.waitingCheck) { tone = 'ok'; detail = '✓ New order. ' + detail; }
     } else {
-      const what = shots ? `Take photo ${shots + 1} (optional), or tap Save.` : 'Take the package photo.';
+      const what = videoMode
+        ? (fastRecordsInPage() ? 'Tap the red button to record a video of up to 0:30.' : 'Tap the red button: the camera opens for a video. Keep it short, about 10 seconds (20 MB limit).')
+          + (shots ? '' : ' One photo is still required.')
+        : shots ? `Take photo ${shots + 1} (optional)${FAST.video ? '' : ', add a video,'} or tap Save.` : 'Take the package photo.';
       if (status === 'new') { tone = 'ok'; detail = '✓ New order. ' + what; }
       else if (status === 'checking') detail = what + ' Checking for duplicates…';
       else if (status === 'unknown') detail = what + ' (Duplicates are checked when it uploads.)';
@@ -3970,10 +4252,11 @@ function renderFast() {
   platformName.textContent = FAST.platform || '';
   platformName.className = 'fc-order-platform ' + (FAST.platform ? platformBrandClass(FAST.platform) : '');
   platformName.classList.toggle('hidden', !FAST.platform || !FAST.orderId || !!FAST.busy);
-  el('fcChangeId').classList.toggle('hidden', !(FAST.orderId && shots && !busy));
+  el('fcChangeId').classList.toggle('hidden', !(FAST.orderId && (shots || FAST.video) && !busy && !recording));
 
   // The stage: the last photo while deciding, otherwise a big "tap to take the photo" target.
-  const shutterOk = (FAST.state === 'scan' || FAST.state === 'photo') && !!FAST.platform && !blocked && shots < FAST_MAX_PHOTOS && !busy && !FAST.shooting;
+  const shutterOk = recording ? !FAST.recording.stopReason
+    : (FAST.state === 'scan' || FAST.state === 'photo') && !!FAST.platform && !blocked && !busy && !FAST.shooting && (videoMode ? !FAST.video : shots < FAST_MAX_PHOTOS);
   const freeze = el('fcFreeze');
   const last = FAST.photos[shots - 1];
   // With the live camera, "Which order is this?" shows the camera, so the packer can aim at the label.
@@ -3983,19 +4266,37 @@ function renderFast() {
   const hint = el('fcHint');
   hint.classList.toggle('hidden', showPhoto || live);
   hint.disabled = !shutterOk;
-  el('fcHintTitle').textContent = !FAST.platform ? 'Choose the platform below' : shots ? `Tap to take photo ${shots + 1}` : 'Tap to take the photo';
-  el('fcHintText').textContent = FAST.state === 'photo' ? 'Opens the camera. ' + (shots ? 'Another angle of the package (optional).' : 'Photo of the packed parcel for order ' + FAST.orderId + '.')
+  el('fcHintTitle').textContent = !FAST.platform ? 'Choose the platform below' : videoMode ? 'Tap to record the video' : shots ? `Tap to take photo ${shots + 1}` : 'Tap to take the photo';
+  el('fcHintText').textContent = videoMode ? 'Opens the camera for a video. Keep it short, about 10 seconds: videos can be at most 20 MB and 0:30.'
+    : FAST.state === 'photo' ? 'Opens the camera. ' + (shots ? 'Another angle of the package (optional).' : 'Photo of the packed parcel for order ' + FAST.orderId + '.')
     : 'Opens the camera. Take the packed parcel with its shipping label in view.';
 
-  el('fcThumbs').innerHTML = FAST.state !== 'scan' && shots
-    ? FAST.photos.map((p, i) => `<img src="${p.thumb}" alt="Photo ${i + 1}">`).join('') + `<span>${shots}/${FAST_MAX_PHOTOS}</span>` : '';
+  const videoTile = FAST.video ? `<b class="fc-thumb-video" role="img" aria-label="Video, ${fastClock(FAST.video.duration)}">${FAST.video.thumb ? `<img src="${FAST.video.thumb}" alt="">` : ''}<i>▶ ${fastClock(FAST.video.duration)}</i></b>` : '';
+  const thumbsHtml = FAST.state !== 'scan' && (shots || FAST.video)
+    ? FAST.photos.map((p, i) => `<img src="${p.thumb}" alt="Photo ${i + 1}">`).join('') + videoTile + `<span>${shots}/${FAST_MAX_PHOTOS}${FAST.video ? ' + video' : ''}</span>` : '';
+  if (el('fcThumbs').dataset.html !== thumbsHtml) { el('fcThumbs').innerHTML = thumbsHtml; el('fcThumbs').dataset.html = thumbsHtml; }
+
+  // Photo | Video, once the order number is in.
+  const mode = el('fcMode');
+  mode.classList.toggle('hidden', !(FAST.state === 'photo' && FAST.orderId && !blocked && !typing && !FAST.busy && !FAST.saving));
+  mode.querySelectorAll('button').forEach(button => {
+    const on = button.dataset.mode === (videoMode || recording ? 'video' : 'photo');
+    button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    button.disabled = recording || (button.dataset.mode === 'video' ? !!FAST.video : shots >= FAST_MAX_PHOTOS);
+  });
+  el('fcModeVideo').textContent = FAST.video ? 'Video ✓' : 'Video';
 
   el('fcControls').classList.toggle('hidden', busy || blocked || typing || !(FAST.state === 'scan' || FAST.state === 'photo'));
-  el('fcShutter').disabled = !shutterOk;
-  el('fcShutter').setAttribute('aria-label', live ? 'Take the package photo' : 'Take the package photo with the camera');
+  const shutter = el('fcShutter');
+  shutter.disabled = !shutterOk;
+  shutter.classList.toggle('is-video', videoMode || recording);
+  shutter.classList.toggle('is-recording', recording);
+  shutter.setAttribute('aria-label', recording ? 'Stop recording' : videoMode ? (fastRecordsInPage() ? 'Record the video' : 'Record the video with the camera')
+    : live ? 'Take the package photo' : 'Take the package photo with the camera');
   el('fcLeftBtn').textContent = FAST.state === 'scan' ? 'Type order number' : (shots ? 'Back' : 'Rescan');
+  el('fcLeftBtn').classList.toggle('invisible', recording);
   const right = el('fcRightBtn');
-  const rightLabel = FAST.state === 'scan' ? (canRead && !live ? 'Scan label' : '') : (FAST.state === 'photo' && shots ? 'Save' : '');
+  const rightLabel = recording ? '' : FAST.state === 'scan' ? (canRead && !live ? 'Scan label' : '') : (FAST.state === 'photo' && shots ? 'Save' : '');
   right.textContent = rightLabel || 'Save';
   right.classList.toggle('invisible', !rightLabel);
   right.classList.toggle('fc-side-save', rightLabel === 'Save');
@@ -4017,6 +4318,9 @@ function renderFast() {
   el('fcDup').classList.toggle('hidden', !blocked || busy);
   el('fcDupOpen').classList.toggle('hidden', !(status === 'exists' && FAST.check.result && FAST.check.result.packageId));
   el('fcMoreBtn').disabled = busy || shots >= FAST_MAX_PHOTOS;
+  el('fcVideoBtn').classList.toggle('hidden', !!FAST.video);
+  el('fcVideoBtn').disabled = busy;
+  el('fcRetakeBtn').textContent = FAST.video && FAST.lastWasVideo ? 'Redo video' : 'Retake';
   const save = el('fcSaveBtn');
   save.disabled = busy;
   el('fcSaveLabel').textContent = FAST.saving ? 'Saving…' : FAST.waitingCheck ? 'Checking…' : 'Save';
@@ -4620,7 +4924,7 @@ function renderPackageDetails(pkg) {
     <div>
       ${archivedNotice}
       ${canPreview ? proofPanelHtml(pkg) : ''}
-      ${canUpload ? `<div class="panel"><div class="panel-head"><div><h3>Add missing media</h3><p>Upload an empty slot to this package.</p></div></div><form id="addMediaForm" class="add-media-form" onsubmit="submitAdditionalMedia(event)"><input type="hidden" name="sessionToken" value=""><input type="hidden" name="packageId" value="${escapeAttr(pkg.packageId)}"><input type="hidden" name="videoDuration" id="additionalVideoDuration" value=""><input type="file" class="hidden" name="mediaThumb" id="additionalMediaThumb" tabindex="-1" aria-hidden="true"><select name="mediaRole" id="additionalRole"><option value="PRIMARY">Primary photo (retry)</option><option value="ADDITIONAL_02">Additional photo 2</option><option value="ADDITIONAL_03">Additional photo 3</option><option value="PRODUCT_VIDEO">Product video</option></select><input type="file" name="mediaFile" id="additionalMediaFile" accept="image/jpeg,image/png,video/mp4,video/quicktime" required><button class="btn btn-primary" type="submit" id="addMediaBtn">Upload media</button><div id="additionalResult" class="inline-result hidden"></div></form></div>` : ''}
+      ${canUpload ? `<div class="panel"><div class="panel-head"><div><h3>Add missing media</h3><p>Upload an empty slot to this package.</p></div></div><form id="addMediaForm" class="add-media-form" onsubmit="submitAdditionalMedia(event)"><input type="hidden" name="sessionToken" value=""><input type="hidden" name="packageId" value="${escapeAttr(pkg.packageId)}"><input type="hidden" name="videoDuration" id="additionalVideoDuration" value=""><input type="file" class="hidden" name="mediaThumb" id="additionalMediaThumb" tabindex="-1" aria-hidden="true"><select name="mediaRole" id="additionalRole"><option value="PRIMARY">Primary photo (retry)</option><option value="ADDITIONAL_02">Additional photo 2</option><option value="ADDITIONAL_03">Additional photo 3</option><option value="ADDITIONAL_04">Additional photo 4</option><option value="ADDITIONAL_05">Additional photo 5</option><option value="PRODUCT_VIDEO">Product video</option></select><input type="file" name="mediaFile" id="additionalMediaFile" accept="image/jpeg,image/png,video/mp4,video/quicktime" required><button class="btn btn-primary" type="submit" id="addMediaBtn">Upload media</button><div id="additionalResult" class="inline-result hidden"></div></form></div>` : ''}
       ${actionsPanel}
     </div></div>`;
   if (canPreview) loadPackagePhotos(pkg.packageId, media.filter(m => m.mediaType === 'PHOTO'));
