@@ -1541,6 +1541,22 @@ button.recent-item:focus-visible{outline:2px solid var(--primary);outline-offset
   .return-actions .btn{min-height:54px;font-size:16px}
   .return-search .search-box{min-width:0}
 }
+/* ---------- Order number read from the label ---------- */
+.read-number{letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.read-number mark,.return-order-head mark{padding:0 2px;border-radius:4px;background:#fde68a;color:#7a2e00;box-shadow:inset 0 -2px 0 #d97706}
+.order-read{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.order-read img{display:block;max-width:100%;height:auto;max-height:44px;border:1px solid #d7deea;border-radius:8px;background:#fff}
+.order-read-note{margin-top:8px;padding:10px 12px;border:1px solid #cfdcf5;border-radius:12px;background:#f5f8ff;color:#26344a;font-size:13.5px;line-height:1.4}
+.order-read-note.hidden{display:none}
+.order-read-note:has(.photo-warning){padding:0;border:0;background:none}
+.order-read-note .photo-warning{margin-top:0}
+.order-read-note .read-number{font-size:21px;font-weight:800;color:#162033;overflow-wrap:anywhere}
+.return-doubt{color:#7a4100}
+.result-card-tracking{display:block;font-size:12.5px;color:#56637a;overflow-wrap:anywhere}
+.fc-read{display:flex;align-items:center;gap:8px;min-width:0}
+.fc-read.hidden{display:none}
+.fc-read small{flex:none;color:#aeb8cc;font-size:12px}
+.fc-read img{display:block;min-width:0;max-width:min(100%,300px);max-height:34px;border-radius:6px;background:#fff}
 </style>
 
 </head>
@@ -1675,11 +1691,11 @@ button.recent-item:focus-visible{outline:2px solid var(--primary);outline-offset
         </div>
         <div id="hostedAppNotice" class="hosted-notice hidden" role="note"></div>
         <div class="panel form-panel">
-          <form id="uploadForm" onsubmit="submitPackage(event)"><input type="hidden" name="sessionToken" id="uploadSessionToken" value=""><input type="hidden" name="videoDuration" id="videoDuration" value=""><input type="file" class="hidden" name="primaryPhotoThumb" id="primaryPhotoThumb" tabindex="-1" aria-hidden="true"><input type="file" class="hidden" name="photo2Thumb" id="photo2Thumb" tabindex="-1" aria-hidden="true"><input type="file" class="hidden" name="photo3Thumb" id="photo3Thumb" tabindex="-1" aria-hidden="true"><input type="file" class="hidden" name="photo4Thumb" id="photo4Thumb" tabindex="-1" aria-hidden="true"><input type="file" class="hidden" name="photo5Thumb" id="photo5Thumb" tabindex="-1" aria-hidden="true">
+          <form id="uploadForm" onsubmit="submitPackage(event)"><input type="hidden" name="sessionToken" id="uploadSessionToken" value=""><input type="hidden" name="videoDuration" id="videoDuration" value=""><input type="hidden" name="trackingNumber" id="trackingNumber" value=""><input type="file" class="hidden" name="primaryPhotoThumb" id="primaryPhotoThumb" tabindex="-1" aria-hidden="true"><input type="file" class="hidden" name="photo2Thumb" id="photo2Thumb" tabindex="-1" aria-hidden="true"><input type="file" class="hidden" name="photo3Thumb" id="photo3Thumb" tabindex="-1" aria-hidden="true"><input type="file" class="hidden" name="photo4Thumb" id="photo4Thumb" tabindex="-1" aria-hidden="true"><input type="file" class="hidden" name="photo5Thumb" id="photo5Thumb" tabindex="-1" aria-hidden="true">
             <div class="form-section-heading"><div class="form-section-number">01</div><div><h3>Order information</h3><p>Select the sales channel and identify the order.</p></div></div>
             <div class="form-grid">
               <div class="field field-platform"><label id="platformLabel">E-commerce platform <em>*</em></label><select id="platform" name="platform" aria-hidden="true" tabindex="-1"><option value="">Select platform</option><option>Shopee</option><option>Lazada</option><option>TikTok Shop</option><option>Website</option></select><div class="platform-quick-picks" role="group" aria-labelledby="platformLabel"><button type="button" class="platform-pick brand-shopee" data-platform="Shopee" aria-pressed="false" onclick="setPlatform('Shopee')">Shopee</button><button type="button" class="platform-pick brand-lazada" data-platform="Lazada" aria-pressed="false" onclick="setPlatform('Lazada')">Lazada</button><button type="button" class="platform-pick brand-tiktok" data-platform="TikTok Shop" aria-pressed="false" onclick="setPlatform('TikTok Shop')">TikTok Shop</button><button type="button" class="platform-pick brand-website" data-platform="Website" aria-pressed="false" onclick="setPlatform('Website')">Website</button></div></div>
-              <div class="field field-order"><label for="orderId">Order ID / Order Number <em>*</em></label><div class="input-with-icon order-input-wrap"><svg><use href="#i-scan"/></svg><input id="orderId" name="orderId" type="text" inputmode="text" enterkeyhint="done" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="Scan or type Order ID" required maxlength="120"><button type="button" class="scan-camera-btn hidden" id="scanCameraBtn" onclick="startMobileBarcodeScan()" aria-label="Scan barcode using phone camera" title="Scan barcode using phone camera"><svg><use href="#i-camera"/></svg></button><button type="button" class="clear-input" onclick="clearOrderId()" aria-label="Clear Order ID">×</button></div><small>Scan with a paired barcode scanner or type the order number. Leading zeroes are preserved.</small></div>
+              <div class="field field-order"><label for="orderId">Order ID / Order Number <em>*</em></label><div class="input-with-icon order-input-wrap"><svg><use href="#i-scan"/></svg><input id="orderId" name="orderId" type="text" inputmode="text" enterkeyhint="done" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="Scan or type Order ID" required maxlength="120" oninput="onOrderFieldInput()"><button type="button" class="scan-camera-btn hidden" id="scanCameraBtn" onclick="startMobileBarcodeScan()" aria-label="Scan barcode using phone camera" title="Scan barcode using phone camera"><svg><use href="#i-camera"/></svg></button><button type="button" class="clear-input" onclick="clearOrderId()" aria-label="Clear Order ID">×</button></div><div id="orderReadNote" class="order-read-note hidden" aria-live="polite"></div><small>Scan with the camera or a paired scanner, or type the order number. On Shopee labels it is printed above the barcode.</small></div>
             </div>
 
             <div class="form-section-heading media-section-heading"><div class="form-section-number">02</div><div><h3>Package media</h3><p>One primary package photo is required. All other media is optional.</p></div></div>
@@ -1736,13 +1752,13 @@ button.recent-item:focus-visible{outline:2px solid var(--primary);outline-offset
       <section class="page" id="page-repository">
         <div class="page-intro"><div class="eyebrow">PACKAGE LIBRARY</div><h2>Package repository</h2><p>Search and retrieve package media using an Order ID or Order Number.</p></div>
         <div class="panel repository-panel" id="repositoryPanel">
-          <div class="repository-toolbar"><div class="search-box"><svg><use href="#i-search"/></svg><input id="searchQuery" type="text" placeholder="Enter or scan an Order ID…" onkeydown="if(event.key==='Enter'){event.preventDefault();loadRepository(1)}"><button onclick="clearSearch()" aria-label="Clear search">×</button></div><select id="filterPlatform" onchange="loadRepository(1)"><option value="All">All platforms</option><option>Shopee</option><option>Lazada</option><option>TikTok Shop</option><option>Website</option></select><select id="filterStatus" data-role="Administrator,Warehouse Supervisor" onchange="loadRepository(1)" aria-label="Package status"><option value="ACTIVE">Active only</option><option value="ARCHIVED">Archived only</option><option value="ALL">All statuses</option></select><select id="repoRange" onchange="onRepositoryDateChange()" aria-label="Upload date"><option value="any">Any date</option><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="7d">Last 7 days</option><option value="30d">Last 30 days</option><option value="month">This month</option><option value="lastmonth">Last month</option><option value="custom">Custom dates…</option></select><button class="btn btn-primary" onclick="loadRepository(1)"><svg class="btn-icon"><use href="#i-search"/></svg> Search</button></div>
+          <div class="repository-toolbar"><div class="search-box"><svg><use href="#i-search"/></svg><input id="searchQuery" type="text" placeholder="Order ID or tracking number" onkeydown="if(event.key==='Enter'){event.preventDefault();loadRepository(1)}"><button onclick="clearSearch()" aria-label="Clear search">×</button></div><select id="filterPlatform" onchange="loadRepository(1)"><option value="All">All platforms</option><option>Shopee</option><option>Lazada</option><option>TikTok Shop</option><option>Website</option></select><select id="filterStatus" data-role="Administrator,Warehouse Supervisor" onchange="loadRepository(1)" aria-label="Package status"><option value="ACTIVE">Active only</option><option value="ARCHIVED">Archived only</option><option value="ALL">All statuses</option></select><select id="repoRange" onchange="onRepositoryDateChange()" aria-label="Upload date"><option value="any">Any date</option><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="7d">Last 7 days</option><option value="30d">Last 30 days</option><option value="month">This month</option><option value="lastmonth">Last month</option><option value="custom">Custom dates…</option></select><button class="btn btn-primary" onclick="loadRepository(1)"><svg class="btn-icon"><use href="#i-search"/></svg> Search</button></div>
           <div id="repoCustomDates" class="date-range-row hidden"><label>From<input type="date" id="repoDateFrom" onchange="loadRepository(1)"></label><label>To<input type="date" id="repoDateTo" onchange="loadRepository(1)"></label></div>
           <div class="repository-resultbar"><div id="repositoryRangeNote" class="range-note" role="status"></div><button type="button" class="btn btn-light btn-sm export-csv-btn" id="exportCsvBtn" data-role="Administrator,Warehouse Supervisor" onclick="exportRepositoryCsv()"><svg class="btn-icon"><use href="#i-download"/></svg><span>Export CSV</span></button></div>
           <div id="exportCsvResult" class="export-result hidden" role="status"></div>
           <div id="searchMatchNote" class="search-match-note hidden" role="status"></div>
           <div class="table-wrap"><table><thead><tr><th>Package</th><th>Platform</th><th>Order ID</th><th>Uploaded</th><th>Media</th><th>Status</th><th></th></tr></thead><tbody id="repositoryRows"><tr><td colspan="7" class="empty-cell">Enter an Order ID or select Search.</td></tr></tbody></table></div>
-          <div id="repositoryCards" class="result-cards"><div class="empty-cell">Enter or scan an Order ID, or tap Search to see the latest packages.</div></div>
+          <div id="repositoryCards" class="result-cards"><div class="empty-cell">Enter or scan an Order ID or tracking number, or tap Search to see the latest packages.</div></div>
           <div class="table-footer"><span id="repositoryCount">0 packages</span><div class="pagination"><button class="btn btn-secondary btn-sm" id="prevPage" onclick="changePage(-1)" disabled>Previous</button><span id="pageLabel">Page 1</span><button class="btn btn-secondary btn-sm" id="nextPage" onclick="changePage(1)" disabled>Next</button></div></div>
         </div>
       </section>
@@ -1757,7 +1773,7 @@ button.recent-item:focus-visible{outline:2px solid var(--primary);outline-offset
         <div class="panel return-form" data-role="Administrator,Warehouse Supervisor,Packing Staff">
           <div id="returnResult" class="inline-result hidden" role="status"></div>
           <form id="returnFind" onsubmit="findReturnOrder(event)">
-            <div class="field"><label for="returnOrderId">Order ID of the returned parcel</label><div class="input-with-icon order-input-wrap"><svg><use href="#i-scan"/></svg><input id="returnOrderId" type="text" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="Scan or type Order ID" maxlength="120"><button type="button" class="scan-camera-btn hidden" id="returnScanBtn" onclick="startMobileBarcodeScan(true)" aria-label="Scan barcode using phone camera" title="Scan barcode using phone camera"><svg><use href="#i-camera"/></svg></button></div><small>Use the Order ID, not the tracking number of the return.</small></div>
+            <div class="field"><label for="returnOrderId">Order ID of the returned parcel</label><div class="input-with-icon order-input-wrap"><svg><use href="#i-scan"/></svg><input id="returnOrderId" type="text" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="Scan or type Order ID" maxlength="120"><button type="button" class="scan-camera-btn hidden" id="returnScanBtn" onclick="startMobileBarcodeScan(true)" aria-label="Scan barcode using phone camera" title="Scan barcode using phone camera"><svg><use href="#i-camera"/></svg></button></div><small>Use the Order ID. On Shopee labels it is printed above the barcode. The tracking number PPMS saved when the parcel was packed also works.</small></div>
             <button type="submit" class="btn btn-primary">Find order</button>
           </form>
           <div id="returnDraft" class="return-draft hidden">
@@ -1884,7 +1900,7 @@ button.recent-item:focus-visible{outline:2px solid var(--primary);outline-offset
     </div>
     <div class="fc-panel">
       <div id="fcPlatforms" class="fc-platforms" role="group" aria-label="Platform"></div>
-      <div id="fcStatus" class="fc-status" aria-live="polite"><div class="fc-status-head"><strong id="fcTitle">Scan the order barcode</strong><span id="fcPlatformName" class="fc-order-platform hidden"></span><button type="button" id="fcChangeId" class="fc-change hidden" onclick="fastChangeId()">Change number</button></div><span id="fcDetail"></span></div>
+      <div id="fcStatus" class="fc-status" aria-live="polite"><div class="fc-status-head"><strong id="fcTitle">Scan the order barcode</strong><span id="fcPlatformName" class="fc-order-platform hidden"></span><button type="button" id="fcChangeId" class="fc-change hidden" onclick="fastChangeId()">Change number</button></div><div id="fcRead" class="fc-read hidden"><small>On the label</small><img id="fcReadImage" alt="The order number on the label"></div><span id="fcDetail"></span></div>
       <div id="fcThumbs" class="fc-thumbs"></div>
       <form id="fcTypeForm" class="fc-type hidden" onsubmit="submitFastTyped(event)">
         <input id="fcTypeInput" type="text" inputmode="text" enterkeyhint="done" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="120" placeholder="Type the order number" aria-label="Order number">
@@ -1914,7 +1930,616 @@ button.recent-item:focus-visible{outline:2px solid var(--primary);outline-offset
     </div>
   </div>
   <div id="toastHost" class="toast-host"></div>
-  <script>window.PPMS_HOSTED = Object.freeze({"apiUrl":"https://script.google.com/macros/s/AKfycbwIgmKnEBVebh2EAv19Ai1fv5XA7WWg9X72YHg-ZvNV_1P0Bjz8v_GlZ7AnS1p8Kuo4xQ/exec","api":1,"build":"2026-12-29 02:00 UTC 8970528"});</script>
+  <script>
+/* ---------- Built-in reader for printed order numbers (Shopee) ----------
+ * Shopee labels have no barcode for the order number: it is only printed, on the line above the tracking barcode.
+ * PPMS reads it on the phone, without sending the picture anywhere:
+ *   1. find dark shapes the size of letters, and join neighbours of the same height into lines (any of the four
+ *      directions; a line may bend, as on a soft bag);
+ *   2. straighten each line into a strip where capitals are 16 pixels tall;
+ *   3. split the strip into 14 characters, each recognised by a small trained network (ORDER_TEXT_NET), choosing the
+ *      split and the characters that fit best together with the order number's form: YYMMDD and 8 letters or digits.
+ * Tested by tests/order-text-tests.js.
+ */
+const ORDER_TEXT = { ROWS: 20, COLS: 25, CAP: 16, DRIFT: 4, LENGTH: 14, CHARS: '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+  LEAST_SCORE: -0.9, // a poorer reading is not shown at all
+  SURE: 0.9 };       // characters below this are marked for the packer to check
+const ORDER_TEXT_WAYS = [[1, 0], [0, -1], [0, 1], [-1, 0]]; // reading direction in the picture
+
+/** Dark shapes in brightness values: [x0, y0, x1, y1] boxes (inclusive), found with a local threshold. */
+function orderTextShapes(gray, width, height) {
+  const half = Math.max(12, Math.round(Math.max(width, height) / 40));
+  const least = 8, most = Math.max(width, height) * 0.12;
+  const columns = new Float64Array(width + 1); // running sums of a window of rows
+  const parent = [];
+  const boxes = [];
+  const find = a => { while (parent[a] !== a) { parent[a] = parent[parent[a]]; a = parent[a]; } return a; };
+  const columnSum = new Uint32Array(width);
+  const addRow = (y, sign) => { const at = y * width; if (sign > 0) for (let x = 0; x < width; x++) columnSum[x] += gray[at + x]; else for (let x = 0; x < width; x++) columnSum[x] -= gray[at + x]; };
+  for (let y = 0; y < Math.min(half, height); y++) addRow(y, 1);
+  let previous = [];
+  for (let y = 0; y < height; y++) {
+    if (y + half < height) addRow(y + half, 1);
+    if (y - half - 1 >= 0) addRow(y - half - 1, -1);
+    const rows = Math.min(height - 1, y + half) - Math.max(0, y - half) + 1;
+    for (let x = 0; x < width; x++) columns[x + 1] = columns[x] + columnSum[x];
+    const current = [];
+    const at = y * width;
+    let from = -1;
+    let p = 0;
+    for (let x = 0; x <= width; x++) {
+      let dark = false;
+      if (x < width) {
+        const a = x > half ? x - half : 0, b = x + half + 1 < width ? x + half + 1 : width;
+        dark = gray[at + x] * (b - a) * rows < (columns[b] - columns[a]) * 0.8;
+      }
+      if (dark) { if (from < 0) from = x; continue; }
+      if (from < 0) continue;
+      // a run of dark pixels [from, x-1]: join it to the runs it touches in the row above
+      let label = -1;
+      while (p < previous.length && previous[p + 1] < from - 1) p += 3;
+      for (let q = p; q < previous.length && previous[q] <= x; q += 3) {
+        const other = find(previous[q + 2]);
+        if (label < 0) label = other;
+        else if (other !== label) {
+          parent[other] = label;
+          const A = boxes[label], B = boxes[other];
+          if (B[0] < A[0]) A[0] = B[0]; if (B[1] < A[1]) A[1] = B[1]; if (B[2] > A[2]) A[2] = B[2]; if (B[3] > A[3]) A[3] = B[3];
+        }
+      }
+      if (label < 0) { label = parent.length; parent.push(label); boxes.push([from, y, x - 1, y]); }
+      else { const A = boxes[label]; if (from < A[0]) A[0] = from; if (x - 1 > A[2]) A[2] = x - 1; A[3] = y; }
+      current.push(from, x - 1, label);
+      from = -1;
+    }
+    previous = current;
+  }
+  const out = [];
+  for (let k = 0; k < parent.length; k++) {
+    if (parent[k] !== k) continue;
+    const box = boxes[k], w = box[2] - box[0] + 1, h = box[3] - box[1] + 1;
+    if (Math.max(w, h) >= least && Math.max(w, h) <= most) out.push(box);
+  }
+  return out;
+}
+
+/** Lines of same-height shapes read in direction `way`: each a list of { u0, u1, c, h } along (u) and across (c) the line. */
+function orderTextLines(shapes, way) {
+  const [ux, uy] = way, vx = -uy, vy = ux;
+  const items = [];
+  shapes.forEach(b => {
+    const ua = b[0] * ux + b[1] * uy, ub = b[2] * ux + b[3] * uy, va = b[0] * vx + b[1] * vy, vb = b[2] * vx + b[3] * vy;
+    const u0 = Math.min(ua, ub), u1 = Math.max(ua, ub) + 1, v0 = Math.min(va, vb), v1 = Math.max(va, vb) + 1;
+    const h = v1 - v0, w = u1 - u0;
+    if (h < 8 || w > h * 4 || w < h * 0.1) return;
+    items.push({ u0: u0, u1: u1, c: (v0 + v1) / 2, h: h, next: null, first: true });
+  });
+  items.sort((a, b) => a.u0 - b.u0);
+  for (let i = 0; i < items.length; i++) {
+    const a = items[i];
+    let best = null, bestGap = Infinity;
+    for (let j = i + 1; j < items.length && items[j].u0 < a.u1 + a.h * 0.85; j++) {
+      const b = items[j];
+      if (b.h > a.h * 1.3 || b.h < a.h * 0.77) continue;
+      const gap = b.u0 - a.u1;
+      if (gap < -0.3 * a.h || b.u1 <= a.u1) continue;
+      const along = (b.u0 + b.u1 - a.u0 - a.u1) / 2;
+      if (Math.abs(b.c - a.c) > 0.1 * a.h + 0.36 * along) continue;
+      const cost = Math.max(0, gap) + Math.abs(b.c - a.c);
+      if (cost < bestGap) { best = b; bestGap = cost; }
+    }
+    if (best) { a.next = best; best.first = false; }
+  }
+  const lines = [];
+  items.forEach(item => {
+    if (!item.first) return;
+    const line = [];
+    for (let k = item; k && !k.used; k = k.next) { k.used = true; line.push(k); }
+    const glyphs = line.filter(k => k.u1 - k.u0 < k.h * 1.2).length;
+    const length = line[line.length - 1].u1 - line[0].u0;
+    const heights = line.map(k => k.h).sort((a, b) => a - b);
+    if (glyphs >= 4 && length > heights[heights.length >> 1] * 5) lines.push(line);
+  });
+  return lines;
+}
+
+/** A line straightened into a strip of ink amounts (0-1): capitals CAP pixels tall, DRIFT spare rows above and below,
+ *  and `extra` capital heights longer at both ends (letters that touch a printed line are not found as shapes). */
+function orderTextStrip(gray, width, height, line, way, extra) {
+  const [ux, uy] = way, vx = -uy, vy = ux;
+  const points = line.map(k => ({ u: (k.u0 + k.u1) / 2, c: k.c, w: k.u1 - k.u0, h: k.h }));
+  // the line's height at u and its slope there: a straight fit through the nearest shapes
+  const at = u => {
+    let i = 0;
+    while (i < points.length - 5 && u - points[i].u > points[i + 5].u - u) i++;
+    const near = points.slice(i, i + 5);
+    let su = 0, sc = 0;
+    near.forEach(p => { su += p.u; sc += p.c; });
+    su /= near.length; sc /= near.length;
+    let a = 0, b = 0;
+    near.forEach(p => { a += (p.u - su) * (p.c - sc); b += (p.u - su) * (p.u - su); });
+    const slope = b ? Math.max(-0.5, Math.min(0.5, a / b)) : 0;
+    return [sc + slope * (u - su), slope];
+  };
+  const caps = points.map(p => { const s = Math.abs(at(p.u)[1]); return (p.h - Math.min(p.w, p.h) * s) * Math.sqrt(1 + s * s) / (1 + s * s * 0.5); }).sort((a, b) => a - b);
+  const cap = caps[caps.length >> 1];
+  if (!(cap >= 7)) return null;
+  const step = cap / ORDER_TEXT.CAP;
+  const from = points[0].u - cap * extra, to = points[points.length - 1].u + cap * extra;
+  const path = [];
+  for (let u = from; u <= to && path.length < 1400;) {
+    const [c, slope] = at(u);
+    const n = Math.sqrt(1 + slope * slope);
+    path.push([u, c, 1 / n, slope / n]);
+    u += step / n;
+  }
+  const W = path.length, R = ORDER_TEXT.ROWS + 2 * ORDER_TEXT.DRIFT;
+  const values = new Float32Array(W * R);
+  const sub = Math.min(3, Math.max(1, Math.round(step)));
+  const pixel = (x, y) => {
+    if (x < 0 || y < 0 || x > width - 1.001 || y > height - 1.001) return -1; // outside the picture
+    const xi = x | 0, yi = y | 0, fx = x - xi, fy = y - yi, k = yi * width + xi;
+    return (gray[k] * (1 - fx) + gray[k + 1] * fx) * (1 - fy) + (gray[k + width] * (1 - fx) + gray[k + width + 1] * fx) * fy;
+  };
+  for (let k = 0; k < W; k++) {
+    const [u, c, tu, tc] = path[k];
+    for (let r = 0; r < R; r++) {
+      let sum = 0, seen = 0;
+      for (let i = 0; i < sub; i++) for (let j = 0; j < sub; j++) {
+        const along = ((i + 0.5) / sub - 0.5) * step, across = (r + (j + 0.5) / sub - R / 2) * step;
+        const pu = u - 0.5 + along * tu - across * tc, pc = c - 0.5 + along * tc + across * tu;
+        const value = pixel(pu * ux + pc * vx, pu * uy + pc * vy);
+        if (value >= 0) { sum += value; seen++; }
+      }
+      values[k * R + r] = seen ? sum / seen : -1;
+    }
+  }
+  // brightness to ink, against the paper and print near each place
+  const BLOCK = 16, blocks = Math.max(1, Math.ceil(W / BLOCK)), paper = [], print = [];
+  for (let b = 0; b < blocks; b++) {
+    const a = Math.max(0, (b - 2) * BLOCK), z = Math.min(W, (b + 3) * BLOCK);
+    const list = values.slice(a * R, z * R).filter(v => v >= 0).sort();
+    print.push(list.length ? list[Math.floor(list.length * 0.04)] : 0); paper.push(list.length ? list[Math.floor(list.length * 0.8)] : 0);
+  }
+  for (let k = 0; k < W; k++) {
+    const f = Math.max(0, Math.min(blocks - 1, (k + 0.5) / BLOCK - 0.5)), i = Math.min(blocks - 1, f | 0), j = Math.min(blocks - 1, i + 1), g = f - i;
+    const light = paper[i] * (1 - g) + paper[j] * g, dark = print[i] * (1 - g) + print[j] * g;
+    for (let r = 0; r < R; r++) {
+      const ink = light - dark < 24 || values[k * R + r] < 0 ? 0 : (light - values[k * R + r]) / (light - dark);
+      values[k * R + r] = ink < 0 ? 0 : ink > 1 ? 1 : ink;
+    }
+  }
+  // What is left of a printed line along the edge of the strip, apart from the letters.
+  for (let k = 0; k < W; k++) for (const edge of [0, R - 1]) {
+    const inward = edge ? -1 : 1;
+    let run = 0;
+    while (run <= ORDER_TEXT.DRIFT + 1 && values[k * R + edge + inward * run] > 0.2) run++;
+    if (run && run <= ORDER_TEXT.DRIFT + 1) for (let r = 0; r < run + 1; r++) values[k * R + edge + inward * r] = 0;
+  }
+  orderTextUpright(values, W, R);
+  return { values: values, width: W, rows: R, cap: cap, path: path, place: u => { let k = 0; while (k < W && path[k][0] < u) k++; return k; } };
+}
+
+/** Adds strip columns [a, b) to `sums`, the network's first layer, for a character that starts at column `start`. */
+function orderTextAdd(net, strip, sums, start, a, b, first) {
+  const R = ORDER_TEXT.ROWS, weights = net[0].weights, H = sums.length;
+  for (let c = a; c < b; c++) for (let r = 0; r < R; r++) {
+    const v = strip.values[c * strip.rows + first + r];
+    if (v < 0.02) continue;
+    const at = ((c - start) * R + r) * H;
+    for (let h = 0; h < H; h++) sums[h] += v * weights[at + h];
+  }
+}
+/** Probabilities of the 36 characters (and, last, "not one character") from the first layer's sums. */
+function orderTextGuess(net, sums) {
+  let values = sums;
+  for (let l = 1; l < net.length; l++) {
+    const layer = net[l], next = Float32Array.from(layer.bias), O = next.length;
+    for (let i = 0; i < values.length; i++) {
+      const v = values[i];
+      if (v <= 0) continue;
+      for (let o = 0, at = i * O; o < O; o++) next[o] += v * layer.weights[at + o];
+    }
+    values = next;
+  }
+  let top = -Infinity, total = 0;
+  for (let o = 0; o < 37; o++) if (values[o] > top) top = values[o];
+  for (let o = 0; o < 37; o++) { values[o] = Math.exp(values[o] - top); total += values[o]; }
+  for (let o = 0; o < 37; o++) values[o] /= total;
+  return values;
+}
+
+/** The order number that fits a strip best: { text, sure: [chance per character], also, score } or null. */
+function orderTextFromStrip(net, strip, allowed) {
+  const W = strip.width, N = ORDER_TEXT.LENGTH, D = ORDER_TEXT.DRIFT, SHIFTS = 2 * D + 1;
+  // Ink per column from the tops to the feet of the letters (T's bar and L's foot count), the less of two heights.
+  const ink = new Float32Array(W).fill(1);
+  for (let k = 0; k < W; k++) for (const shift of [D - 1, D + 1]) {
+    let sum = 0;
+    for (let r = 2; r < 18; r++) sum += strip.values[k * strip.rows + shift + r];
+    if (sum / 16 < ink[k]) ink[k] = sum / 16;
+  }
+  const EMPTY = 0.075, CUT = 3.5;
+  // Places to cut: each empty stretch, and thin places inside dark ones (touching letters).
+  const cuts = [];
+  for (let k = 0; k < W;) {
+    if (ink[k] < EMPTY) {
+      const a = k;
+      while (k < W && ink[k] < EMPTY) k++;
+      cuts.push({ end: a, start: k, gap: k - a, cost: 0 });
+      continue;
+    }
+    if (k > 0 && k < W - 1 && ink[k] < 0.45 && ink[k] <= ink[k - 1] && ink[k] < ink[k + 1]) cuts.push({ end: k, start: k, gap: 0, cost: CUT * ink[k] }); // cutting through ink is unlikely
+    k++;
+  }
+  // A number stands alone: a clear space before and after it. A crumpled printed line may leave a little ink there.
+  const clearing = k => { let a = k, b = k; while (a > 0 && ink[a - 1] < 0.17) a--; while (b < W && ink[b] < 0.17) b++; return b - a; };
+  cuts.forEach(cut => { cut.open = cut.gap >= 3.5 ? 0 : clearing(cut.end) >= 5 ? 0.6 : -1; });
+  const n = cuts.length, cell = (i, p, s) => (i * (N + 1) + p) * SHIFTS + s;
+  const score = new Float64Array(n * (N + 1) * SHIFTS).fill(-Infinity);
+  const from = new Int32Array(score.length), char = new Int8Array(score.length), next = new Int8Array(score.length), sure = new Float32Array(score.length), cutAt = new Int32Array(score.length);
+  // Ink that a height leaves out: without this, T with its bar cut off would pass for I.
+  const beyond = new Float64Array(SHIFTS * (W + 1));
+  for (let s = 0; s < SHIFTS; s++) for (let k = 0; k < W; k++) {
+    let sum = 0;
+    for (let r = 0; r < strip.rows; r++) if (r < s || r >= s + ORDER_TEXT.ROWS) sum += strip.values[k * strip.rows + r];
+    beyond[s * (W + 1) + k + 1] = beyond[s * (W + 1) + k] + sum;
+  }
+  const outside = (a, b, s) => Math.min(3, (beyond[s * (W + 1) + b] - beyond[s * (W + 1) + a]) / (b - a));
+  const WORST = -2.2 * N;
+  for (let i = 0; i < n; i++) if (cuts[i].open >= 0) for (let s = 0; s < SHIFTS; s++) score[cell(i, 0, s)] = -0.05 * Math.abs(s - D) - cuts[i].open;
+  const lead = new Array(N + 1).fill(-Infinity);
+  for (let i = 0; i < n; i++) {
+    let reached = false;
+    for (let k = cell(i, 0, 0); k < cell(i, N, 0); k++) if (score[k] > -Infinity) { reached = true; break; }
+    if (!reached) continue;
+    for (let p = 0; p <= N; p++) for (let s = 0; s < SHIFTS; s++) if (score[cell(i, p, s)] > lead[p]) lead[p] = score[cell(i, p, s)];
+    const a = cuts[i].start;
+    let last = i + 1;
+    while (last < n && cuts[last].end - a <= ORDER_TEXT.COLS) last++;
+    const least = []; // the ink left out at the best height, per end
+    for (let j = i + 1; j < last; j++) {
+      let value = Infinity;
+      for (let s = 0; s < SHIFTS && cuts[j].end - a >= 2; s++) value = Math.min(value, outside(a, cuts[j].end, s));
+      least.push(value);
+    }
+    for (let s = 0; s < SHIFTS; s++) {
+      // the best way to get here with p characters; the line may drift up or down a little from letter to letter
+      const had = [], before = [];
+      let any = false;
+      for (let p = 0; p < N; p++) {
+        had.push(-Infinity); before.push(-1);
+        if (p > 0 && cuts[i].gap > 7.5) continue; // too wide a space inside one number
+        for (let t = Math.max(0, s - 1); t <= Math.min(SHIFTS - 1, s + 1); t++) {
+          const value = score[cell(i, p, t)] - (t === s ? 0 : 0.3);
+          if (value > had[p]) { had[p] = value; before[p] = cell(i, p, t); }
+        }
+        if (had[p] < WORST || had[p] < lead[p] - 9) had[p] = -Infinity;
+        else any = true;
+      }
+      if (!any) continue;
+      const sums = Float32Array.from(net[0].bias);
+      let done = a; // columns added so far: a longer character only adds the rest
+      for (let j = i + 1; j < last; j++) {
+        const b = cuts[j].end;
+        if (b - a < 2) continue;
+        const left = outside(a, b, s);
+        if (left > least[j - i - 1] + 0.9) continue; // clearly the wrong height for this letter
+        orderTextAdd(net, strip, sums, a, done, b, s);
+        done = b;
+        const guess = orderTextGuess(net, sums);
+        for (let p = 0; p < N; p++) {
+          if (had[p] === -Infinity) continue;
+          let top = -1, second = -1;
+          for (const o of allowed[p]) { if (top < 0 || guess[o] > guess[top]) { second = top; top = o; } else if (second < 0 || guess[o] > guess[second]) second = o; }
+          const value = had[p] + Math.log(Math.max(1e-6, guess[top])) - cuts[j].cost - 0.8 * left, k = cell(j, p + 1, s);
+          if (value > score[k]) { score[k] = value; from[k] = before[p]; char[k] = top; next[k] = second; sure[k] = guess[top]; cutAt[k] = a * 4096 + b; }
+        }
+      }
+    }
+  }
+  let end = -1;
+  for (let j = 0; j < n; j++) if (cuts[j].open >= 0) for (let s = 0; s < SHIFTS; s++) { const k = cell(j, N, s); score[k] -= cuts[j].open; if (score[k] > WORST && (end < 0 || score[k] > score[end])) end = k; }
+  if (end < 0) return null;
+  const found = { text: '', sure: [], also: [], score: score[end] / N, cap: strip.cap, spans: [] };
+  for (let k = end, p = N; p > 0; p--) {
+    found.text = ORDER_TEXT.CHARS[char[k]] + found.text;
+    found.sure.unshift(sure[k]);
+    found.also.unshift(next[k] >= 0 ? ORDER_TEXT.CHARS[next[k]] : '');
+    found.spans.unshift([cutAt[k] >> 12, cutAt[k] & 4095, k % SHIFTS]);
+    k = from[k];
+  }
+  const first = strip.path[found.spans[0][0]], last = strip.path[Math.min(W - 1, found.spans[N - 1][1])];
+  found.area = { from: first[0], to: last[0], middle: (first[1] + last[1]) / 2 + (found.spans[N >> 1][2] - D) * strip.cap / ORDER_TEXT.CAP, cap: strip.cap };
+  return found;
+}
+
+/** Stand slanted letters upright (a bent label leans them): the lean that leaves the clearest spaces between them. */
+function orderTextUpright(values, W, R) {
+  const middle = (R - 1) / 2;
+  let best = 0, clearest = -1;
+  const lean = (k, r, slant) => k + slant * (r - middle);
+  for (let slant = -0.4; slant <= 0.401; slant += 0.05) {
+    let clear = 0;
+    for (let k = 0; k < W; k++) {
+      let sum = 0;
+      for (let r = ORDER_TEXT.DRIFT + 2; r < R - ORDER_TEXT.DRIFT - 2; r++) {
+        const x = Math.round(lean(k, r, slant));
+        if (x >= 0 && x < W) sum += values[x * R + r];
+      }
+      const ink = sum / (R - 2 * ORDER_TEXT.DRIFT - 4);
+      clear += ink * ink; // the same ink gathered in fewer columns counts more
+    }
+    clear *= 1 - 0.02 * Math.abs(slant);
+    if (clear > clearest) { clearest = clear; best = slant; }
+  }
+  if (Math.abs(best) < 0.04) return;
+  const row = new Float32Array(W);
+  for (let r = 0; r < R; r++) {
+    for (let k = 0; k < W; k++) {
+      const x = lean(k, r, best), i = Math.floor(x), f = x - i;
+      row[k] = i < 0 || i >= W - 1 ? 0 : values[i * R + r] * (1 - f) + values[(i + 1) * R + r] * f;
+    }
+    for (let k = 0; k < W; k++) values[k * R + r] = row[k];
+  }
+}
+
+/** How many shapes of a line look like capitals or digits: names and addresses are mostly small letters. */
+function orderTextCapitals(net, strip, line) {
+  let good = 0, all = 0;
+  line.forEach(k => {
+    const a = Math.round(strip.place(k.u0)), b = Math.round(strip.place(k.u1));
+    if (b - a < 2 || b - a > ORDER_TEXT.COLS || a < 0 || b > strip.width) return;
+    all++;
+    const sums = Float32Array.from(net[0].bias);
+    orderTextAdd(net, strip, sums, a, a, b, ORDER_TEXT.DRIFT);
+    const guess = orderTextGuess(net, sums);
+    if (guess[36] < 0.5) good++;
+  });
+  return good >= 4 ? good / Math.max(1, all) : 0;
+}
+
+/** Characters possible at each place: a date from about the last year (YYMMDD), then 8 letters or digits. */
+function orderTextAllowed(now) {
+  const year = now.getFullYear() % 100;
+  const digits = list => list.map(d => Number(d));
+  const tens = Array.from(new Set([Math.floor(year / 10), Math.floor((year - 1) / 10)]));
+  const ones = Array.from(new Set([year % 10, (year + 9) % 10, now.getMonth() === 11 && now.getDate() === 31 ? (year + 1) % 10 : year % 10]));
+  const any = Array.from({ length: 36 }, (_, i) => i);
+  return [tens, ones, digits([0, 1]), any.slice(0, 10), digits([0, 1, 2, 3]), any.slice(0, 10)].concat(Array.from({ length: 8 }, () => any));
+}
+/** Is this the form of a Shopee order number, with a real date from about the last year? */
+function isOrderText(text, now) {
+  const m = /^(\d\d)(\d\d)(\d\d)[0-9A-Z]{8}$/.exec(text);
+  if (!m) return false;
+  const date = new Date(2000 + Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  if (date.getMonth() !== Number(m[2]) - 1 || date.getDate() !== Number(m[3])) return false;
+  const days = (now - date) / 86400000;
+  return days > -1.5 && days < 400;
+}
+
+/**
+ * The strip of label just above a barcode, straightened along the ends of its bars, with printed lines removed:
+ * { gray, width, height }. The order number is there, often touching the lines of the label's table.
+ * `bar`: [x0, y0, x1, y1], the middle of the barcode from end to end; `side` 1 or -1 picks which side of it.
+ */
+function orderTextBand(gray, width, height, bar, side) {
+  const long = Math.hypot(bar[2] - bar[0], bar[3] - bar[1]);
+  if (long < 120) return null;
+  let ux = (bar[2] - bar[0]) / long, uy = (bar[3] - bar[1]) / long, ax = bar[0], ay = bar[1];
+  if (side < 0) { ax = bar[2]; ay = bar[3]; ux = -ux; uy = -uy; }
+  const nx = uy, ny = -ux; // away from the barcode: up, when the text reads along u
+  const pixel = (x, y) => {
+    if (x < 0) x = 0; else if (x > width - 1.001) x = width - 1.001;
+    if (y < 0) y = 0; else if (y > height - 1.001) y = height - 1.001;
+    const xi = x | 0, yi = y | 0, fx = x - xi, fy = y - yi, k = yi * width + xi;
+    return (gray[k] * (1 - fx) + gray[k + 1] * fx) * (1 - fy) + (gray[k + width] * (1 - fx) + gray[k + width + 1] * fx) * fy;
+  };
+  const at = (u, v) => pixel(ax + ux * u + nx * v, ay + uy * u + ny * v);
+  // Follow bars from the middle to their ends.
+  const ends = [];
+  const reach = Math.max(4, long / 16);
+  for (let k = 0; k < 110; k++) {
+    let u = (k + 0.5) / 110 * long;
+    let dark = 255, light = 0;
+    for (let d = -reach; d <= reach; d++) { const g = at(u + d, 0); if (g < dark) dark = g; if (g > light) light = g; }
+    if (light - dark < 40) continue;
+    const limit = (dark + light) / 2;
+    let start = -1;
+    for (let d = 0; d <= long / 110 && start < 0; d += 0.5) { if (at(u + d, 0) < limit) start = u + d; else if (at(u - d, 0) < limit) start = u - d; }
+    if (start < 0) continue;
+    u = start;
+    let v = 0, miss = 0, last = 0, lastU = u;
+    while (v < long * 0.6 && miss < 3) {
+      v++;
+      let filled = 0; // between bars it is light: a row that is dark all along is a printed line, not the bar
+      for (let d = -4; d <= 4; d++) if (at(u + d * reach / 4, v) < limit) filled++;
+      if (filled === 9) break;
+      let best = u, value = at(u, v) - 1;
+      for (const d of [-1, 1]) { const g = at(u + d, v); if (g < value) { value = g; best = u + d; } }
+      if (value < limit) { u = best; last = v; lastU = u; miss = 0; } else miss++;
+    }
+    if (last > 2 && last < long * 0.55) ends.push([lastU, last]);
+  }
+  if (ends.length < 25) return null;
+  ends.sort((a, b) => a[0] - b[0]);
+  // The edge of the barcode, every 10 columns of the strip. Some bars run on into a printed line or a letter, so
+  // the fit leans to the lower ends (a line through about the lowest third of the nearest bars).
+  const W = 960, H = 108, margin = 0.03, BELOW = 0, step = long * (1 + 2 * margin) / W;
+  const nodes = [];
+  for (let k = 0, first = 0; k <= W / 10; k++) {
+    const u = k * 10 * step - long * margin;
+    while (first < ends.length - 15 && u - ends[first][0] > ends[first + 15][0] - u) first++;
+    const near = ends.slice(first, first + 15);
+    let base = 0, slope = 0;
+    for (let round = 0; round < 8; round++) {
+      let w = 0, su = 0, sv = 0, suu = 0, suv = 0;
+      near.forEach(p => {
+        const x = p[0] - u, off = p[1] - base - slope * x;
+        const weight = round ? (off > 0 ? 0.3 : 0.7) / Math.max(0.5, Math.abs(off)) : 1;
+        w += weight; su += weight * x; sv += weight * p[1]; suu += weight * x * x; suv += weight * x * p[1];
+      });
+      const det = w * suu - su * su;
+      slope = det > 1e-6 ? Math.max(-0.5, Math.min(0.5, (w * suv - su * sv) / det)) : 0;
+      base = (sv - slope * su) / w;
+    }
+    nodes.push(base);
+  }
+  // A label bends gently: a weighted straight fit through the neighbouring nodes takes the jumps out.
+  const SPREAD = 7;
+  const smooth = nodes.map((_, k) => {
+    let w = 0, sx = 0, sv = 0, sxx = 0, sxv = 0;
+    for (let i = Math.max(0, k - 2 * SPREAD); i <= Math.min(nodes.length - 1, k + 2 * SPREAD); i++) {
+      const x = i - k, weight = Math.exp(-x * x / (SPREAD * SPREAD));
+      w += weight; sx += weight * x; sv += weight * nodes[i]; sxx += weight * x * x; sxv += weight * x * nodes[i];
+    }
+    return (sv * sxx - sx * sxv) / (w * sxx - sx * sx);
+  });
+  const edge = x => {
+    const k = Math.min(smooth.length - 2, Math.floor(x / 10)), f = x / 10 - k;
+    return [smooth[k] * (1 - f) + smooth[k + 1] * f, (smooth[k + 1] - smooth[k]) / (10 * step)];
+  };
+  const out = new Uint8Array(W * H);
+  for (let x = 0; x < W; x++) {
+    const u = (x + 0.5) * step - long * margin;
+    const [v, slope] = edge(x + 0.5), n = Math.sqrt(1 + slope * slope);
+    for (let y = 0; y < H; y++) {
+      const d = (H - y - 0.5 - BELOW) * step;
+      out[y * W + x] = at(u - slope / n * d, v + d / n);
+    }
+  }
+  orderTextEraseLines(out, W, H);
+  return { gray: out, width: W, height: H };
+}
+
+/** Paint printed lines (long, thin and level in the straightened strip) in the colour of the paper. */
+function orderTextEraseLines(gray, W, H) {
+  const paper = new Uint8Array(W), print = new Uint8Array(W);
+  for (let x = 0; x < W; x += 16) {
+    const list = [];
+    for (let i = Math.max(0, x - 40); i < Math.min(W, x + 56); i += 2) for (let y = 0; y < H; y += 2) list.push(gray[y * W + i]);
+    list.sort((a, b) => a - b);
+    paper.fill(list[Math.floor(list.length * 0.8)], x, x + 16);
+    print.fill(list[Math.floor(list.length * 0.04)], x, x + 16);
+  }
+  // A line is a chain of thin dark cells across at least half of the strip. Rows of letter feet can look like
+  // a line too, but no number is that long.
+  const THIN = 7, JUMP = 42, LONG = W * 0.47;
+  const cells = []; // per column: thin dark cells { x, a, b, m: middle, count and start of the longest chain ending here, prev }
+  for (let x = 0; x < W; x++) {
+    const here = [], limit = print[x] + (paper[x] - print[x]) * 0.55;
+    for (let y = 0; y < H; y++) {
+      if (gray[y * W + x] >= limit) continue;
+      const a = y;
+      while (y < H && gray[y * W + x] < limit) y++;
+      if (y - a > THIN) continue;
+      const cell = { x: x, a: a, b: y - 1, m: (a + y - 1) / 2, count: 1, start: x, prev: null };
+      here.push(cell);
+      for (let back = 1; back <= JUMP && x - back >= 0; back++) { // gaps are allowed where a letter touches the line
+        const others = cells[x - back], reach = 1 + back * 0.05;
+        let joined = false;
+        for (let k = 0; k < others.length; k++) {
+          const other = others[k], apart = other.m - cell.m;
+          if (apart > reach || apart < -reach) continue;
+          joined = true;
+          if (other.count + 1 > cell.count) { cell.count = other.count + 1; cell.start = other.start; cell.prev = other; }
+        }
+        if (joined && back <= 3) break;
+      }
+    }
+    cells.push(here);
+  }
+  const lines = [], used = new Set();
+  for (let x = W - 1; x >= LONG; x--) cells[x].forEach(cell => {
+    if (cell.x - cell.start < LONG || cell.count < (cell.x - cell.start) * 0.5) return;
+    const chain = [];
+    for (let k = cell; k && !used.has(k); k = k.prev) { used.add(k); chain.push(k); }
+    if (chain.length > LONG * 0.4) lines.push(chain.reverse());
+  });
+  lines.forEach(chain => {
+    let k = 0;
+    for (let x = chain[0].x; x <= chain[chain.length - 1].x; x++) {
+      while (k < chain.length - 1 && chain[k + 1].x <= x) k++;
+      let a = chain[k].a, b = chain[k].b;
+      if (chain[k].x !== x) { // a letter touches the line here: only the line's own rows go
+        const near = chain.slice(Math.max(0, k - 6), k + 7);
+        a = near.map(c => c.a).sort((p, q) => p - q)[near.length >> 1];
+        b = near.map(c => c.b).sort((p, q) => p - q)[near.length >> 1];
+      }
+      for (let y = a; y <= b; y++) gray[y * W + x] = paper[x];
+      if (chain[k].x === x) { // and its soft edges
+        if (a > 0) gray[(a - 1) * W + x] = paper[x];
+        if (b < H - 1) gray[(b + 1) * W + x] = paper[x];
+      }
+    }
+  });
+}
+
+/**
+ * Read a printed order number in brightness values (0-255, row by row):
+ * { text, sure: [chance per character], also: [next best character], score } or null.
+ * With `bars` (the middle lines of the barcodes in the picture) only the label above a barcode is read.
+ */
+function readOrderText(net, gray, width, height, now, bars) {
+  now = now || new Date();
+  if (bars) {
+    let best = null;
+    for (const bar of bars) for (const side of [1, -1]) {
+      const band = orderTextBand(gray, width, height, bar, side);
+      const found = band && readOrderTextIn(net, band.gray, band.width, band.height, now, [[1, 0]]);
+      if (found && (!best || found.score > best.score)) best = Object.assign(found, { band: band });
+      if (best && best.score > -0.25) return best; // clear: no need to look on the other side
+    }
+    return best;
+  }
+  return readOrderTextIn(net, gray, width, height, now, ORDER_TEXT_WAYS);
+}
+function readOrderTextIn(net, gray, width, height, now, ways) {
+  const allowed = orderTextAllowed(now);
+  const shapes = orderTextShapes(gray, width, height);
+  const candidates = [];
+  ways.forEach(way => orderTextLines(shapes, way).forEach(line => candidates.push({ line: line, way: way })));
+  candidates.sort((a, b) => Math.abs(a.line.length - 14) - Math.abs(b.line.length - 14));
+  let best = null;
+  let tried = 0;
+  for (const { line, way } of candidates.slice(0, 60)) {
+    const strip = orderTextStrip(gray, width, height, line, way, line.length >= 14 ? 3.2 : 9);
+    if (!strip || orderTextCapitals(net, strip, line) < 0.55) continue;
+    if (++tried > 12) break;
+    const found = orderTextFromStrip(net, strip, allowed);
+    if (found && isOrderText(found.text, now) && (!best || found.score > best.score)) best = Object.assign(found, { way: way });
+  }
+  return best;
+}
+
+/* The trained network: one row of whole numbers (-127 to 127, times `scale`) per input, in base64url. It was trained
+ * on made-up characters and made-up label photos only, never on customers' labels. */
+const ORDER_TEXT_LAYERS = [
+  { size: 128, scale: 0.0090970239,
+    bias: [0.098,0.032,0.419,0.341,0.449,0.613,-0.017,0.368,0.404,0.296,0.091,0.14,0.344,-0.065,-0.238,-0.01,-0.244,-0.438,-0.07,0.342,0.387,0.131,0.328,0.485,-0.289,0.101,0.001,0.335,0.029,0.272,0.013,0.16,-0.049,0.29,0.219,0.408,0.205,-0.075,0.091,0.325,0.112,0.224,0.296,0.049,-0.031,0.1,0.016,0.375,0.416,0.224,0.168,0.349,0.472,0.415,0.558,0.366,0.118,0.407,-0.646,0.047,0.129,0.154,0.789,0.534,0.437,-0.023,0.37,0.268,0.396,-0.35,0.336,0.194,0.06,0.481,-0.228,0.87,-0.29,0.414,0.678,0.523,-0.363,0.192,-0.355,0.388,0.203,0.683,0.053,0.096,0.172,0.568,0.649,0.127,0.207,-0.118,-0.141,-0.177,-0.207,0.18,0.071,0.539,0.067,-0.171,0.278,0.446,0.523,0.304,0.229,0.003,-0.012,0.426,0.394,0.278,0.413,-0.023,0.342,0.176,0.149,-0.218,-0.516,0.155,0.755,0.576,0.318,-0.531,0.241,-0.1,0.202,0.374],
+    weights: 'BQEHKvEPFP__ARUH8-j_CQ7nD-z-8gIl2wH0_hkGA_MCBx3_5-r6AgD5FQ75-fwTAiUO8PvnC_8N290F__b4_fj1DwPQAQYQ_0QWDwH9CRD3DPT38Qrt7_v7AgX9ABoM9vna9_r__PsY9CcPGRDc9_0I-QLuEe4HFfv4Eyj7APz48vgy_AsW-PD8GRryAv4DA_QBAxPyCxfoEusYDwHrAw3-DAsI7QwUAwz9EfsK5AjyEg_57wvsLg7B5__z8wEX99MO__8DBQ3_YwkI9w4LD-gN_eH08vPk6vjz5QAAFBP19dsP_foGBxjyOAUEGuXZ_hsBCvoQ7Qj-BQQMIQL-9Oz6CDX5BP3b4AkBEgX3-fjfGwL0IPn6Kvgf8wsH__EA8_gqAf_3-Aj8AAQZAQzv_PMdGOT3BQkn_Yvw_-r28hvx6vwB8v7pJeppIwv_8wz-8RnZ_-z66_kEBvLq5wAQ5f36_QEK7Q0FJRtC9v8d794DFw_18y3i-wkK9f8gEPoE5wb1QAH6Lubf9_D6-f3sDu33_SQH_xEn_QTmAv7i6B8FBDLo--34Bvjr7xkMDggEDBD3zgHs8Pvsgf4WBQoCBggKGQMI-uMUFmsIDRcCAAPoIOMJ-vT85xboEhDZAAzS6_v7-S4BCSIS-DDuHAT57Pz19e7YIe_h4gT8CCYN6_kN7_UkDA8j1wkA4x4S8vcS7Ozv-BcJF_QAKhABAO_fF_QpC-Dn7-_xAN7_LwcSBATtBgvuARL5LuWFDCQPFBDq9ebzGhfz-gcpRv2-9gL66eMH3Pj6HPjZBQooHd0ABcbf8BXxCPAOGBAAM-0WAfzp7Ab_Dgjz9Pvb7wDvEQIFC_MGAiwAC-_qFATy6dPp5_naCAzX-Ogd4ugTIwQS9uMa9AT29-Hx8vf5-dch_yQD9Qe16hEKDfMR2qnz-_4E3-7-AOEZ_Q7tHBAm9N_oCgfy8BX1CPAP9OMRHyUi2wDp4Of6FOT-9gjqFPYe9973_vv___7cDtYA5vz77-TrBP0g5fb0JQn7-PQY0vax3hjpC-P76f7iEP3uDBIw9Pf2JxDnG8zxHfkK4wgIwPrsGgb95-vpHAEH8gDv2Q0G9g4G9QkL6Qwo8P0I1xvk8vkh_9vf5fwYDyn6-gEkFhcsAOkF4iYAGPUuH-IE6gz_7vAPEtn95toHBRH19iT75uzzCv76-OYJ_wDvFirY-MrqEt0vAd_5-s_98BIN6BzpAiwQKO4J8S8P-P_zBfTu5f4N9gUCDvw8CQHo_-3fFAD0H-oUA-nwBB_4CgLs_dwC5QP_BeoiIhX6AAr-DRPwAQgA-xnHIf8M0xgC-B0IEg7A4RfxAw3cB-jM8dz8AALdKvvpBPoY4xUI7_jyLPMC8gX65Q0Vxf7J8f0A8_7h9u_4CRnu8Rf8SgEj6RUeCwcT8AQoEvUM_CXx_yYY7sX_9QvyFPQV_-vqABTjCgP-Df7xFfr9DBgLJfsEHAbyBOf2HQD9DMsVAAvzGA_5CQAI__Xo_QcbA9MS7-UP9wkAA_Ei9OcD4QAL4gHTAtb3GO_7BD7nHzLq-hbk6_4N0er2ECLYC90L8hI5BxT0Fw74LBfu7gsq8ygG8OkRCRD_uQH0D-_tAyIR6OTxGOwrHQEQGfQs9e39D-Q0COYV5Onw6fkJAPINvtf69AgWC_gXET8O_Nzd7xML-iXmFAL_Cggo3gcR-QIc_N4A7NMbAg8YC_QhMu7kIxAqDgT9_QDu7ADy_-b_ETUJ4zkPDvkMDO0a4gMDCxcKOAIU4fH76_nEF_4d-ekZCvnh7eYfzAQmHggy8_f6CgwrCBr7-APv8_AG0AEAAxPt3tzpCfUM-NcIOgDv-unq_vcZFuwBGPUTBi3eF_HsAC783gX9FAQK_icPJxAN1_r7Bx4dDyff6wTw9OsK2NntHvD-Cwf4_vz8Aw3hBQu0GSAVCQcR9fIJCMfcBgQI_Dfl3-vu4BfZ5f0ZDhrq7_we-erq-R_q5vn7_NkB8wAeKxLo6P0MBR367AgTADH7ECERDCYXHAHu8fn2BOn4Hw7sAgQY6gs26yr1GwokHQTU8PcOJPIfO-kKNQjX-zYN1u8JDwTG-hANBvji9d30B8sUB_fwAhr0_vMUud0b-AP-IeX67wP1B8zt_gf9JvTO9yr3_RXzAAIK-icV-Pb8APQVBg3oB_nz3PDV7BDzQvkJ_yUrMCsb7dzkBgMTAwYG_e76Aw_-4QDZL_gSIiEO6trd__IKEiUE_QQ28dcH9x_n7_QL9_zh5f_8-h78B_QVzffs0P8P9wsKCCPA8u8F_vAm5-HsHQUSIOLh__YbAOQHGCHe3ej__v4DCRECAvIAAefyDewY6-3OD90ADRMnHRMABBAY8Skl6gAeHvwZARAi9fHuDA35Be4K_PYgAP_h7Mru-esYFgbnChYWyx3oJe4w-gMKBeYcGfbi-gcL1gHxE_P4B-4Q-wzwCLLz8PUH-_j--QENDugvEP4NEgEX1gof7PnUAuQnExchDvjy9wD84g_42AXq_9gdFfEz-_cRCxkoz_70C_3m7xYR3yfxBCj-FgUQOALq9hve-gHXBfHT7wsH3_rq4QsB_g_gNu8V-hb5EPEIF_8HAPIcC_T69_0RD-0E_BgEDQv4lB_uC9ED9AoE8Psc4zLzBgD98w4ABSzrC-EO8g3l8t4S2fobAA3pDyTvAwgBBR79B0X0CRL0ER7d7-794gviCQsMANcVDhYlJQ5SBdwHGfPt6vgJ5dQF9g_oBvLhAfnZGeH_6wgODwwK8vL59eo37A8O_f7bMQf6_BQJCAUCB_SE_t4s7xn-Iuvk9xTeEAoZI_rrA_H8GvcF4AnfAfwC6f_y-_cAAeQF_AwPK-_3CAEjZuUH-hMR9O_l6gIDBuPi-wLkBQ8KCwkVBzkR9BDw-AD5A_MBwBgJCtUA__8fAtUSCPrfCQUI7Pnc8yvw4wwTEfMDFfga8P8SHwTc6wb-6rD-_AMDGwIN7ugEJ-QD8woW-vLy_ww0-CECDPbtGAvwBf8lDwAB_Q8R7gIb-hPv_BVt-_7yAiMC_AT45w8F7RP6Gdz67xgMDAz9MhgC-BADCusA-PvYJfoF3CQI6g8W2w4LCgccDgAT6wfvBAAJAvzg4_AB-g4aAwD1_fUC7v75x-7mCgQW_RIG_v8g3SzeAAT94vL4DAgHJg_0BfgZBvwP_RAGAOwGEgkD6iwB8u0cFUHy8_PhAv4A9_EDFPPn_uz15QAJ9hUaC-0kFw_8Fhv4-QPo7O8N-wnsLOnc-P7r9h3p9fYVEf0TDP0ACPn_8uoEEvX0HfYFCf0H9vvr-_vYBfH-9AbLARQZ8PvpO-sBF__t6fcVFRElB_P_4iD_AhAf8wEA-BESG_3sL_YM-CbyGg337Pz9_woG_BUGFfoO4_D9_f7uAPn6FxEGFwj6AvYXHfr67fMa_wP-_OwBAOYS8AkJ7_X4C-YM5vjv5PQS_fsk8Pb_Lw4KGgH2AAsE8S7iCPf6_AMG3-X_8BITCgoKCvQP-AwN7PT2BQMD5h7y8vn71wAK_9vw-PQS1AL5-fAeAw0E7dQB6Qr79B0MDf31GgfsGgwF-PsK7AsO_93yDB8cEfP9_RMOARn8-Pkd6RkG_AHZ5AAS6AP6EfLv_eDr9Bj0HQ79_SAR__YNBPD8MObv9QH4EO3qA_jxDg0c2_cpCQL-DgH6-NwL9wzaCevw7fXUAAnvze_2ASXuAffo-w70-g7y5QMC_gPyLQz9Efr5ChD08gbz6QzvAwsQ5foL9SUV9_n5GxLrDB35HwL1CQ8B89P8BAD0MM0DD8nl_OnlEAjvFP38FBXM8_kLEQE49_j49AgA9t7v9Q4BA_PZJz0GFO8I5u8A6g4B9QAEEhDpDtgADNjT-gL-NP0G_w0YIvQCEt7q-ugO6vgd9wLm_BX9D-cX7_n6EPv49QTmCf7tEwYQ4fAM8wYSEfoIE-geCQr-yfMwHAId6P0V6eT57BEcDP4WDfT4EOsN3RX09VP4-fD7FPb_4RH3CvXmHg8MHe4E8PsByQbVEgT0DPIeDR4G1AATytPoDPUT8RX04w7y2gcZ7O36BAfb9DH49vbw9e4j9gUazvcRBhAVCQkW5-Mf-Afo7t31ARYfBRP8ExIR1ALZ6vcIFwnI4vf26gbj-AcNCSwG9Aj18icJ8u30MPz5EAgo5gj5JhQF9vL9ViUM-v4DAtnQJ-D-Evj57BAsDSbdABHk1vgCzg_v6_D99_gH4_n37gQI4PHrEv_7-N3s9v72HAXfCwX8_QgEEC8B-fXsEAwI0_jzQg7iE_7uHh769v3nBvcF5_Pm8ArlANfwBv38BhD06ukDEwjzDvkb8N7_GyD0FOz3SiDp6PXqBwXpFO4IzOwR5fg4I_v4-iobI-YAFAWM-xLdD_HsGgLuCvvy-Dfm4P4C1RPv-vvyGfAKD9bsFeL43vIgD_QdEAbo6OADCBDa6-8L8vAl-goOMu8qNDQJHhoASg4E9r_z7uLx3_0PMf3W5B778Qz7zhf3A-EY_fMH_fo8FAIMGbz35-n7FgG80ODuCxQW8g7pJPkdFwDpILgrJggOEPT0H-_iQ_Lf-CD5_8vj-ckl9-rZ5hEH4_oLAAHUAfnZ4Af78_bx6vz3HBbE0fS84RwQGv0U8QIaHgTaBfQwBxgD7y7Z6BDsAvsk_h3VLA_lHQnkGeLz4gUFIvXX_icmCucU8hnSDAvz-vf2JfgQ3P37-AQK9-EqAA8Vyh0cHv0VFd0w4PQa8NHzChL60-7W5vj58wD54A8Bzf7l7MfY99EFCAoH9QHxAOIFHeUE9ezoJ_rYBfQL5B4I7PXsATgNEvATHOT0D_3dKzH3Id76ByAKKN4n5A3l8vwHJSME7yMq8yYREP0RCgLh7-I46hDsEPf63v3sGjQA6Tfv6g8U6xL48wkC2yjz3wEMBvLsFLv1-QL8HAbtCQvc9vgYzMPw1SLW-gP49e0M7_wmCwg30unx590N9RTf3-_YJOABIf0e5A4b-PgO7vcnSukz_9MN_xUP1CL8CwnyGDcc8wDVDy_OAwkLAvnREtX8Df32ENbZ6__t0PnkCwAKQNLo7e0C_wfx-xf-6OOx9QAABPYq2CD4AwMeAe8gDt0y_wPo2vsBCegKGQsGCBrC7EfqETDy-fkG3AvoB-a33NEc8fwhEPjVMg33FvoB7x8hBDkm1Prn8RHpK-8jEQMFEh_uGssMF9kPKOcEJ9oO3u0N-w0C_8feCtEJ_svXAAAU-fANA-gC9fjlCQrw6NT0AQ3uFCvmGBAH-PcIAPcg7Brx7L7K8Bf15wkXBCASGdTBFyMyAQQdIvgxEu_q--rUzR8NIPoG6O4L_PUPAfjv6xoC_Rrs_P_wHhYV7fseHAU56NwK1QkCz_YL_PYTzg7mHijfBwYB3AUE-fkA3-cACQ7e7_gA7wgfCM0g8O4s9BEBJQIeIwkOBAXm8P8O-RABK-P47dYmGwb86hP3JiQIyNLfAgMhDSUM4CUfGuT26-zqL-sIx_AM8BTf8N3T5AizDgHlBugQ8RL9_Abb_wAtFi3g8Q0HASvoEAfRAAbw6_3zL9j34hH3CjQnFfLu3AAKA-0F9hzvHNfv3BHo9y4M6ggt_R4QKwnwEfHlA_EsEiAD9OgP_DAV5i_6DQYLA_XO3cbu_A4HCCvYJSTaEfQTF9v8HAn06AgK--0U-d7Z-NEL_er39w0J9_ry9t4F5iQZDtrl-fAB9xzs8-z7JgLtC-366tbbIxMMBREBCOT3AOr33ij8CNgAwP3TBvD7LSkDMBj1F90l--8DEBf-FgUJKc4T7PgP-_HCCfroBfoW2sq16-vcFR7uCdcwH_MhBQEBFvsTBhrpHv0C5AAZ_ecS5wgU5e_wHQEADN4i-uMTAQwR797wChLoMPH52u0BKOgOAgrz3eIjEgYt_PDtEvcA9-TqCvQQ1PDXCfr_9-oFBdgeGegH6xT_ChoJ_PgnGwU4-xzj-Azr-uIT7t8QGhXQ3vQNCfUYAPcC_PcS9QLp_QP3Ag_2-vkONfrj8xUNABIFAvLy7uzrFfD35jP59gfSLBsJ3O04HwhA_ALoCuER6wYI3P_MEN4QDA0O_Oj_CQAJ3dvf7xD9CfAS_iMJEwr94gktxN3e4AX7-BAfCvrcISIAHNMS_vLl5RD_7fvyCgfwHwYf3hfqAygB9hT2-BQHHhT14_Hn-CDQ6eoGE-khzBzi7QYX494H-gL6UwbI79wi-QT99AwR2xTn-ATe2AoC-AXnGdr-6hIA_gkB0BsrAOsE-vfaABrk6QcEJ-Xz69_rFAXTBeLxGQoR9f0I_fP5Cxsv6_cDEdz4A-8R-_QC_NMwKQrkBvHbGgr4Hf0QDugH8v7j8_xBFAn079kQ7AoGFPj3AfTz_v_zAAROAQfp9BUO4wb-Hx3fK_kMAQTyAREAEO4V7vvrBvsB7uTfHwEAGPb75-j2IOkA8w4I9u_e8tsU_doJ7_T27_Lq-_7c8_oKExv27BgB8P4JE_EEFgwA7x75HswRA_EdDusZJRkf9Rr26wcA7_gQ5f_q7_P3_OjyBij0_AQNC_T67zUD5gbg9_gCGQcR-xIH-_zf8wrx9wf9Ah7q--_1EPj67fIMAQAW_vny-98l4fPq-_nzBPDh4xb_5_wD7fcO8QLZBvQS-u7oF-z0AAsL5xEz7_oY9OvmFPQIAC7p6wwH5_w6F_X_9fr1CgoNBRL1FNbu-P73-AT34_7sDfv56ecHG_vgBPUStQr_EAYH8VXkDAv8EPfnGwb1Huf26uIV9vwFCvj_AOYm7Qr38S7d3eAS7wf59OP_-DMAGAAT_A_3Btj68RgB3uoH5R_66e_lAP8I-wQU8uj89_QB_w32_vsABwj1AfL89___A-n_-PId9gXtHuUFIgXzDRwGBv4o8_4Y5xb9_eXfBfXiAg7pCwIK6BkXDvQMCQzmCf37_vX3Bw_5COMADQTw698TCNj98evq_eLnCufm9vT8Cg0W6AsH4foC-e8BBwgFKwf-G9_TAwH_HwISAfYVDQn9E-X7-A0e_Oz-4_4aAv405QUT_woG_PIiE_QEAAEJKPz5CBvzAg3lBQAQ7ekACfP5DuUBC__k_BkN9v0GAQLmBgL2__MCCe_45wAK1uX04wgB4wwG7QDq3-ID6_H84fMTCSj1Hhz5Egfb3BQDCvwf7gv3-uHgIgYE-fsA5gD0CgEOAfzm7P8Z5CHtAhbzDyzH_vv_5gHq6R_7BhMB9vwkCvPf8tf-Kv79ARD93er56NYO8Q4H6-4KBA7a_QQBDgwLF_0LDQMCAPTJABXUzA8JGfbl-h_5-vnZ0fTl8v3e__rsKN8eDuL7DwTcAx_v8QzoAu33--0S4_bzAPcKHPv9HTf3B_n7FB3qDvz9GfsYB9UF9gH5DvYEBev7Kg8DHuMK_MsEBTLt6Oz_GAX19OIQ__vXCvEZ6jYCKvMEzfkP9S_59gcKLBAgHdwAKNTQ-vb2H_cFERD7Btb6F_kRGAH14fYW-e4L-foH9_AkFxLpKAMX8QUcDRLt_QQFCBUB-wIaKvr9DO4AJusQ_vITCgwH_v8CFOUZ9hQvEtoNHwvz8vwgGPcS_gzg_AgbFu0O6CAN7s3f_DEWDhMa8ATd2gfvHx4fJuEDKf4w-wAZ6MfFE_cYFvryBA4I3sjoC_71-RHPJSkF_QoFD_74wBAY6wUeFwwQ8hElFwHdBg0H6QDaABkKEh4XCgQy5QMU8SAHB80CBfr9zALg5RkT_g0yEQDsEyj35yUO-hnyDB80_QkEGCL05QD4DAwHAuox_-ADAODzIfgx-PoyDyjvAAnlv9MayPg4_hMR6AUC-hId6ev86N80EeTuDf3h_wzaHAP_AOcF_P_mBw8nDsDoIgAB5-bj5wX3DvUACiAOIRgZCP0J5R3-8SruAdjQ4Q_w4SEH8e4iK_sm9BfwAg35JDnwDg4aI_4F9gDNFPL94wDz9djz9_D3_xAIAw_oLPMACkQBHDnX7yja4zHsIy8ZCiUF6Bvb3v3nFxoT6_71_OD8__0M1wzyGf8JBBAJ99cN-gQA2-bo-vcHG_cACPsXHRLbBwf6JwADEggF6fMz_vUHN_AQ8R8AHB4GAODPA-AU8e_kHxQ6ASHy-ecLzwPd8eXp5RcYH-719gADH_j-OQAQMA41CBEMKA4aOPj5JwXhHRLr6dcQ2RH9Bw8MDtEi4uMPAvPw3OvqIOrq_f0GBBbaDwr3AQwJ8RQx1gvxCgIJ4PIE8hYu_hf4MAfr-Q4K_RBaLRUaDQsHJxPiC-Ac3fLhCfgKKxEwDuIaERH4H_8lxOr8ERoB3hYHF_8g8dseAA4wIgT4FuAA6OIT6QkN58IjDQrY8CCvBAL1AwH6_AoQzAD34fLT2_Yb1fQYIhr9DNP3NRcL8fgGEhXISPf_A_LSCQfl7gkw88ogNAfpLwDoDjQEGhoSGgUGHc7e2fvy5PsUFfkL6T383QgB6wkV7_LPAd_2N_juBOkV5PUX4SkACRQVBwUPAQoHGwoKAfv82Br-7PMUEMsPFS4dCRPk9-Tf-xbi69Pu-CPb7gITCwntwtgn7ij_9xMO-wgp4iLc6t7XLQzSAvv1tCU6_uoCAOj9Cu4bNQH8_BUT9v_sFDfoKw8EBhv0HxQC9A4Y_AXp7cX67wAhBwbb4BvjBfvU_QDyBBf-2g0CCgkh9Qbz6wni7QbrBxwq3PIL_gb2A8Ix8dcr_-r_AhEgJ-76-xXw6vvZ3AIoJycQMirrLBQHDvHN9e0cDM_v7-TeKPz1-vv55vwp2wwX3QUC6ATs4er9LeskMhUEJ9nvH_v49BT9MAoH1-H6_Tj2C-AKAPv48tvmABABHwrHFu4ZESDhI_naHfL5LvUDAxYTA-r1_PkVAALtDCoK-QoHLvUCCPb9_hXl9cTX6gUN6wJHNNhDFvYKHOAL8CsN7Msl9e4dGPUQ7_Lb-QYU1QPo9_r7FgXW-AYgFzgv8gIZ8er76gDi7PsS6yjkERPzHeQI_g4hBvQI69gA_eEaBLoH8g36EtkBCOBG3t4iEj8ZBy4D5QIMAfAGB98YGvbVFDTh6OECBuUHBRL4zezl8e0BDwsp7Tb68AoL6vYIBv_54wYGCPP97hT34f22AQH7A_8d7OcPGdzyBP8MHfzz4g8g__Ms3_cH3SMCFg38A_MR8hIMABME4vsT1QAc5f3v9hndEfwO3gT_5yz18gMBKiMHI_HmAAISFwwUBhoaE9oVGxEG-AzoCwAD-hHfD_YF1-v-_CD2Ev8CE_Ma9Of_Lfrm2gct-Oz6CAvOAwAcGM_uGAAQ7AgI3u759QQLFe0DEyjx9zMD_goFIA8QAfMK_u3sGAsOBgrrEQv2AAT0_wjn_88D5RAe5PUBARfrDyYO6-zuA-0WNBUEGQT-OQz86wIOB-jXHd_zBP8QFN0j9BMC9fnkIPv6_OX-FwAUBOkHCyTQBxXw6gAQ_fD-7gAJ_d0mAOUDCf0GDeLx8ywSC_LoLQT0CQQM6ekMHgUWFuIY7Pv9Jf3sEO0AFfAAEe7y8-8B5vXw_N4O_iLmARoEFwAIAQLu6gAQMhYPCO0V-CT3ExH35fccx-sQ4xXk7y0F_8TxBPr6Gezz5fEV_RsT_fU3DgcM-ejwCicQ8eoj_u33HvvrAAL1-xH8-gbwEgrqCgAYEAg9FfHrIBUCIv7wCQbr-OP-CfcABeYB-QAV2wcF3fL5-g4PLCgE7dQM-hET9QzzDALg7eYtBv745v79Jwf7AeXS5AzcBugFEfHrFhr0_fMSCg8A4A4S9_kL8A0L-AkSKP_oCPLtEfsPDgUUB_YF9_36_v_7BhMSDeDwJw34-ycM9xYZ5RPv_PsdDgzz69sV6Av76O33zAIAABL1-Pzu2f_aEBMPIvrutvgCLvv6_fz3FtwdHvcJ6xL_AhMQ9wbk_wQZ9PP_CP_a_-sZ8PQRB_nsEgDaAgkPChgE9wAb_PAWF_MK_fz9-eoN_vvyHRAACff49fwMHRcFAPsI_OkLBg_-EPfhAv7vCBkL8AT_9hAC7gf28e_zAwMACPIH_ePlEuLo9Aoz4gW46fkHFQcP_gD9yxAK-hXbE_zv_Ari7frnCuEDGuMBBPb96hby9j8O_OjxC_8BEfwCGwP3_Br5FPsJ1Q_D9f8B9_rm_Bgl_e3_8e_eDPwmCwviBdsKC_IMEQUl7x4H9gX0-xj2__raDALpDgv78w3-EAAI-gLs-_oD_-sIEeLw69vW_voO_AXsJgbP9hXc-gsW6gH1_wb66_vvydnx8_v2DxTnAArzCPQQ4u0BBxAS9A76-wPvARYGBPgQDOoB9SQEGAbpBgwR7gv9I-32APQCHhAF__rp7gD79_sQ_srp-yQNDe8B7fn27gIF5Qf87v3pAPDb_xTuDfntBPTs5-rz1gIHA_zW8QMWCuwDAfPu9vEBJgwG_wPy_Pzi_PQN6vcT_e4ADOf9CggTBQXuCQnw-v0C_OUGEgkHAej-BwECHegPIQX9Gvv__wAg-f0HCQj7CgTjFPP-EQHe8Rbkxe3vFBoF-hv9DujiAfMLGAXjBdYAKt74CuoMEdUM6eT1BvffCP0HCuP4_B4W6gsD5Qbz2fgVCP0GKN_45r3s9Ab17v8n_Qkg2fD8-wrm6wn1D_L5F_sZ6PpH7PUD7AX3_wcN7foVD-s28wgH7QcNC98TB_33_foe1vfH8_HzCNnKBP0QBAoFHQnzAfoOEdTzE_ER2gAmxw0fAv768RP0w_MHwswSFOz6794wJAn1DwMOBR_W7Bcn8xkM3gwB5gH-APkIBhD5_Bfn9OAaAej_AeoO5wr5BwnqEAnmDRH79xAE9xjvFywh5REOCwjtCAga9BrxAPkKHfr5_xDjAPIW8OEr-hL6FA0ZEw0vAxUg5CgYGhDlAAwA7_QJCAQD9wbc7RHh1DHyGf387yAQGAoQEvoBGtjKFQ3u-Q31Hfb9_Psb1fIOFO8XLdwBBiX0_APrAPoDBAAsHAT28Abu7xD28RALLf8GDCfqGgcSFwYE_Sz4_d7qKgP1EOINHvLw-PpQ2RsA9wgRBP8qFhIKAhjwDwj2GwcA_-0B6gXpDgT9BPsDHvnmMv_zHuv3APgK7QP82PEj-tH8FucJ_fLzAPkGEiPr3AAKDRcA6ezRBOD97-sGHv8SJCEWB_nv6-70A-P98_nxIgIbPvQD5Q0h6Q8nEQUR4vEVLO7rFhkHwBjT8Q_hI9_T-w0Z9xsHHhf9Ff_3J-wk6wADFRfsBdYb--zuEQodHxYwHvTk98zmBBTjAgvfBfzwz_3-_iPz9TIDCgP7MwTi6jAOCPbv7dLj5uUN7OUo5igPEQj0_yENGwMR6RS38P4DEQUXAO0M6AXrKwge-s_k3zIc7vT_BhPoCPb31BsN_d4tBRXt_B_1FuIfIeoLAT0GAAA4EgkA2OAdK-wp9hoPDvIh5_8B1vDb8Qj5FhwSIfrVBfD5FhENAP0CBv0QIgz2AyMH7uv01Afr_jIHCfb6Hi3u4AjwGSX9CP3_8er2FyrsDR8F9_TXEfs08AAWCe3ERDYJ2yQPEt4r3_z5IuL15vj5Duz---Pq-PQk-BLm9SsA4B0zEQIi2C3s9C0DAyoFABQM6eLPGcfr3Orq6OwWANHP2gL3FekB-gbp4vYQEfr59eYcEBPIBfMCLgMe2wkJLa362Qkc6_kNBzUY-eUlDgkgGPv6Fszy_BHdBfEOD-MBHysH7QZTFg7o-Bf76Pj99ucMqwki9P7gFPnz_wjgFwAT-z4Y7RjoB-fuMub6B__8EST07OIS2Rr9_xYB_gUN6ebj3Pnf7PvpGR_e6wf6Lt_k_REa6-H_AQEZ9z4EGQQAyvAIDyvlBvHuBEkO6xHoFysgIQUM2eo4-QLgBv_8EPkUES3tDv0zCO4JKhTxAfkV1gTE9UTS8gXuHQH1A-QTABf8GfruLBEMAQghCdrwA_ABGO27Bi38KewZCev79OX55Mv7BPzFEh4x4tzeG_wGxvvtD0weBPYO_xIEGc4W8_7gDiEU5NAC_LEKEQIDCAP1NgIECBK99wz72OAPGxEKzjDyHAEaBzAX6fsJ0wr49_3X5cLyJPnrBfsDIgv_zAAADuYHFc45-B0gAQcPGNAI2BEH9OULHh4bDw7x3ejaDt3cLe_-Bu3j_hPzBOclAvL28AkdDgfS4SAQ9jAH_xvh3AUWIAju7AwX6SQP8_Uj89ca9tv4KAID6dHW7PwRCw_q-QL2_hroExTgDQEYCSMGHugG3QVJCAEL8CvI_f_iBAAm1EAB7Bjm-zAZ-gDpxg4CFRPz3QcQJQn8AB_U_uv9ygAJCfIFIQ0YDs_p2_sjAufr6eT_Cen-Ey7LLuf1GADbHOcz9t3hFhrs8fr-_QrpFcvsDv8F9Qbm1NwI7x0FIvc_AfMBFurt8fv56gH8FwQr_er09hj_COovKwfp7-3aAOv3LP79G-L5OjLhA-jeJ_7oFw0qHA0dCAUp5Nrz3PK6Ki_b7_gR9f_nDAHd-OnpGRQP4fHex8kHDro0BQYTAu_35yfZ8fDzHejx9__89dEH5_r28_MeF-PaAg32AAwXJA0G4hgW5sYUKt8J9-v_DjgGFBIpGuYrGCQmBe8NE8sADfsN8-n5u_cVCPnvBvAX9ODr90z678v39-X__vMNBeQkGQP7BxIPAN_-5f_s-QEK9CwGAuT14wwYyPPf8CkQDRf39Q4I5tQTAQj89v8F6xfM8Qvc7gIF7PcGIwUPFwATGefyDCv70gcSCf8QChsPIx_lFwwk9xE4AOMN9BAXBQAA4xYF5_K8GAUWAOb-8AUN3tUPDdb8DQf7AA4N-vv-8yf-EfcS_SPa8hHtBCj9_Nj5HPAQCvUI5AoM9OPsA_8OA_cMA_n6wBT07gD4Gu7wHxnp7Bj-9-IE_hIYCib_3voAEvAF2w_sHR8G4__7-P9DIvYGCdv-IwT40QPrAiUSABXl9A_4Bcfr_wAJFwwX4An5HBoXBQ0M7N8VC0T5FBT88fYX4xvj8_DZAL0GI_8sBAE8Dv8U_BDt_wPt3xLx9BjhBRwW4Qjy9RXx-gIoBecFJQQMDQDn-AQLDgbvGBXi4OEeAQjwFwgBHA_55_n2CRUiEQL15w76COvp6Pbu5gUAHP_7_Q_13uIGCAo46fjY-BIBOBEIH_z9yAHuRg709gH--vUbB_Pq6MwM_fXuBiD-6xkkCyT4-NztCOcW_QsIGukBBPrzEl8F_fAcGCX66RUc7vMXBefn8voTDBMjEOb2FRPyAfgSEvoVDBXsE-39GhPt_dPwAwUA8fvzC-UOHAAm_AYOHvUD8SED9R7xCLgPG-YEIQEuC_moFvYL8QQL8_fqAwMD-e387yni5OsRKfzuC_X9K_vq5vvW5gL5FxIq7Asp__YUEQMHJuf9GgftCBjz7hf8Buv6CAMJ7hMMAPX3DvghBQ0SCAr7F_325_4BFvIJ-eju-_oV8PAG7uj7AP0C_wIB-fDvJAD5FQjqzAgE9CcA7v8RDrQb4vL6GiDd8vjm7P_19QXv9ecCAPwE3gESAvA98fPjBuv-5vQD-woT8gj28A4B9QQVsgMCHv8OGQ3z_Or67Pvx8RTwNAwT-w3vBfn0FxwM3xUDCP4HAAEaCwYS5QTt7BH87BH0-QoA_xwDCAkH9_XqEvYD4-ri6hDpHQH1-RkKw_j47OYKAv7-5e_x4-wG3eruCv3v8_geBff34hQDBPf88gEYBfvpBQIE8Qb-BgEl__vyDfMVDCcYCxMIDRX9_QEEA98FDuod8f37C_378xUCBv3B8QIE_woBIvcE8uv4_uoQFe_yCQAR7fb99BMG_vnr7PXz6PT_GiL2_SP0MfnpFPn8BfDe6yAtCQPj9v_s9_cTAhLn9BLrAf3tE_MSEez18REb4_3_7fb2CO7t9_oXDPYH5P3dHgwYAQoXExTyAvv17PQM_AH4EQL77vP57RH13b4P-wQC9f0wCgf-9Bb_-wET-vv1AA_eCBLtDfviB-nVDNzn0gb8C_frKuYHBuAm5fXx8c0KIRsQAQHoBgXtAAkZ-_fvHvLe8eIP7wYB_tH2GPfw_BT0FN4dYw365hb-FDAPF93xHxX9CfHzA_MbCw7p__cGHecBIfvk6QcBD_nYsf4CDAcAARkJ8fzvGBoIFP8N6AYAGusAC-YQAgELB-AK8eDWDwrt19gj0QUjCRf79gX1tNolGPsFDu0A7fT88xj-__AE8vrZ3f73HATs4gD_-eT0FhAR8fTzI_36EAID8fX64PQA8gINDAoO_gQQ-AMC-xAL5hL-AAgFEhT56_PCBPj48_L4LfYGJeUNDPk04VIGCAAWC_7q4_r2Bw0D8BP2_90nD9_49DHmBQbxGfj7AxS13QwW9RMAAg3JA_8BKeH56QoaAf_cBcQx9vvt8wAe_P3zERraAtgS_fHo-RX_-OwTBwb8CjXo2QcPFA0nARbwHQgPBCMW7fbrMQ37TrkH9dkN9fcrCwsi-B4Q8e7u8w8aACoB5_7q5-0D_R_Y__bk_BkFAu76E9gDJwH4-fUHItTlCvQEDScEBesH-iIz8gDyIAwUBgr3yQDf6tf1_RsK6w4l6evz3Cnz_uTp_w7lzjjzAwXxHNIABAsaIRvlHO0AAw7gCvnx-9sa5-f68QkPzBrvMUP2CQAQ9wr25tsINfkABwoP6O_ZEv74_vQO_g7r7AT8Evz84PwS6uUABQ0TzeYX4eg2A_0bCAoQGEn5AONBQQXx8AnMEMrz-8nt_P0QERrz5dz57A3k5tzw49nvMSbqB-YB9-ceBBAICwj13vs1Agnh9On15hju6Oj45QfDFPcx9AwQ6fX29xnmyvQSBAAYEi_M5AsLGuO6KfQkCyElCgnbDdDI7hPn8-sZIxPx7QrA-SjO7y8O7e_4DxME7gMX-RDw-LEZ4AA98vr-CiwgAf4U_CcN3wD_CtkC9fMmAAsB-NQU4Dj3HfDz8uzs3B4C6fr3-wrZIwzqAvjaxvYw2yLjByLiDuMJNQkJB_8XAPb8G_To_wE29NcP2voMBvIaE_kBAu74IwHyHwMP-urj-9n7GwkMFhUPAxAY9AgQAfXPBxf_5Rf6JiYPE_kFEh_g7RYSOu_5_uwfJQPmE_8pCvXj3BDTEhMO2hMQ-9Lj_QbjCvjhESP_4f4ABfHz6xnbCOn9GPT1-_r2ChEOxvAA_sgWGvgSCPP5-jDy4eUq_TH72_IUBg8cBBgREO4D8uHl4eoFCf8N5v4b-gIdDBfkG7758QgNBgkOEuYT-g4PIe0BASz9-gbtHCcKEgL7ChEz7vn0A_YXFAXpC-8L2RLW5vId--waOwjyBRft1OPs9NUQzA4u99v5EfUxJf_mDAAR2A744gn4MwsWGgMLzvoWKA2410DtHygNEP7dBQfz3djU8Bs2CwkCGgbx5QQYBc0I1xseF_3yG_P6H_v34xTv4QsZDNz3CfnlBR0X6xcFKPb9-tQL8wYN6NsE9hn1JeT3-BEP8A4wFfPyGQnp6_cn0QWm_Rvh6RreK_UM7OUfAO7bIwbaFOcDMwwlDNbv7_8SF87bNfkWDwr6-fn0CPTB3e30E_0RB_X-_-XlEP7xzxwE8RcCBuQBIes04AP79ugrExUOCc4mEtbv_fr4AP3xJeni7AgTAvrhAfz3CPsV2f37C_f0CkYZEA3p6drt6xPWG84ZSs_vJRQOBRHzAuwAHuQC7BgS4ekiJhDyDekH2wQZzgwh9hQb_PTz3eoT5fPvMgEd9yHO6SHiAMUF8dHkDS7lBw4N2fUo3TfvBRH0wAT5KOnp8gYI5Pjx7PMF8Bf88_7mLxL-_930Cf0aDCDhDPX8DwDZEBwo5uwJyRL6Pugc4BUq5971GDQK_uAG7AAE4B8NFAHo_SYb_e3w1fvn4SvdDBsbBQ339ubv7fvs5D8T5A3xGvcE8OoE-BoRxf4ZLfDv7vvP8A7uHeP6Lxnt-u4Y2_gEAifr6wLi8S7o6PTr9AQFIvXs6Oci-PT2AewdDvEdHtPjIwD6_RXzHBIx7xf8Gxzt9_cyDvL_-QoSAPwDI-IC1ezfCQAG1dfsF_fF-OggC9v7AQDvBPLq-fTXNiX66P8R59ICAQ_8ISv2JDcoCfL2_hIK_L309u4k_N7zDwjxKPXcEgUH69z3--D1CPv0-woF-hjnIgnxCx4CKMzn7xz68rokNQX3I-oIDTEPDg8WDOzfFAD9BOP4AOoAAvwM2f_O5Pj5-gHN7f_08dHo6wMV3wMHJPMKGPgKCOpD9x4CHvUK3vIT9w4LEAU-_yMgHA73Ggv47_gBGvEW-P0I9vj93dIMDP4EAT711h3w7vL_7BDiJvQSCA0C-w0l0gULG_Hf3QEcENsJ7-kYMQftHeET6_kW9fcE_iDwBwDtBBH-Ftrl7OAU8zDSEvgkGNYSEioOBPHKGus4yvob-OYG5xYABPrwxjXkBQ706hP4ABz8HuEU2vXeBQUMBykC8RAH8uwz6v8M9P70FxPuAeoK7gDv_eMD-wwG9TYz6RvrJxER9SLi8hgz-eAO9PgpAvMP-PfxDAjt7f0J8hf5AAgOAREK9PMgG_YBQ_UQ9QkU6SAFJOUY-tIK-TL36xEB2gcU-vcFAQDmFAQVMwkPFvwR6Q403gYJ9-D26Tf6Ex0E6g_3CiBQBggc6SAcBOwU-f3jE-Lw_P4TCC3uGA8LAtAxAAXmD___DQAA_PzUES358gcOAAYKFPn9GQr45QcAEe_5FDEC7ukYDgAI3f_mIg_6DfYt_xnjsA0XGMX3_A7uBuz2_gfeAAAW5RYVBRv1CA7r-TDhD_z__g3t-w4WDffzBP_yHAP68v_qEQIV7A_59gUD8_EA_xQTHgMg_QPy9w8R6uz__P3y6-T8__H1Fgjh7vb7Efz8Ctbw_QjuBgD-BCP2KP335fkQEP_iCvYJD-MC_yztD_bDDgv53Pr2AQL74QEU-QAICAkRESUFCvDq_AkJKeTx9AoH8uz6AgsMD_T67fQDGOjv-9Qn_BDkAyID9gzW9fbzCP4K9ib6EevvIwEJ2_P-Eeb_9g0F-w8BEfXtCgn8-fv9-v4P6tsYAAH9B_ALAefcG_z4DAEB-e0j0xIJD-0k-NQR_RLZEAQD_fcCAfX0BdfqAg_zCf4EEPn6yu4S8gfoAgcDBhLn4O_459H9ChnrFhMT6AP08gYV8vj__vP5DgDf-_UFBOr2HQQaDP0I--D09ATzyRIO-gIGBBXyHP74Dgn09QkK9QIA9fn2FvsH9gUF5_D66gsH_iAF8-v-EAUM_vf3C_L76RAeI_sF-_n46_sEE_Hj7_D3Av3Y4hDi9QAC8foe_PL9BhHu5QMOC_ACDSn6GB7v-wkP8yUJ_xsVBfbx7u4e-wUHAgn_-w8J6xgICfLbAQDs9AAJCAEGDfDsHOQCAfzzGgAA8fwG5ffoGgfZ7A_88hP4Fw34-fftA-QCG_rq9QmvBRAe6xMaAgHtEQAYAf_p_v4IBMrPDh4E3wTxCP7w6QT_Be33Dh8c_wQaM_oVItn75BsoLiMSHw7i2vcA9RbnCxEPFvoB-__y-_r_8bsw_trvDQQZ-ggn-gUK8Q8MEPEeABICEi_p_vf_7Pfg9uHk7ysC9_kGxe0T_vUSAfXxCrAQAw7xBf8FB8bhFSkCAgL9CPb169Tw4h739-UC-uf38gL69-_6_CX-BBEkJxcgBfkH_jMoOvEHMPbw-AERHev4Ae_qBPwJAf4K3hrc5Bn59f8UCCQB9k73-xzoDe4n-ygA-w0sMd4V9-cN3MwL7ez6EfXx_vHCAA3x-Qzj8-__wgf8C_IPF-IP5_0FFvvsDPbyDAPzBgHSJ_Xr6AwQ2wTeAhUd6wbbI-sx7wgFHR_fBvgD_igbDRH1PPwI5QcX3Ajn6Bfy7QTs_wzuED_uMPP0HgghIdr4Jvkd_ej70QMXDAAWIA8E-CMW8fzc8hPuCh31-_QFAs72_w7m__vqDe_i7BQs7xUN2hfn5vsPBwUPETHn2Qgf8N3u4uYP5gsLBegD8D_Y3-UR_-PJ8QgB_80cLPYECBXs4_wEFQT5DhHt6gro8w4TCO_uAwQGFNT_--oh8B0a9u8S3fn7ANOW8j4AAOkjFfDz7PzwDd33I-jV9fgW3hD93ucG8uLS-fE4FdoKEQIqGAH3O_rTJQQh6gX5Mgv79B3r4wv83yP6B_oUFx3cIf3-C_Q08evv3BLX3x4uzr4e7fX09e4PFNL2JLvuLuYD683R79L72woA7PXq0yHyGw718PDfzwgAw8gIBvEA6xgN4vAUIQIG7R_sA-Uk5hLhKALH5PL7DdwA6h30-DUQyf4bFecoCucdFAnzOQ0HRfv9NPzuOu_eUf_r-RMqE74lGPod-_LcvRH6EvfREB_n2x_f9QH95vT_9QPOwsUG2gvU2OnzxAvU_f4HAQbp6-MyCBP52tbMBv3f8gL07wD3-QsA7REdE_wdEfvz6Rv7GwATDtMA9hgX2O8HGSP2CPPEAA4ACQvy4A311BscL_kk6eEb8Aof_QogBPvyCEAd2xcKGxHl8Qf0Kw0sCAUV-wTiDs7v0SL9-Nog8e60xhXd8_fC-Azm_NUVKgUP6-8P5BjmEw_S_evz2RnzEvT5AP7h-vQKHPQT7Rz5_eKqG_dP5wUQ5y8P_P_vFxMUBO0L9dLpKhf0C-kCAPrw9icI9ADr5zUREg__JCcDCvbdCi8XJSEUERf0HCYmHxkW7RsmD-pG5AbxHg7d1x36-NkN-dbr_uTwGhkI9xMY-gXVCurg8vP-Au_wCxz6HSID8xEADcQAE_8eB_ka-xz788X9EB3tAdf37CAL5uoJ4fEEw_sE9vQ_BhEb8_bp98YJBw3JG_rqHfkg2f8WI_PK5Pb9HB8HBSLqIP0LB_3xH-_hFAEY6EPZ9goqKLz3KhE61hHc29_mCfEmSRDtJQANB-EH-uD44gYC6Pc2D-8WGfkGDAAHChYkEwT_ERsMAv_n4_UcOAUI58LxDe_0680R4Aj53PHQ_jz1EPXeAf4BweUKA7cBDAMm_-jL4f32BtD-yvHyIAcT8-v0ISPg9fX37yUB9hjGFecJCw7-yt8l9BvNMtLbz-oK3iU24wvr1ewQAuYT6CzJ9RXrCy0IEBce9v8aAOoR-Swa9x3xLyXsKfMD8_ES6tjrEff35NLu1_P38vMt8yP8M98g5fYB1_rDFP8K1zI75vfrEcH_D-0S7OMK6tMX9SPx09QiQuD9-uPqEwL-AtsgASIV9gTZ5fkSA9sQ7efNyEHz5DobEgH0A_8M7xLoJ7QYDgbRKCgQzBP06esAyhr9JR7aE80IFP3s7hLu-fUq4xIG9Pf54PL4t84AD-4cFOo-MQPu8ALLNe7xDxfeGx4KHgwLyRAF7vn1DCTP2xDuC8v4-QMj5QQT4vcK6ALWvyPU_yEF_NUK6_8T9tz168_eD-3NzRslDeAs_RP8Cf4d2x_s-foPHwbyCvQF-QD05gsCAdYE7Qvv8s8BEArq2uny8-v2CPf_8Q7S0un4DB8C-CgB_wrv-Akh5vAS4QU1JPz9CgcQC-v2CAYgGfj97vXf4vzuyTXiCBrg_Rz1BeT9KBwDGfTu6_0AFAcO-v_Y5eMs8LrjEQMT4-QjBScIE_UCEfj-0ukG-t0EEfjrAOo59-Qn6_Xt8uHY4fwQBwXc6O7wCgP50eT1I-vNBxQDP_LpCwLR8P_uDRvV3RQNJ_UgD_URCQkX8QD4CRcj9_YD-vMbFfrOGeHtCec6GfUM8_sLAQb5BwEBDAP_AAwCEtvp6_np8twO-BYGEiQAISASzBMOCeDqBt4KBgES_PMA8xT7GD7w7Qn58ck08Obg3yLM9Qfe_fbu9hbyId0J_wDg7_sCBObtCwkb5uH4DPoR4Pz4-Bgi-QwA6BIMEvoBAtkS8RML8OIIBP_56Rfn-RP6FicHCg4H7wUk9wAwDgIe8wPeJ97-6woD_e74_eTvERDeA-T09AUO3eEF9wUT-wAhFP4bHQfv_N3c1zTBDvgHM80a-OD9GPbq8hMmtPoRBuH-8gkA6gz0BRwB9_EFJgcD8ej1J_v-7CL0-vAtBi0J6QYL-gbtRgwpAP8ZNvLz-_cDJAkJ9gcMFAX_6AYJLRX-LwT51wvYCuUICekD8fcsFun_FAgVL_b88QgDDfT4ABESAx4rMOoA5_3_CtYM9hAk-AD24AYR7bb4CBu13h8b6AjwFv3qBRPtCRb4-gAP_fjhEhEg9uX8-vwc7yX3CuIqCPH3_SAA9xsA7yUC-PnxAA4R__P28QUH-_z2DggKHQkZ7wDuG-kK4QkC_xPx6goR-QT2Cv4R9PYOA_8B8PsAAhMeGQkT5eUK_wz9-isf_B7pCufp-Qv_3vwFFaz0Ae8SDd8H8vX5Af4DC_wMCgf4AAryDB752wQVA_z99vcECxYHBdYDGQrSBgLoJOzq9Q4QERjo9RH1AvTr8PQV-P_z8CbtB_H7_gPgBg76JPn1CRLq9Qbz-v3x7wEC6vEGDQDsABARJgrl4_zk8BDODwb_F9IR_P_-EvjsAP0Knv4VCQgZBAUCBvDUCAoZ5gPp5wAK-cfkCw_3-vQM9fQQ7-v_3eLnAhUA-w8cGvfyCNIBC_gFzBL3FBfwu-_qAfb2C_3_A_AQC_b4AOUC8PMfEfr8GfT85wH8_O_1CQASBQUKAOv-_Pf5DfMg9PYKDezrEfn2FAYT7Rv6DAH5-woBCvkOAegBDv4M9_sAEyHpBdwBE_77yOz4DwADA___AQrj4evg9-D7FR3y_hwhAf8EDAbg7wbg7v8JEPDYGe0G7O_s_h4IEh0JA-4e-Or2-hQWDwUP7Qvj_u0A3PwA_xb27S8A5v4LDPb9Bxjs6-LtBvsn9RcJ8P_4_BAFDQL4FQAV9Qj3BOEJ9CHW1gUZG90L5wj-BQbN2vP1Jgjx3gcQ_-7tBO7t2-8kOvoGFiYMA_XH7w3oKM0W8h0J5tb79_H-8Af3DQQdDgz3F_Xg8N3dJhH7EhAb7tEYKvsV2QYjFxcFMQDnDxDd3wX-LAbz7_voGAMQFQ4JIf3zBgv5H-4xBwHU_dcF1yf6FQDQGwgP9P4AF_QIFur1-BYD_gf2DBP8DeH7DO359gwvBQH7KQoHFukD8-4bshILAe4C1vLvBBrnBwYKAxgfHwH9DgbbGuYQ8AUCGfcC0_xG-yTzAQ7mIeImAPocF-bvCdwFAfME3wAIIg0A-AoC8zIVJfwY6v_2-AIR9w736hYgA-DdJ_0P4A0KFBcB4PAHGw7y-N7oAdrx9hT0Afrp2i0GAe8KEhn53vD49-HVGPQA1UIPCvP5EvYr9PQBHgfl9xb3AxBVASL5BAoUHzPLDBfvHvQRDL30DR4A1CXwBf4W_g7tHOgG8A4AESD2G-b4_QML8wAHCAABIBPlCw_8GP4x6NUQHR79APUZDwoSPgEf8OEEAOYX-g_h8NUiCRjVEwnw3MMR-erXFxfp2OUB9vPj4_0oxQsXAg0I7RgY-dr-Cfv5FRv8Dg7y8A0RL8j0BtwHwC7XtBkZEADjNgjs7BoZERL2CRgj_wwCBgf98u3nE_oC7vTjBgAMMOQFAe_2CyIh4hsQN-kGByoV8w078Rgm-BET7vjlIScMxkfqEOb7Geis2vkVv9nzAtPhxu0AB_vM-Cng9wng7fjRIvjExN3X3v48A_Hl4-vr_CEE0eThzP36GeHHCODaANMoABYB6hfw8xgPBxjfGA778PwN1ecTIRzRxwMWFSErHNse9uoNNTfOKesm_BEfJvQF8zv0KhccHCQe0_wGGRbZJRQKMdkH2-AZBhXe4R4p2OfR2wQCGvT-5Q_2_Nbh_d8zCL3a38z-4z0RB_ja6PzzAiIM_9UJ0e0h5OH96fYA0AoHIhUYFg8QNgoIF60GAgwkHh4KJPcdD9r1FxY1FyAW_R7eEQMTDOrq-h8I9TPz8wb-_9X-HyUYGgTM7PYuD_4ZJB448ekNAx8NMAbzBwb6_tjg3-1HDuDmBgTj5QYK3RcM0O3p3vD0LwsA_tb2_-7iHTLj6vfvBfkJBAMHCAD6_vwFACUFEAEX_-P2qQUDJwckHBAIDv0MDt0G8xUCJB309hERHQ0b_gv1DN4DG_QI7_8I-AsBCPoNDr3_1CAtIvn2IBIJ5ygU8g8AA-wX_AEQ3d_99xgg8NE17hzqI_PyAQbs6xTh_PAjFxAj9u_a5gkQCxL1ItcI_xAU6QkoANXK7ggLB_Y6Ij4cI_Pv_e8p-wwQAwb5-9gH_usVI9cICxEFAvYkCgDp9AX79fov2AD38Bni5tES-Rr1tvTh6Q0xAP0R-_H3JyHbKxLv7BQV-eTXxQwkKg7a5CrzIvUR9O_o1f7wKRfqA_3s3THy-c3j-AMW__v98AbhOhLaDRQA9ewJ7y0L-vz9HgAH6uv6GB_29-vv4gH90wsC7f4mEiEHKBAp_wjuCPvv7fP9_iHHNO_X7v30y_ADFP3c78sEEy_4Cw3FDAowAdTx_wvv-RQE6L4M9gsOFu77BAEc5R_f3dL-NO4jKAn07OUBGBjb298N_AUGBeocANH8QuMP_gDeIfwSIPcN3_32CuP6-AoBDhEJ4PX7B_7MAOjw9uz9H-4QMS8TB_n08MYP_8YQKqpGJvHe_Oa8GP0V7QAG8_fqEu4K8cv-NDf71fYF2Aj78yDi1BYDEPrUDvn-FO7wEP_l8N445hgjAxPr0fjf6iTD5wzhHQL4-isaCgAY9xIKANwS9Bge2iLhBvX07Rg28QUKAN3WB-0B7vPx6OHx-9ot-wwaMB0g3vcH7TMb0Okt6isVG_P0Dt__8d35Ie0Z1Ofw4iDlBgcPROr2BuTzD-sW7M_SEBIV49ECDg4FIRDk8dzH9hP05wAREBT2EP0NBdbx__QVBBzyDhYf2x4UBPEAtREC9w7QCe7h5NHNADjpCv7jz8wdGuHO4vkAwgf0IQ0SPQ0e9RHjD_j3IQHiGTM2GhQH6dwAGxL1_e1PABLO6v4K2fsLLbMQ9fwV5B0S_xLxAeINFu8M9gom3Ar8I-Ps38L6Gu3b4v4iJfIT-AkG9A_q0gP78-YOB_vrCPzn5AC6Bv3bE94A9f4K4dj_FQ0dwenI-Rsd5vfqDSfSABEE-wX18zgSAvAl3vMSArH5_DTxORzvEwQSCgsNBzsK__MA4hDXHwr42Pj1GBn-NfDTAgX06fv6BfsIKgjs7_4gEgHpAtIQveEAHfIA-wcZASLhJ-rs6xMQ_Ajd5P8K6-32ANMA6fEC9vgSA-j0BPsB7Qvw0PvuEAXc9SEKDhfE9hQYye_rMQPfCgEOLRAT4wftIQT68u4p-gtH6vYKIB8q4Pb-9uf58AXcEx8JJ-k0AfP5FQzA6PcA7wYiFuXb_-z_9QTp9wzKH-Hk4uDs9ir7MfAoBgMKIgwpCuoPDREP3f8A5Or6BCIR_xnm-O45ABUGBxXUHOjwFvvt1QYDSL4BDBzL_9oa8_v2EPMKERgP7_AcEv8CAQ0JHSUAGCzp8wP0Dwn05gLp-FLwA-gA8w_u8wX97tgL3gz6Avvx7Pkd-CDx-wnYBtDk8uvk7fgKJ9v_Axru5fQjBBPqCwL8-gv4BADfAvkBIjLuB_gBG-XkDyIOD-MK7O4A9fXuEhUVwAXzAgvj5R8M9_UA8gwfJ_LyCf8H-vgPC_nzJw3_C_sTIe4dEAvi_fUBE9_7_gUCIQT38hII0vYNAPEEFAbmBPsADfgKBvwA4_n7-gYBCQ8R5RX4EMzeE_cH-Qb-_vQGAugbAOLl__4uHOv4CO4FA_okEu4g_PsD_gD58gUT_A_MAfElFf_xCu4Q6_oDCAf8DfkIHAAN7QMc-P8nCfUd-e4F8Q8rAQDV-woF7AX04AIN4_bWHAro_gr19wMP-_ICDOf99-gex_3wCe3z7Pj7ABX8BwkQ-t8EAQoLBuX2-Oz39gEA6fcR9RwQ6_QD1gv68hwP5iHw_gzn-RH4_RYGGsUQCgABBu8N-QnZ5xIGJ_IG2QL5FgHt7_MKBg0E-AcGEAP59Ovz7AESFAoVCxsIAenqBfP8Edz9Fx738ccD-PAL7gn4-f70_QvgEvLm7QAJ9xEA_A4OB_MDAO7s_vwcJA4LGgDr6vzsBgMTIhEAIQQABRv25hHyHfUYDvgM8ff65vT3Igna6vkGAefgHhUc8Q7lBPYE9uDw7grxAggYDxQMC_X56ODuDQko8QP6CwcKFAcT9fYH5wcFHPfx2O3q8BAE9Af--gYV8vLx-OD2-yMBDPT_CSMD5gYO-ADw_gwEAwQGAN_0Dejy_e4eAuUV-_khERUYGgkkAvcYFBgN-RoIGv3y2wYGFgUL8OkyFvfdF9npCxAC7v79FyUSHP4G-v0S8Ovw2PQQMj4JJC0VKBr-8v0B3yPODQlC8uTIz_v4_f7_Du378SIO7vINCfnwBfEGC_oNE_3TBSH44wDyH-4M_gsA3xcD0978-TAH8RPyBQsWEwgU_gD84SgMGiveBe0M9vbc9f8b5RzQ4yIGCur49v_iFv_zDxETCw0UBAkLCvn7EfHo8_z8EgMHOu4NFu0l8OHZIOYD9gvdIMsW7fIOBwYM7AMG_SD8_v4F_gYF6REMCAIT-q7uOgoT1Sw59Q8OEADxGwH14wILGfcBBfb2D_sRABcDB_fzGgwCCAMJFgbrDuv7AQQRDtzlCxsE8SP77xIE-Qkc_ywbFgHuFhEY9_UD0vv_CeYe5wYC9BEX9APj5-rf2SgO89lf4Afj8AUDAhfrFxzuAwMB8xARLQTdKxPsBRQLu_syz__XFxv0A_QKAPzoHefoIAQPAw0aBgr_DBjN6OkN8u4PChAP3gUJAggS3PT78AsF8QnVFBzeEvbiAvP3_y8UOijhFOfqEwL92PvUJxUFne_23ezx7fT7JwXe7c3hJ_QQygPrAuERCCfy5-EYJP_k_wbd_CH-B-QaCO0CAwWrBQH6EMwa8PHtAhAAABMN5fgP9Pj97v725e4ZD_IW_Pry6RIXFwTx9gQCGC7cExfG9vfxIvAa_gv0_dk5Bw3iNfMuKdkNDPz7Bgj6GOMyFfDz1BnT4wb7Hufn-fvXt9D26APW5eg2Cwf8CeLzzRv_794BJecFMtkE3AT2CvL3G-Lm8xfo5BjlBvLy6wAcIvYWE_QMAxAU_wQVzuT8_wMLDsPvIxIg5uUHEwsfLgPzDQPqCf5B6BsQDQQZ6Cv2Gwg0C0UtJSAOEeDeBw4P4h4K-CbXE-Lo_OEV6f0e7d3u6eX9FAjI6fHlAvIM1-XaLfy99szp8uVcGvj16Qrw4PIM8-nIFQD0DPv1Ae3zAAX37ywPEQ4XASwV8RDLF_EbFSEU7woXEUH0CuwXQS0YJiYP4-7r4RvIHewI6QEHEfoK9gf5JC4YHh8R1u7g6xkNGCwMIADk-C0o_CjfFP_62wDMDwcIGAbb0AIH4wEM8-EM9Nj687nh_UgeBBfU-QPf-SUY8-MZyPzs-gzjCRgA4ecTCBYQBTD9Le3PG7jkABYAIyAVCxQB4_rpGuUo8BEMKzHv-gXpHPP10wrszw7T_Br96PwP8SERGwekAdkf8yQRHQ8wAOn8FAPuF_Ek_fsC9dDw7yga9djU5vgxGwv47-T38vcG0u7hGAPvDfb79NjqJgv-DCrY7dIP7AAFHAD0-AQQByoNDxYIChH2yPzuCAgpJgAU5hz_D_crBgf66RMqBg4EH-kd-9vaFOH2B8wA-A4R-wPUDRUT9Mfnxv8iSxICA94A5Aglw_sz-u0T_fLww_gACAEuBdMSBSkUEQzn6g0CCA_k3cv7--4V5B7e2P4TBOHiBcX7wwoK7yA2AP71CQnpA-8KCOgPB_sBCwQQEBf7-___4c0VBwTYAewj_Q5IDQYa6fME6vAq5vcdpBUKCNbw2K_--zDt58LGEj8m3AsQ3REOGhvI8BXs3xH78-PaDf8m8_AL5CIOCQQi-fDv7EQTByEkAg_H7v0N987TGhD7-PwIBRS6Ag8JCi4A6fT2BSjrGP8a0BUfBScn-vcd9QD89vgEtfT_FQT0BQ33Hiws-P_hFBX0Ahzx_C6pDh8D3-Dfzf_fEOAJyOHrAP_hE8zyJTT18wjl-v8WOBkN8NoBCPLn5u8DCP794t_s_dkGMfslOA4LAtcCDAHy4N4CDTDb-OccBvLbABkO8AD7KgkOBtYay_jUB-wYLQD__hra5voA3QP0CQHXC_PjCf4xPREaBr4DEs4bEK3-Ns0WBAXk9tvuG7sG-iD17_DjAfcS6P8q-vMRC_0Q6x4EECT49vcP6fH6IxkPB-7owuL10P4I8QMtAxQCBQ7zLhm_7_sC4OoNAgsh_fL8ERDHAOoJ-fgRyx_w28vmywVK3Qnn9c_XGA_m-ccFEMgg6foQBRYFBe7q6PIcFB8czCQaFyQGHeD34f8R8fMCS_sJ8d3PFNnz-OzP4-v4DQkcDBYZDA3cDAHy_fERGeEP3wvfC_D_Avfe8BQiDAUD_fYTGcH-2dYD_AsWBP8T8vgY6vgAGhrp0RvNEwzjBt_n-gvjCs3c3skaDO4N7BlK5wAL9yUCGv4X_vfWHPgIBQjg7PTvB_kszw31BysV8Rw5GDPoDPXy4gUBAsXdCggZ8ygd5RIE-OsJIA8cAw_73-oKGgH75frsBfgEAAPs-_4E_Psg3Pn18QAMFij0_wIAFwzq7wDuFf7ND-gOCL_kBRTiHAYX6NUC4PQX-SHtGy7_HRHYCu7--Ev-CQIOBQoXLuX-zwkT-vkFOAT8MuQECBYgD9MhIgXrEBAA9Mby6R_kLPvV-Q766QDy_fzzA-_23ggXLAP4CM8G4uwfFN3fDwz4_hP0_vEC6iEPJCcHCgvuFer4APkS_eIQ_w4j7OcBQw8VHggF_xP7_wn09Af8AxkYBd_18vkAIvTt_uwIFxcb-vfC-RUM-QQB5hM0BQs3_w8cwP0Z8wAL-ftO-BndEfg6Denx-P3S__8X9A4e4c_QDecd_gvt5RjaC_vz_-T_A_PbIfAJ-uj3Igkg7_DvB_QIEPUA_gnm-BQs5_D28fj79gwt8__XEN709QcDKhf7He_hAxvw7wcO_Qn34g_-IBcE2vYMDAgDEQL39Rf_-BMFCjDi-w0H7e71-f7GGdkV9xsD-e739u_29Q8B-BHr89kK7BcAA-LhD_kA-QL86QMICOMW-gHp4PkSCQUPBfMVA_kYBAAC7gPi-gbv6R3pCfXgCDcIDeP77_wEA_4Z9AAKCgzxH_nvCRLm9wn3_vsVGAzx9hgO6_70Cv_fDfgFDvTrEv39EAjo9BMJ_bf8xwUfBu_g6hj89gL3Ffr-__PtAgDmCvn27LYU9Rv8F-_aEAEJ2gQA-u8HAv_37CjyABAE__v0AO8Q9gEFD_LoEfAFEQMaH-ft6__06BHq8SH4_xf7_AULAfj4-f78z-gJER3tDPIFDfcHC_Tp6ggADgH-AxYGA_345AACAw79Cgv7Dvn28Qzx-RDqFxER-QPg_Of47fUS8QANARAfAPwTBvwNJeEIBgMLHOPyAvkO8_r8FwL3HQkA5OYN5Aj5ARMVAiP36QUgA_QACh37F_78EvIGDBMECQgF4_D39-_W_An3IPH80gT4-xMPDfr3IO8c-AoD_hcIEPnk8AYPARn9BwcDFAL5A_fy9__7DALk_9Tc3Oz79AoHAP7zFhDsChEY4_w27woSCQMp6vX3BgH4CgIaHwURAQD47wnZ__v-AhgPB_v5Agvz8OkMA_kFAOwpFPoOBR0NDe3Z2gYC7tXzJur_3_HA9-scEEUU5QscAwEBHgUWFQwB8c8CBD0oE_Ek8A4H__0N7Nv_5P0ENNEe5-bq_Q8BEPPc-BUj_wIJCAvSFyfjCwH6BzAMyQX_3vj-_Q0B7ST-APAaFcns9e0Z_OT16_j7IigQBP0S7-gQABIFBwMR6CMi29T3CQvvzyIM6vjcB871AA0FGy31K_4H6vn79AwJDvjtuvT9AgsN9hoJ_EL17vsK-Aj5BgEy1xfk-_YA9BULGMwX6hcF6hIXBvEDGd4nEucGFv2q70EDHeUDOhsXPxMA8BMQ6vfv8xD8CRvtDQkUHfgfAhT16QbnCxDpCfkFPRHx6Nf4DPjdFRMhGt4V_fgREgkvKQMqJwgQH__6JP7-AObhEQrv-e72Ct4iB-j1AwD7_v4bEBXGSegGBg8PHRX-1gL4CPMcAQsdETYI_xMd6AwUFsjzFwn38hUpJfT-_QADFB_o4g3V-_YLCQMIEw0SBDIR9-z2EAYc-wD8HPdAGev3-t4S7LobFin54hDj7R_58vs2ATQI0N4ADfgTDQX14AYQ89r78tX9_hcI9__z-uz85QwgErUIGxTgDPMjA_beFCT36Bof8hMmHgT1GiQNB9oCx-UW-xH4FxIUDf32AAcTBuUIE-XpAAvzBxD__wb9__kV9PRF9w0K9PMA3hMz8QT4Aerq0zok8AcOHPzuLvoD-hsMRQ_Q9gsj3P78-vH_J-UE4dUNvvwc-gDq-gsL5NcI4ermvt3-DeTtBRbu0dgpHePq9ALe_ini_PsU8wf_CxLVF_sEDdMtCwES_cwAEhv8JP39DfQYKN736-j5BQoh8wTV4i8VMNQF4d3aGhEU5hbh7Py6IQD42OgIIOkiChUqFP47RPAeJRrNAfjs9C8f8_oqvh7WDx74LukbDPT39-MR-BENwNDqEvLfJuPl4v8TwvrfF_r8PvIRFef2FukF5usg2B0g3wvt-f4ZBwAbDCNTHA4RADs05u8G7PvzFwQe8Ob_CAEg6vEO_QcP6DQSGPgE7pMs_vvpGvwLyQICDRPk7ycZD_D_JcsB5hHcJyX9GzXw6vQVNPtF0wMq-AAX5w7k9wX4_err9eEFBfIG9_voDNXF8wgaFfsavf7x4fMVJPbLLODT7OwC8woeAPwBISAUJhEqHioM9hwB7_INEBcqHgj27SrqBBT0JAD1GCIR2hsHseUX2uoMHecA8_rvD-Pu_gQn5Pf5xADm_PAyCwENFAnx6jb7AiLmBRXi9wrZ_e0qBCPV2RL9Exo0F_fu-QIP_9bc_O0HBf7nBQLeCvYJA98d2OLSEOoBHxkAGgsP9wEWEhEEC-L6JvYR4hT9QRAH9ADr_eDdFwMlIfMFISX_EPjA_Dnf3hP16f67IQoy4OQWAQMK8wPWCuQY__cdEQntKh0HAvb_IPz9G-MeCNMB-APvFxHo8-U1OyoXAPX5HAse0-779wrtHO8H_OT1LhP86xnh4s0GF-sfDAAU9fwX-BMJJhPyAfUOGhD3AhMc_v_m6-ML_u8c_hUPHQAOC_7_8c79DNwEKvHlF8QF9xX19uzELPI47ObuxgUa_PcE69cnDdc9-Owi8w4M7Aws2RPv7-caBNs97yIR-xkV_P4sIwIV7RwJzQ8L8_3t7BQ-HuoBLOIG4AIC_RwvABPvFiAZ7SIA6PgNFfwv-wcL8wjvCe7xEfDy6gADAAUJEAYJ9AD35-8t3P8eCgQLy_buDAHW3OwR3Qjr-tXjEOry4QvX7BAuyzjuwSTq-xn4IvTd9f_s1-sMCBkA-tfJ-gv4-AkRAQ0DFAL18wsQAfbzIAcjBQQb7xYB8AUiEg8ACvruHQvnHN3r1vPr5DwY8gb41_z_AgD-5wEhHxDwBx__Cg_iJNvsDQ_7FgsUER_4B_0a6QYB9d_bCO4v2O4f7-j62e__IO_JHgzmAAzkAB0ZDPIpANzV2hglHQPZ8cv8_vMS_wwhDxwLECQFBiQG3v_3FggC7SD9VSPy8RgK4wAiBg31K9MY1uXkAOH4H_AB3Pnc1BcSwAHvBSThFv4eAgwM5R365dL7GN0w_foO_f39F_jq6wIA7_X3B03l7jn67gz3FhobyroZHxQg9A7sGyT0_RAF-QfyDPnsAPft1QTr8u0SCfkmDg3pJAwFGiLUAef8CxURKAci3_UBHffpABoc_uXrzhv97goD_gIFACPXzc7sLyLeKfYQMgJAEAoa_BbmFwfvASAdDzD58gH5AQ0L-PYR8fwSAOL7Hf7-4xbf-AL9Bea3yhQDFgAeFeMT9_UGEwQBI_0J5QbrA_r9AOTy1Bby5hHpCdIf8Q4OBLv02fD6MdwVCwj49OUQ7fMAKAD19PvVIRP8Afku_xwQC-TRINsJ8PIjCfkzI0YB7PnyHuUmBv0DEQAM-CT57tn0AwYO-QDkBhj7FR0EAgTtDRT4_Qzz7xKuHDEjBCka6xkG1vX4_wUICiniCPUhEh363-C4_ubbDRvd7xgF4gwUx_389PcNAxoGCgD57fb0AAARGtvkDM4bEAj88jYGBC0q59X_1vzsERD98uwdOwkDDdH8_Bf35hL6GBE7BvYF4g0RDPsCIvj-E-sNKPn_Lez8Gfn34P74Otgf_fTuP-va-w8EE9gQBPTw--X85Qn2Gv_64s4m9PsD7--6CCrpDBbkAfr66x_rIAYHCPHt-e4PAAj-9fjs6gwa5-YO8AAeEBHv8wLQB-7oCi7tBChQ9uQe-gAPBAjv-P_39h8HA_3VEBkECQIMBfj5BBUL9v8m1CAWIfL0Bfr4yxD4EvwB-OoB9wTs__n6D_EGCekIAgwfBv3fwwT7_wXz-_AG_9f1JfH3Avf3HugG_fvlFu3q7wMABB7mAwLgCt7v3_P9DgUbHfb7AvPx9fcIIewLCD4MAfkCAAMM-ucZ-QP3-QEmCNYGFPTxCPYE6BH9ERsD_iPuCP4m6v79_fbC_ef0BRD35vj3Dvnw-gUIByLd8ezn2Aro8dWi9_0WCAP97gsJ4P4L_PXyCQMW8wv9AgQN_en_BwD9D-gH7PX95gD9Bvb0Cwz_z-73A_r68-Qa8v4QKA7-HPnzCfgbC-sKAP0g8RHt9wD-CxoQ6AIECRL4APUACu_s6Q3-BAf8_Pz-ChL_7goJ9QgH_eoTDgPvAvL5AgkG-SH0CP3_Cf759wnpDxzqFiT8_QXwA_wIEwULCfgI6xP6AOby_tj49e8J9wn-_wcHBfH7Bf4CAP__7gf4A_8N8goF7OL9-QQDAwEbFhX1_e_18_scKvPp-gP2BwPr7PASD_v57B72DxkH8QX2Cf7-AgztBv8M8gMHBuX9DPzwAwQCCdQD-CQV7Az18QzzIeUWEfr2DAb38AMF9PsF5wnyDAEA8fwM3_v3-_PoBPr_7_AQ_BcRAh3jAw77ER7_4wwLFBP11-sX_hD7DigE_d_l0eXx8BgoF_Tj-BMM_PjUBwgYC_DCAQQ_9gnsC-4H-_X9CQIB-BTVBx_nDvnq-gf6Eu8irhTv_u_z8fcN9PchzyoIGfcRG9D8JAHu6AXwCvwh5ADzCwzkDPnY-v7kBfb6_ScN9SYKDO0SCdUYGPf98fIV9-HB3vMBB_AWOuD13QjY9vUP7zYL5gU5CAsfBOIHDAsJ-7cdCyXwAN4b-Qvp7fr__-vwFAz9_u4VDPH8AQIRHh2qD_oELBrsEiD0FhDUCwUAAQ0QzRpE9PoPDxsOERbuANv98-AJ8O8NAusL4_4OMBDuCAYK5PMZ1_wrDBEk_BAa-dz_AAD-4horDfD7-OAHAPoBIgX3AAjj-AUU9xIQ-Sb1vAX88-jt-hUd-Q_b_-4J9gL4FQ0P3D8XBOsGHQwECLgl_QT79-AMBfc2CdYOJugHAw2_7DEBEisLKj7-AvgAFgIP9Pf_7-wS7gv2AwsBCfb3-wXwCgn99RQTGwbZCD4D7wrmJgDBMxcKFcAE3v0uA_UTJQ4l8u4X-_v2D_T7ExHfD_PjBP7m7-kMCeD38AH-3Bn-HwHKKgYX_wLuKwv23wgtAPASJvT6_QD8Cin6_BXm5NMCAwn_BR8iB_fu6wAFCv4GDwrj7QsA2gEQ-ucU8BDvIPYYHOICExr5__kMEd8AFg31--Q5EgPy9RD66TgG6wEODEE4-_P7CO8F8-r1J_78_vSyMtsN-OMICPrP4_DgFvwVEc3gKRrwF_8i6MrwBwUZ-RcL-vIJ-eELDP4UBssKy___-Q3Z_wMXBfnlAPkdDgn5BA7_Gxjp_e30BAD1H-gP5eYlDuLr_dT7Be0o_-YI7OP1qTcOD_T5DxLvKvf7FvMBPT7u9RQ77BsD1NsoC_b9HMoA6RoS_Bv0Aen79QkA-hr-BNMIFgXk_iX21OUU_Qj_9QUUHATU-hLnCA_1_gLq9fIbEt7-ChQF8Q0AGQUMNRUA4yMpLwIAAPfs5yskB_ryCQcGH-Xi9O789wYWHx7W-wKp-CYCxPgfFfX2Hvss4twwHNv2ChnJDAvg8EcU4gwU5hDcHzv4BOwRA_juBh4UEhEfAkn1AgzlGyLi2d4C8vcAz9gCBxEECgT-HuTn-AXv3AwV6fcKDgQUAgAJ_P00APIOByY_6ecp5_Hh_CYk-g7_8-lE1_P5ARgU_yIZD_D9CcIRHw3Q_w_75NL35yL9AhwdC_AKFs4b8-nWJQPvIA4T8cYM8RP26xP2APcIAA_0IhMZHOUcDhQCGxXL8wwNC-vQ4BHiF_oM6wYz4f0u9_AALP3p1_31BBcWAPviAvUd7RoFAiD95Rgf-vERDSD6ASQS4THt_RL8FA7vDSEQ7-kD5AAlyvYODez2x-v1FPD3-O379wTM1PwgBdIK_uv8-RgZwR_88ggABx3u_PIbGf3oCicJ8BH4-iEpNtLpAzcD8uLnFPHn__jeAxfrBxf43-Yh6Qvc9P8NKBkAEfgkBgzTEhICCev9CDIB5_oTN_oZ5Ab26d7nDvYZDfYLChfxEQfZ7Q3qAQYoE_zN-98WAgfp3yjyAdvhAO0HFuAX6BXtJfLZHejmFPfpEOwf_wrs7O0LCwgTMfj3GOsw4-ntBwoBDOcKAP4n_foJIe39Hibk7P7I8eXp_g0XEQAS7Q_rBMUVEujw_BX8TR_g-Q0AMR0F7cn32vgc_Df1F_bjGu0M_vPmIM8IJEH3--3V7gXzA-nsEtH40vjcACYb3REE7-EhDNUhB9v8Bd86Ag37DgXi5OQZMAkVBwP-wzbx8voJEyIVDCX33tf_BAzr_hUwEvv5G-sW6f0LJfkiAPoEGv_RwlHu3-r4ANEc_ggKCCAeDRzxDA_y-w8Z6Q34-uDa7hTx9e8W-RzvMjrw--bk-AEBDv8X6-n2KsD7LuzVFg3lAzjjqjLb7BoB8vwkDhUj9e_d-_ELGQoL4_Pb8_X6Mv8AHv8PCuvr_yYN8t4L4CseBwYhBif97urx-e0AIgso9e3GJv3V9PgD3f739_7hyjIK9O73_gL-9goDABrp_NrMGAntGSYWEfUdC-EA-f7hB_kV9fL_-vYa4fAo9Nwc_vUF_tCrIAkH__j9_yMb_yEo9QvpBw4R4wLv9t7j3gUK-vf4JiYR9gYVATUS0hD-IQMf8yUM_unwBBD4-wAW8BAYLNUMBP_vBPb9AvMg7uS88xgZ9y8E_iXeKAcUJAQg0frvDRIrFvoPARUDBfYO_v4UEgPy5PvuD_zdAzDu7vEL-PoC9s0YDQ0NA_7cGPjsCwcD-Bzv9vHwAvn9_uW-_vEOAgcPBO3eBc3kMPnw9fYe8gwJFAcLAtAC6unyAAsZCPjzzh7sFAQEHu74Mw7s2eXkEA_xDg_1EBBBHBEK-wXc7O0LDxsDIgnsIgfe8xXm7wEIEe_i8_UF9u32IwMPIBX9-er-vQPl9vYQANoTFPz96gIi-RAT3_sEAg4i4cbn2Qfy6xkC5uQJBecBCenu7hDlCgkLFCD6BPDn6wgACgT8AwDIF_r89RIPEyIQCt3VI_oWIef5NgMZEkL55hPp7PD87AAN-wQGEg396soWFfDsCxD19Aj7Ch78-yADDzkN_e7z6zDJ-vj3_if_7f357hH__fsdEw3sDQr9_iMU3_OsCgHuJPP0zQ7-7hoY5fYLCPAY-fr7FBLv8M_33gAJEusKA8wBFfPlB_EPBSAK4OMK8CkW-RI4AxYpTPIZ7-8N7__3BwQEEAARDQEF4v8N6xMIDf0D8fQMAvbpEQMa-xn2B__-Ftbq9_T9HhTu8gEJGvEWAwn8HvD_ARP3Fe_p97vsDBkR7AXdD_noHvv_8P7i-SH86v4cFu8J8woJAPsD2_X2xQDs9vL2DwQPBiT58gL78wX-6CEDCfQ6_AoK_PX64Qj6G_cBCv74EQTm-RDlFhH_BvDt7PsE8ewc-RjtIOATDPUE1w7xBvIZAOj88wYK7wf1E_MC8-__G_8P9-Xjwvn5FP_tCO4HFejyEyLv9entBf7lEPwGEfvyAugA9gLjAfHw_vP98wUGFQ4DGcP7-gsAFPb4HOcPDGcQ9wXu7_n5AwHuCPv6EAMC-uYC_gIcE-0JDfT4DwTs7wX5-__9Hf4FBAoJ_voa9_jtDe71DCPjBgcI7w4AAfvjDf8H9AsDDg8A_Rf4_wIL7v_3_PsIBf_4_Af6_gnxFe8c7gAD_wPwCO3o9gPt-gH1-g__9PvoCfDi5N3v9O_qA_oCCAPf--cSDQz9FAInBvT46gj-Eib49wf-6goHFfT-D_sFAQkJDxv8AR3o8RUA_PIU2_IQAvvwABDtFP_9HPwR_g3jFvwWDgj7BSL_8B_kA_z78RAMAAcMD_8BBfMAAxT4AAL8B_0I9eD6C-77CAvuGf3jAPgV5_v8xwkg9u4XAgUVCezp5fz-BRUi6SID8OvM8PQRGyjk7f3sGiP18Pkc-vnb5RzuEBkB_vXiCOfc8PT62uodz_cfCvcU-iAHCCP4CNcu6hMO4QwHJPHqDd74B9_uFfzr-yj58AIA_R8KMvAADt34xy8I1v8K8Qf4FQ4kCf_8EQXv9xG1Jfb57BL-FRTkwRHhKQv5MxQRD_oK4uD8Cg0yOgfy_9oOIADc8xPx6xjEGPso9RH4BeUE09_bGAHt9SfyBRP3CRzRFgkIEwn-1xMT9iP06Akh8xAK3Coo5vH_D-z9QRLvFBP5PBrz9QAY4wMNGQvuD_35-wnyFQ0YBAD5_Ony7cQECwruEwUXOPjdCN4WBu4DJhAHA_X94gL-5zEq-Qr75AUlGvb3Gh3o9MEU5yf95ekLDPvr1ff09Qr6J_cJFgE_DeYb7vEz7wfTCgAKEAP1EvrxMfPtAxr__Osc1wYMCvfwChwQG-XUAPX99xj__O7-9vf2AwsXBgTpCQH67gkKyfUoAhAEDBj_AfYQ9fsK4QIH4SXe697ZGhT9AP3gC_3qHgUJBvP5BiQd4BHu-t8B_foSAt3y9hAHDNsv_w_95wEW5w_68hUI4NoECBHvEAT2GvYM-OoFDgAZ3_bQAAEaGPsILfsD8N4ADRYU7QsI9ccE6ezz7Pb_79rl-Pgb8zcJABMyDekD8h3p-vAP7QHjDB36COsK-9UqAdnn4voVGd36ChL8Cf7_9yjzBwP_3BgCABTp4u_88Aj35RMOHPff9wcqDA_4FuLV5ensBe_zDOcX-enSFQQMGgvo5uIV_hAf-SEdLOcQ9AD_IPcP8AgQxgkW9e37__UCEgfnAMXhO_ICFQz63-nwEv75Cvz3F-UeFRHg8Q322yRDDxreCv047-UCI_YKA-bPP_3j-vPFBRQxBfQJABD7Cgn4J_AWBAXfHxMS3t8fHuPq9x_0-_7uAQjm-BMY_zEPAPfw8wLpFBMQ-RgT7-cSAAwEFjkTAgHpPDH0EwDr-usKNOr02goW9AoG5d3_3vsKGA796_D03tce--PoAPHJ3AEH8fL5EBLeCuQr4w715txFIPcXIPL4FT7--Af3HwLxAv8SBukCAO05MQ7_Cgoz4fHy7xMO9_cuEuMCC_7y8TT4-vb39fIiA-3n__X1F_EA5Qr5HRzy_gQjIvLo_hDh5RkdIOj36hXoKOz08CsO5hPz7QfS_vD63ifz5e8f7s7y6hAS_-j05wwB_Q7bEhLa0ir-3Q4S_vgIKBX-2PMSAtXxCi8x7Bkn3gY2DgUJFTIZ7tLmIgH96NsC4__sFuANM_Xz4Oro3BDZ7Oz6-wcfKgAU8Q4AGPMOFQwM9PUNQPv-GSIf4w_85dXpAwID-yfjBRvz8-oJ8OPn9vHf_CYIvdDv7hv6AvkMHP0A6-sCDevZ-RHpG_IpBBkq5e3wAAUOCOb9MRrs-hIiCgYM7B42MCPv2NUS7vfo7QHbBPcA7OUh-hgR_u3tA-L86f_s-wALABoPFfb25R8p0_fi7QoWCuwJHyUU-ujPuRvh_f76DRsJE8QA8Ajv_f8C_-z2KgnF1PD6AwcACPQ7Cej5__zxH-8CD_b52iv6Bwfi6gTpFAv8Ff4cJQX9BxcbMhr8CgTwMu_Z6hn1-e_pIvXm8A7M7gD1Ag0RBd0G6grn_NXwEhEA_OX4_A7dJALLBvD74CcL4A4r9xsI7-3zRNgNCgEHCR_i0e3jAv0A-ALzAhAaDdHz4_32ABkLCAP3ANUM_d0s6Mn6Lvz2IA75HiDm6PjtKfb89TkI7dHkHSMTD_oHA-E08tMhAiAG8vsC-fsSFevy-wP-FxED7Cr4Bv_pFgz7IwD14gQE7t4e8Nv1DRPkLgngDwD2MBf1FQUQ-Oogz-rZKfbc7-YT_RQABBAK8Sk0qfLl7O4NDhX1Bvb86hr87SoSuP0P_Ogb7-oN-OEj4QUYCxMECgf02O4W_C8H_9jy3gfvAhroBTXzC_bxAuwY9-DbE_wdCgABIgv78Pb-_QT_ACjg_vzz5An99QIWEeUHFAPs4Mc0E-7yHRv3DvHi7wkcFfXO0xIBBQMiFy3nFBm4_PQU8QofFPPW-P3f-un7LRTY_hr8-_zO4QEL_BDp8hEZ__EYGPTUA_sMEwkL7_bq9OIaJPLpHxMd_-sKCwkY_9EN9CUBERwCFggO4QIA9xsAI_oG7uvhERQJJvgZ8BTLG-jv3CAGEOgTGh0o8BHzBv4dCtLJ_QsaDhQj8PQZDdLpCf3r9BIQ-uX5Jgfkx_kb_RcJHwPu8eHcGxAPCewF8RcM8RkL-g3oAvcH-vj67vPtyhke7-kGDg_yx_wR8Rzx5QDoEgv65_clJfvu6e3__AACLhj14dsIFRMJ8wQYAAAW3u3XCAgR-_0c6_wLBRYV-esI7cTnAigRCgzk_Bvy3_IQDfcXEBDf1O_zD-rv9iMIBQkuCQL1Ds8UAQYEEurh-PEBFfEA-SPt9Pr0BQry-vvL8_r4CPUGBOv0Ag4JGBT2_fIYBPL76BYC9dcn5vYIAPAfCPb13gz58wYHE_bzJwD43CYbAQTkBRsRCxVBCBEG3Azm2ur8ERMaHhH79SDj-g3z_gf9EgT47_4BCe7-FAQcASMMAOxF-QoQ-QI1A-ADGOUU_gwA8QwUBgkBE_UH59789_z77xHV6fvwCxA36vbrBBruFPTc3w4N9ejb8QAABhrz9AzlAvP-AxPyFggV99vmBBwhG-PuMO0SDlYSCPzxAwDN_PEZ6goAAe8D_OHtDPD1ExkE4e345BX0_v8WBf0YFxEL4fUWAvEG_xMU8QDuEyPrJvgQCOj2BwH2_ATm5ubi9vgLCv72F-oP_wcCC_UQ-fP6_P8J_hPp6vUNAADzCukV89D0_vT9_PoI9uwc5QMJKPvy-vAY_AsCNRIIIvn3Cvr8-CP5A-7-4h364PQN-PkQ8g7i9Pr76PXkDQAP-hEOAgPy-hj89hTwJPbu8v0eIvMP-hcH9f_pAAHsE_Xl6tzb9v4I7-kK9_MDChEX9fb36QP-8RscDvrwAvnwAP0O4gr-6e_3BgAAEATzBRXO8vkWBwDl9RDw_RxVGgL1_vcF-AEJ6Avu7hn2AP7o7PUFGhX5DAX3Cw8LCgUKCvnuDRURCwIIF_vnB_729Bb1_AES6f8VFu0O-AD46v7yC_z-8fkA_fUIAu36Avj4-Pf5BPUCAQoDBPcG6_Pt8vIA9voC6wXr-esBC_gJ-_b9BPrq-Ar93vnj9AH6BwwBBRUGCO_lEgUR-Qn_FQ0D_eXr7fQaMu8TDfgRAAP09P_wAfcPHRL6CwoZ9usEC_8HA_LkCxr7-yga6A4GDAoQIfoQ8hP_8AT07gYO8vkT-AL97e8OHvsDDAHsAf_0BPP48wD28vgEFuf17hMA2wwEHQEFAAn1_f_06eb6Evr8A-wE_RMEGvUFARY49vQf8PH28PH-DCQn5vX90QgnE-D0FvsE8QMi-iUUAPvy_ATd6OsJ_fPmGdT4IxrtGwUD_g4P_BTxKOwCG_fzABT27wPhBv7e8vEG5v4KAQABFuLp__fuAAXiB_4J-fHhA-rw7u8Q9__6F_sN_e0HxRL69PL1DAkkD-8N4vf9ESAPDPwE_fLs5A4B-xMK6PrmEyv44OwUEP4A4iftJQAHAvf58hgQ8A37_AEp7P4h9PA19hn9BQPx-eoQCgcI5-kAGPj79dsUDuv24fXoEDj7Fgwp8QH__PMAGtnrAC3-6O726eP5_x0F_Q773wcABezFBv0L5gALE_j37QkAIgkKIxr6CvDhBvMAB-_pBfsK--8OJPAS3Rgm_gPAKusk_uYKEg4P8PL3EgIH9jv29fvxUArg8wPvFvX92yX1_B_-6wQF7B776P8g-vnPE-ADDPoOAyUK_RHgCQD-9QUREvTy7gDb4foAF-kN6w8GCxkQ_sfxFP0J_BIJ-RAA-gYWBQIgDBQGAfPi7xj6FgnpFfkZCSkJ-e_w8NIOGNQiAwDb9gIKAP_t8Qry8AryGx8pAf4dFyALAgwB993j-fgH9g8A5QvxC_Hj_QYPAtf3wh0KDBkgEAMTIQL1ABsL8QoJ_QXxAtjeAQEO_AMWBd8iBAQn8O8OBgD54-chA-oVBgAMBiMRBej_-eTdJf0ICOvh9QfaAfMZBfL96vs-5wnp9vAL-A388uIgBA7zGQsB9Rr36PUB_Rru6RT70uj6DgcDJRcJ-fD6-PMiEQcE6w_oE_4OIQTvIgrxAAoA_ALrCQb_-erzBeUH4g_sDAkZ8g728zL38gLo8vPazRL7CAQTz_kL-xrz-voT6N4FMxn48QUOKPXy-w3y-Qff_jny4xLo3yIlJyHr6AXsEgz16iwJFQf13SQM6QXrCv_Z6Pj-NRQLEhUT9REMEQAmDAT04vj-4Bcc_u816eUJ4AAIBAQrE_Ub9x0f7wv0_vHuBQUI8N7oGBPgFf747O_iE_4HDQPl_Af1Ft0G_BYE2Q77DejyBhMI6xD7Fero-OXI_f7TFQ_5_CcjA_zvCw_8D_cJGgkD9hLtDSMMAA0EHOTt2QQg6-8C-Qvq6yYt5QoM-_XrD_rqHuEIACf1-gn2AAArCyUW7x4aBgnd9BT29f4sHSAI8f0MFg7wAuMO9g_yDOsQ8_b4MdUE-u_sEAba5goA3zAH9xL6_AruIAHczfkLBt0TCAjuIhcD_QHyE_v28vY1EQ3wDOY4Hg_sCgU4DvDUBT_a6PTzKvklEADzASIBCff88gH-8_X-AdwN9xMA7AbwBALv-hTxJNjw-yYGAR8SKgr13ADxDPAFCwQhA_0e6-fcEu8f6v_79OAAAO79AukPGCX47xD-0P78I-3Y_xL95hTyJgIZCBfu5OAUKAPm9DUgIf4gJhUHF_sfBxka8d3jEv3k8fEC-AsHC-3xFAcfGPb27wTR-Ar19Pj0EwD1KPfv8-kN69sV3eX7FR_p_vgQCx7j7vYu9-kSIh4ZCQPQENL79Qvl8wHn7Bb929UC5fX-AvHwLywR6Q0i_gvt7fHqB-9H_Qz27-cT-AMSDPLpExL6_SAEDCj9ECEOBSvwCAEB7wDw4iL9_gMN2v0BAfsi6tEE_fL1AOzzG_YVAAzyEObt5RoF6f_m-Pz3EvjwDAYRF-L4-hvx_hfqE_EE_NIO4Qn8GPTnJgDsHxXYAOHx-jcTAAEh7BnUDjj7B-cIB-YLAg_4GO_34gsO4CIGH-kWLP7o6_oADB4ADwbmLvDs7_oHEvLwBALs8BL2-_4N7yAMCP8V9g0uBAj08ScACeAX9AvnNvr-EwUJ3BH55AAHAw4S_AgIIgP2_-0G_RUO3eDZGQAO9A8ZEuUeFsT96ggF7w_98OfvEdj99ukJEfsM9gYiDP8a8-YZH-4LFB7q7g3z99f5_BDyFesO9uYj7QsX2Pv7-v31_On8Ge_13hsJEQ4IBRzuBQsAEB7hCAD7Agni3-QI9vTwBPn9_QUC4u_jKxnx-g8hDyLx79QV_gAG6sII9_4QBR_96QcX1_D3AwkAGAsB3hP3-hDt7CL_9vQK9gj1xRLvAQYeA_oJDwkfCPbIEfr2-BHq7gjk7iLkAiDiAiP-DOfkAvH-NAzzDfb6EQz6CSkGB_0J6v8UACToJQXt4wr8IAsXAf4UDBPs9MgrBeXwEAILMubtBurs9__inPgJHwISD_D76v_c3_b94wYMEe72_vAB9unuCAgPKCLy-gQBDx0F_wn2-sQDBQgU7vb34f___egeBQ4K690JK_vmBf_s5MgK_RMI6-AK4iL1CATbFhvl4Q3ry-IA1x4eIOjg9xYcD_ccIvH7Ev_t3hkL-fLzGhwOAusF_fD-A_Oy4vgfDRkI9_D7Gvb5A_n2Cx367eXu-f739PgcLCX4I_zp2gkeExEW_QoQAhMZ-xj_7gUM8goDCegz-fXr2gkb7BITC-324hYI_h717_vu_-QA_dT17hgJ_O0D6QDkMPsV9-Pz7gALBfYl8vn31P0aIRsC3wsv_RAb9iAR9-wN9sPp-gr_BPH5-P4B_PsL9eoTHPjb5ffpA_304R4FBiE9-_bpNDLcIez9Mf3zBR3wIPf5EgEE6gXr__Pl-PTj-Bj4_fYI3ej19vz1JPIH9RoJ4fQJ0u0bFuj98QQSAOD98A365tgn_AsC3wcIAxT22AMwJfj8_TAL8w029gD9BQT41RkDGQUS8QDmCPv07QMEAQUGGvsH-PINA-v-FgsJBQbzAv8SNQYJDwQmAvT7AxEa7xcM9wL6_uv0EAAHCe7zJe38DRTpAf_y9xcO-QTvHBDd8hXf9vwR_wsW9_sACvjxCgLh5vz29e4XDQUCFfDsBRoFDAn7EPkLHRoPBPH2DQbvCA8hCwT7FukA7gTqCgPsEO4q2_by8PsL7f0JDAQJH_wR-_Yx5-IVAxj6_u3wEhz-BvAMC_MBAwDz8Q8F8wQf3fQDBOfwC-PxFfgJF_sFEt79Ee0RBxcDCAgB3AD79_0W8_Ps_QL69hQd_Psj1wQNM_cD9AAV6vMWIynq-gMJAfkHDh4W8fQf8AsO9vgA_RUC-hb-_P8H_wUG-QgC9AYP_vkJDwMCAQUMDPYC4vf6CAP7FyLvJwcDDBAH-wb9BQL2Fv_t9Pbq8gD-9PH4-_oB-gb_9QP7B-z99PTzAPwH-fkH8f71Bxv8DwgGBBEABAQO8-z34gUI9AgDBPMLFQMG7woBART2Bx__EQoD8Pv8_hIJHQjrA_oF_goACgDy_BT-8Bj9Fv8JFfgN_PUC6Pv--fcSBvUeEhEI-AUBA_oS9woB_-34_-P06_sJBvjy7frwBA8B-wT48esG8fQA9vX_CgH3EvL7-fAK9RX7Dgrs9fv87-LY6vb6CP77BgrzBCXv-A4XFAMFDAj6Ef4Q-ej3HwDt-fcSDfTpBfULGA0DKPQyBfIO5hXy9Pf0B_f84RDS5hcL0CXrIQ38HP4L-Sgb9xL17hEE4QgR6x4QAvrhEd4PFfvoAffd7wfz-gDz4QHwGQAX6_zq9uj2G_0L_PLoAfn76Nn18_P8F_kXGBj9LuIFByQaCQ_pCQIC-goBAff_6_j12BICBPf8AvH78fAP-x0OAgQCBhP29PUSA_blF9v4BAsXFPYTABUN__HxIRbcBNv4FRn2AvTtAQDv-OMQ4h8O5-cA9ebmEff8AN3e7SkXAPv0BtrYAPEMAgIABeoZ__wH0hH2AvT8_A3sA-cT5RQNFif9_h0DAQ75Av_v__z37wX8Bv0G9_f5APf-xx37HAwHCw8b9ej8AA_t-PMO8vAg5TQW-AL6AAb-8ecG_QEZ7_v9-d8dAOAI9wz71QXuBg4M_gAe9PEX5vEA_uf6CSb5DOsG4s_1ERkM-QUM8AINHgHm__P1__TgIAEN9BryGAwf7usF-PYQE_3_HfjlAv3cFRER-vsA7AkPBA7ZJBj3CvwKExAh8AbhMB0I5BP3EfXZHiEUAf_o8PDx7Pz6KQUFAgsJ4gEAzxMC_wTfGd4WAfoiFOAXBxPb_AD66fghDPwA1gjO6gHpCQQKBx7q_vAY8QAO8iAM_e8R9wkAJP0HEBsQFBPx_fHr-yIF6PfuAPEYBfIEDxjWIeMCGtn27ezfEg4k8QL6_sT8CBYGGfMk9_f5F_UMCfYIBMDv7O4pBf8SAenj8QDkBRT1BeYC4gzs6x8O-wrwCuLpAP7qEyES_Bb4-vDm-vX_0_cjHvUU3gYhFfoY_fD8zOvj_QUK6g0WGQYR_v8A-w8SDBUQ6OAD8x8N9AkPC_AM8PA64-b2-gQYCCYF_PQEAeb7-s7w-gPr9-AGDAf44u7s1e7r_BwXJAP7B-nzCQoBFPsJ6uQBCwISDh7qD9sM9_8A8DLnHQz2FgoQDOrw5PQC9x4VC-_aKTQRChXu4Av22vjg_Rvw5PwS-Q_1AwTv5gH8Dw4CCvz4AgEV-hD1E_Xj3hTh6BEADwcyKPry8RUI_frp-BwVIQT00wEdAQ0UACHd7-LwFgH6CPsc7gQNDeML_w3r9_ntAPX8--k0AgDxCAD8F_8S7O38Bwkc8PTpGOTzBAkRBOgVEQkBBOnrBA_5CgL8_ezw8T3WAQwh9hb18fYQ9t8SCOcSFxDpEhsW-eD07QLh7xoA_x0I9P3z8R38HwIEEhwX_w3uLDEB-QYBMOXv3P0W6_fz9gTtGfoW-hEWEADv__od_egNEAbvB-MAAP3_5w0I6xsR8wnm7fgBEfn2Gibj9e8CESby9AIUPQEHEPwC7PHuJub189vzG__67f_06PDy9uoSKAvvCyDj9OgH-ekh6wfbFfzfBvQBH_sX-woDBQsPCw4KLxkAFRgJEe_7GgPs2_jnHt37FRXhAwEL_B8J8BEF3PUBFAH47xoABSID8QPn_xbkB9YACAcZ8AX8FOwTEwz7IgT39BshC_oI5BfnAvkn2_0QCOUdAu3hBuX3FQQFECj68gX9GeXl_NkJ9BUO__0c-QLxG_UGDQQD4BUmBPMG9BAgOREXOf8Y8O8PDOPq5_MP7-z7HfQT_w34HgMbAAPk3BgH1AbaGAAEBPDhAef7FdYDy_7oCUDp6fgJFQ4V9f84_AMU7BME-gL3IOP1AxL-5_gK0Qr98P374_cBHwgKEe8BxekW5wsI4-8DHgQJ7AAH8gEDBBL6FAb58gP85wQDJPL4AuoQ9Dvy7ub3_Q3o8wXmAN4M5PbuEQERFv8DJNwEJgcD-ucPACj_99oE6wn8CAX9Egz-5PYB-fE1GQwFDh_5-wDpCAUZI_4E3AsDGfryGQPeCQ7vCuT56-0g7goJ4_DWEB3O7_gE-AQaBAn7MvkZ8gLeBwIWGgnuAgHm8hvz-wb7Hfb2OfARFtwY__MA79n89xUE-N4K6xgLFeYEBuj6-v386AMACuUqCvXtAO_1HQcA5fgB9f_51SMG7-ryQ_se-Oj1_ggLBe3SBAf__SEh8uH-8_cCDALwBPUd9_oP7c8BBvoZDg0L4gXa6OoHD_YHBdT4-hUADAXt9_fV9_T_A_sIF_z96QkpEfcV_iHfxefi9RLn0gHxFQf-9usJ9-_59-3-CwAACh7q7ers-w7-AwIMF-v9HOrfEf3_7Pg6JyIW5_kB3gYF-bwEBSX6CRQI7vARAuD-Be_-HwD9-AbyAvn-8QkbFQ8n___9ExH9Fx4H5v_k7PHv_vz4-Pr5BuMG8P7xAuzmBE7y8gYEA-67-wr5CvkEAuUY8wULyiEZC-Qc0QXvAPIUEPYN6_QTECft8i_sBvLiBO8c8vf0Byj8CPbv_vjz8vvqtvXjLAYHA_3M5QwI7wPvBxMRBOj8BfkSBP3nFAn9_BPq8eQfB_r3BQ7n9wbdG_cH7fsRBBnwAQUQEAwA5eLzRvcBBPcR-cQB8Qgk_e3x8vPf_CDOFQ_w2wfyCu8AAuwSFgDj5uAdAf7nGfMDEPH0BRwJ9u0SIwoBLwESBub569rN9PIQ9A8I9erqEBIEBO_0Bf4IAf_64AnsEuYBA_8JHvLzABc34_QG-UICFf4G4AP1-QkPAPr8HfnuBw7v7PBD-vD_DN742vrsERff4vL8BOTxAdTyFhABD_IM8gDdGfYYG-0EEwsG8eAdA90I8QcIGxsQ-w0V_OwCEfn_EP_v99kC-QD7C_js7_kGEAQB_e70AQP0-f_3_v79DfsH-gwZ_vz_Ayz18QD-KP4E-gYBFPwM-QcNBQD3AO8LCvz0CyoJAAYG8v3o5vgdE_4F8AEd2wUD4QEABQ8HFA_5AAMO-O0A9PQOCwsGDwf1_hv_AQwVDRcE8y8J_fQMEAIGCPT89RX_GAz07gLjAgAL9_sHAALlDeH08fACAev0Dvrz9wUEE_3xLOkPEgcdDv739CH6CRH1CPzy_vcIARgE8PMWINvrAA7-9u72BggEABrvDQT0AwDuEw72G_cKBPgA_wsO-g3z9v0PCvoJG_ndIesJBSbzBP75EvYDDf4t4_j_8wb5CBQKDQH7Dff1CAn2Bfn8AP8V-_X5CvL3D_wUAwPmGQriCxEC_voO-gACBvfr-wYF9xIa8gv3A_3t9wEBAAkG9xESAwQG7_QDCA7h-vwCBv70BQ4B-_nzBfD7_gDtAvvz_QIK-A8a-Pv_CfQEAPH08fT36fAI9gYACfgKBRDxEO3_DSMEAgv7-wIQDPj8-uca-gsD9hXk6wsB_O4f__T6B-4XBAXq-wb0-_8PAuLm_fbp_xXmGP0QABH7A_37Ehf8_wEL_hPs_PIMAfn0_Pv-8fz4CvkBEfcE-vj4AO0I_Qz6_w0FEw3oCecU5wwQ8er2-vLq-gkN-gL69RYI_-4X5fASDCzqAwj4ByUH9RIB8BP7AgP-AvT05P_8EwgT9x_t-Pzl-fT3A94CCP_m6dUW5ukMF-cuCRgF7wnmEPwS_Rsb8_0CCfLs8gT88f787wPfDvQV5PMb6fEC3AIA4dj7D_8ACO38AfHv9yH59wkR6hMRA-fwAO7j6AEKCAkc6hjcBAMoJPb4He73GP4MA_zzJwQL8-ka9gQE7f_3_vfy_ggcGAXr6foN3gMAB_jy7gve8gH1CQD0BOvoC-cB-BAWGi7T7xMW6_r-9v_e-P_rAODrFw8QDPvz3Q_dBQAA3PoTAPkfCePr9vMEDgIEDALlBgIP5OP57_b9Af8J6_vbHOAmARwg4AQi3R0X_QYF7eUG_v_2-DP9AQng6-gcD9sO5jQNAv8OAAvk8vIEBuPxGO7v8AMZ--UQ8gj2-QrxEQINHebvBwzsDf_tCAT_Aunx4RQGCB8FCu3uC_IAAAru_gQK9hzaB-_s3_4HDgoPD_H_Dhvo8Pf3AhEC-w7n9uIt6xoFGQ7pExLrBPYBERYA8QT6_QPtDO7--_EUCxAT1gzzC-77_xkAIO379xoO_OYXBATZ8y4F4B8I2P4L4vP9CQkjAvgH9-ALGusS9PQC7RXwEwUGFQzv-AEb7vUA9e8JGhH4Hdj77_P38ynwAQoP_QwS6BAQFP8EAfb1Efjw5Brs9gwK9wn5AOkP5f0DD-0C_w7tCP_26iX_-fkICSnm0ev53hYRCQLq7gX2E_IJ5vPmG-7c-P8LDwn97vTe8ujmDygxBAr94_z2_wQP5gjtIun48PQUDucc8PP18ADtBd8hC_Yc1gfu_wEFB-IEGQH9BusFGAcOKf364ePh6ezu-OryCzTw_Ojl7uMJ7QwSAf0G-ewLD_3zHSvc7_EMG_np8OsBCg0e_ADpCP7sBgvy7OsU_hHn5CLmAvkY_vvw-OE9FhT9DvzsChcU3_vcCe_s_gXt9A7_5yP2A971AAQEBhb58AXxC_T8_vP2-O8MGRDp4C0qLOgh5gkfBPMI9eQJ6_r5I_368uvxBw8OCBz_4vYcDhUGCukHBvn15-f79-8M5-cJIBAABOfxBw77_-sCBhT9ENfyIQAABucZ6O_pESMS5v75HesH-_8LKOMT8vYJ9_3y9gb5E_EG5xkA-A4FCwbu9_3kB-bw_PX2BhD-FuziIQQMDhP86BgX5OsG6_bq_v4a4g4JDfDq_A_0EvjxHwreCQf__hXlIfQDBOj19A7tDvsZA-wg7_0Z-wvj9BsWHv4N6vsP3-4NCyjr7vUZIw_0_snp3wD8-A8W9Bb2EPr2EAna_Qob_QXgAwASJ_LXEO4PCe_l5ArdIfX7BAcZ7us4ERMEA975GB8E2vru7u7__EHwAQ7_8RMI990FFeX7DNsIDu4JEPo49fz_6v3f_f_3_f36-gLa9hf1EPj7BeskACH5DxQY9gf_Dg7u9AcDCuL57BnW-vwV3wTqE_779fYg-eH_Dfz7-8cTAAoRANr07g0E1gDz8ef6BAX4-gr2DxUQ-wLx8fINGxcF--YS7O37Dwf5EPjtDhAA3wr83AIR3g4L8QTVDxb3CvX0BeUIChj8CQH5BuPwIf4D6fr8CwHmEPwFHAYMBhD5Je8GBA0B4-3s98zh_wYGE_YT-_r6-Q0U4QUPDPz35CUA_ur15hXvAwfjAusD-wQU4vDn-h8UERPfMfbrFv4IDfkZ4vfm8gYH7_kN6uQCHRbd9d_77AgUIAD9Be4HJfrqBgL86xIBBt8ECQAO8fICE-YHEd8LCtnsCwgKCuQZH_g08fzx6hEI6P0byvj3K_Mb4QUBGAYHBBHn6hwEDQLjDgAK9wLYA_IE-gMIAgcEAhb-HgvsCRADEAMmEv335_cM8BnrC9_7_QXs_hQH4wLcBv0A6AwM__4BDv8I3woj6eMWFRDsHvH55xPwBvr98fkC8xUK-AYP9egAA-v_AQkV8yHv8_356uzp__PQ6O79DgHoFP8SFCT8DeL75-4d_ekPABrzBePo993lISPx--zkJgT69dohBwzj8iMEJ_nl8PwBCu0E3Rn8B_0kCPLm5_byAfDnDwsGDQP9BADhAQv9AScc_f4N_OvlGwEPEfbh7g_07Qb0D-AJ5BT05wkCJAf7EukRH-nqCvgr6dD8-gAVBdgI-_30GfzMC_0K-gPyFPoA-fIp_PL74OIME_L79ev9CQAD6AYGFu8ACQkOFen---wG6_zY6Q4O9wH55N_r_hbz9w4L7_YH7v3-BOTqBfcPFSEI9_j-8x4WC_UcAfLl_OUTBQnj7AoSHfnGAgghIOj35wQy_O4PBAnw3fr9Ahjw3_zuGen-_NYg7vYB9t8H2wDsGgUGB_rNDPT-8PBECvfx8QnP_P8H4fPzER4H2AIF7uff99n_7RQmLwD76Pf6DgcMGQEDEvb37xL39OsQ9vYLAu8N-PHwDwztDAb4-QD54u_5A_XtAQzo7vQFGcsEA__p6ET7BAP7-O7o8QgcFOT8-uoC1P742A0UG_cB9ADPAPMAAwUH-OEGFAru4iXg_PQKEgoeGxD4BRDy_hbeEuXuA8v05f3-9f4d9_bw_AYYDPz8GhT5C_H8-wAKAwLsF_v5BSTyAuAUAvb6Bwcp-vv4Cf8O_An1-Q4FAwD_7Ajl7vH3HvMEAxLu9Pr8_AsB5wT_-QXg2xDsDhIE-vYDDOUAAhgg_BT_5AsQDPndC972_fbrCQwK-u8wCPfZ8g0J8BkK0fbtDPgU-fABC_UCAxP9-PD6APPm6_n6-v8Q9PgDA_YKEvLuBPgV6-sCESbzAvEQCQP9BQQBBfb38AP7DAnr-hAo7_gKEg_q_AUF_gr2B_oB-Of2GPQIIBALBREO3gDpEAcNCQAABwL7AgEOB-0QFv4EKwkHCw_39_0C6Qv3Bgbn8vAE9_YG_uj69An4HQUL-_X69fjt9vD7AwHt9f0C9AEUBBb44Rv39x4CGPf_9fAJCwASBf3-BPXtA_4GBeT4GS_r4wEUB_b-A_kY-vQK8f0Y-uoE-xkECAoLBQb6AP4QCAYJ_RIDCgv7Af_37hju_hAW_RAS_vH3BPzyG-f5CfMK_gEKDAfyAwr9CQUMAP8E9RH8CfUG_P75_Ab_CA7--P0J6AwM_wv-AvP6Bhf79gUEA_sLFuoHAwUD-_AG8wD-CgEGEfb6-PsC-_QF8fj_AAn6CQQP-vsF8wnzAfsA7QcE9vAA9gsXGPv5Bgr7BAEG__DyBe__-AADBwP4Cv0I9hjvBAUn__n-CfoGCQf2_xHlI_oH-wcR8_P4EP__EPX3Cwb7Cwjy_fr86vn_FPHm9fj96QkZ4RD0GPbt-Afv_QsH_fQFAwEC_AH77xD1-_n2-fb08Bf3-wXx9_z_AwAEBPD4CAIIDhQG7vsDDewOFQr1_-4K-gMM7e8E__cc_P3yKu_-CSsQ9gsD9f8HE_b1HvAcCgb8Dhbj4_UA_gEKDPDxAPsD8frz9gfY-R0IAezpBujf_Q7sEgsbDvbxCQT-EQYCDefrCg4D-RDw9PP9__QS6Ar9Df3sCury-vP-AO_p-QMS_xX4BAIJ9_4U9QIO_PEC_Qnn-QP26_bqCRX9E-gM6PoFKCfzGQXqCP8RA_gH7BoABQf-EOL8-v76AgkD5f7uFfH7_gH0_tX_BRQF7fwC190J9AABARsN9vgHBvcB7gURzvEMCv8KCfgG7_cD8RTxFh0JDvEM1fQQ4vQA6-IW_QH8E_4I3f75APsB9QwK4Ar8IegCIvXs-P0BFwD23xXqG_77EvQMGdsE_xcCACnlBwEG7B8U3vL68f4LEv_p-ukO6gIS5-YF1vwHKA7t9xvW5uT2GvrwEAgBBOHz8An9-yfw9wIG_gsL9Srx_AXwHfEL9wn-AgXm4wbsIwD46PMAAPoI9xPbC-sIEvb9IxDeEwwh9QgJ8v4BAvwF7AvhAe0a_x8K2_sM4wAQDf_uCf0M8en8JPbn-vntAAPpINgJ4CDtAA4SDADb9O4w_-_1_uUB-AAX6AQn_gL1-fTw5uMMKvoBCAX4EAz3AeLwAvEH9_bxCSYG-fzkBeoEANvx-R_v-A_eAukG6fkLBPcPFertBff_BRAPCAL9AAjf7OEG8dsBHwP49ibpFvQECgQTCP7w-fUI5-QrAvL17vMr7O3m7-scAxL9-t0CBSke8voD7_n34B3hISLv8_z_7_Dj-iUfCAX1Egf2Avj---kE8Sb6_RXxHwvHE_P88QYA9wn3DQD3Dt8H2w348BDm9gT-6gnvHgAa8xIB9wL69urv4-zw_AMA7RfgAO8J_BIB_gz4-iLtL_cB8A8E-f798Any8t3_3wUtD_gI3fv88wsC8_TtF-7_99kVD_X29P_b8d36ISb4BPoB-wEMEv7z3ATt9Q30BPIA-_YS7_Pu8wD1K_kV8vUB7uQMLO3oDunsCvz79fELHAPiI_IRFwn5-wvk-e_s8Sn5G_Lt7QwJEwIADwQYC-Ea_xcLGvf58gvRzgT7_vnl5BQB8uvf3xbk8Ofr7wYBC_D2-BXt8_b--NLy6goNEBgF6wv-BwEO9fPiEO72AvsH7RLz-xvy8uESAAQPAfIJ9wr4Cfcn4vj_7_H7BwoA6RggAfwG7__wDhTh5On57gD6DPD87_j6-_Ql-PH9_RsR-gYNDgIG9Rjp-vvwA_n96_L4-w3qD931DOUA-vYKCA_yCOH_LezvF-kH7_HzGAIPDgbu4fj68BnxCO0X7jL79RIC8v0PIfv48_4AFhHqBgX6BBzpDx3t7gIC_PEIC_viHy4ZAA3u_vcd9-oS7u7uFAAT_PIHBPr5_gbr7_PuAR3t9CMIEfDpIODrDunzAyAC7fMA-_EP2gQj5_Ps9voJKeIZ-AL63QoL_gsC7_DzAwwH99cV7uv49_cN8Azy5v0RFPfyCQUGCPcDHAAHC_HiCPvxDeUGJ-7uCAYC7_b7BgkfCwo1Af_yBx4L8wXkDOz47B_w3RL08gz2Hu707vQED_YQH_4FBPUX5v4NA_TlHQ8B9v_s-frZ_yDrDgXx9voO8BEK_PYKAP4V_gDw8O4C9fby8hLn3v0BBBz0DO7x_xQMAdLwC-n3-vESAB8MA9f8_AYS5_YO6AcRFfnz4fX7CRwE5AX79AERBAr-EdsH6PP4HvkRGeP08vANCOri-f8S_v7o_APeBiDn-BUb_twW_RL34wf4-NsCFOj5Bf_38RTkDvjzDwkWHgP6I_LjBvzr8OYEEt3xBwPxJfUG9Pn7DwH74vgJHfMABBEA_g4V1w359uvtBRr06uEV9e_i4Qwb99X-FAID_P7pBfQI2R_l8e75EPkb8Pj3Aw_54OD16vsC9AT_B-sBJt0GCDb-8yoO9vzyAv4J3eL0HQ30CO0A_O0D6_j_9vwqEfAO8e4C9_gD4vH05fb5BQUM3wL4AQEU8gHs-SQCCgET-wD_9AjuB_f33goU8-771gsH-eXd-fUH7gwsCRMJ6O727wzfEufu9xH6DCEH7d74EgMH__X0E_fn-AATz_ogBewNAwD2CPfwAwwOAw7a5uf87vgD_Aj39_wC_Nwa9_oYCTvt8gfo_-jpENbxA_r3BuvkA_r6_wjx1AwKGQYC8gr5AOvyI_js-dLoIPbo5wH0CPf-_90f9QEFIgj0Cvvm8-jd_NwV5f0CCxYQ-uv45vgP_wAWC_79Ag39AAL07BT5CCAT_ewC8vMQAQP4F9_i_PH0F_0A_evx_QLv5wr_AwgSEu3tFtMj9u8d3_HsA_IW-Nj99g3z_gfeF__uA_rnC_kAAus25PT42u8NEfjoHATz8AgC4usLCP8PF_cDC9sWAu_p1Ajq8vcPBwz39_Dr-TH-ER72-Ovo5PkB_gcA8-f5ER7nDPL27hUT7RIL3PT0DekHAxPu-_jp_Pz19fgCHw4D7-4_Cwj18vj0APYCCxcN7vzsA-n-79H9AOwHC-T_5ADk9hcCAfviDwP5-MwW_fnyDhL6ABQC_Rch-vYG2wn75ADVA_nt-wEJAub7_PYTHw4JB_T44eXl2wAFEvz94xQHG-78_PfuBxv2-R3sKPoC6hrr_fsACQUK-e4GD_v5Auz37j7_9QYI9_sI__4BCfj2A_j86fYG2wEkBQf57_jlAPwIJf4KAvwIC_oO3Q7z6wAUGgALFhENBgIA3O8KBOb0Dtz4-RL6-Bnu8AMEDQwT-QMJ_fr77e__-wECFe_2-vvm-A3_DvD-Cu3_C_of9v3nC_ry7wkM-gwL8BD7CBcb9QD-FwkBBgr97wT2_wwB-gH79_rz4gzvCAv_EPrxBu4A9gsJBwIC7Q__AgfwCf_rCxgSDQIA-AoZDv7z9_8J-v8L5vj2B_8M_Pb6BQAA9x74BfTr7vbz7gf1-wcG-_T6-vwDBAALBOcV6P8R-iT2B_vw9vkEGvb3_f739AEABQXo_got_PT_CAMBAAX6AggN_fH4_PjzCQAJDAgR-gEL9AD-_A0HDgEH8wv_-fYH-fgM-A4OCgD7Cgf9AQD09gfqAQHzAf4BBREG_fb5_g4HE_YLBvcMAQgDBfj-9_gA_QUKEAH7DO77__sN8_z4_RH7AAX99fwCCgvu-PYHB__yC_oA9wP6DArz-_0GBfj4_e32Bf34_f0BBfz7DP78_gr8APUA_AQH__gKFRkB_vgHAf8EAAP9-v38Bwf2AAb5CAb9Cf4T-QAGIgv4_gf9CgcK9v8X7Bf2AfgHDPMA7w8B_w4I9wQE9vz8_vLwBOz1Fvj4_Pf88PAHDe7w9wf8Bf8F___3AQD8Bvv-AAME-fH89fcE9vjv_QIF_vkO-P_-AP4A_v3_CAgBBQ8aDfX8CQH8Bg_4AAf1__sKDf_yBAsFEfcC-h74_P8mDd4C-vAHEQz5BA7nGw7-8QwW6_wACwL-GQ7rDfwV-PH19O4E5OgfCfwA7Pjp6AEK9w8VHQr4BAb7_v8B_ATy9v38BwTv9ev59g33-vMECwHv8RH9-AII9QDt8wT5CAARBgoKE_v-CAEGIgb69QwP9f8K7O4J8QIA8BH5HO8CBBwf3Qv97QAWB_r8BuwNAv_3FhLs7vgA_vUKDN3_9hDx_fri6A_m_BP3DQD4DePm-An_8RIO8v8E_hP1-Pj7C-XzAgkHAuvv9930EfAX9ycS9hjjBevsAPL3APnUEPz1_gUB_vwN-PoC9PIa__UO-RHxHRvn7fz4BQPzCPUP8RHvHhXr4xz3GgAH_wUM9AgG8vv_Ber8BBn9-Rcf3wjpF-oECQTwAeUE9BsGAP_44-rvEAjkDSIJCg4A-_Dx_RMh_PoL4wQQ9-YK2vEU7gvvBuv2IfQG4N0A-Q4ACtv9Dvr8CgoQ8__w4iD3_An_7-kF-_YnH_Tz-AIFFtsE8_LwDgcPFf33ANz_BgoBBhD88RDv9RsI6Q4eAPvzAfDf8-0N4vADCe4D5AP7Igf3AgLc6uz8CNn1FvsSIerq8fT4Dg8L_RABEf78-BnY6AbuA_YA6_MM_-kG1wH94QD55gD9Dvv85AfsJ_DiGfP_FxDoAAwM9P4OBPnz_A8P3vPyAO_4_gH_8v0K9QX2Ag0JLwICCPIWB_noGA8ABO3__usC5PzjDg4O8Pvn-QwaGAj3_OT_9vQU4wcQC_YL8-Py6ukDKgkC8O8X-_z8BOzhCusO7PcC8hv_6ALV9gX5APf48wft-_3TCucm7OkB4vX_AeQU9_v68_Id__cV7Pn66vEI9AUCFQz88gXwCPf-CAAACwkb7QEB5O4b_fv1Ce8U_wD5_-EKCxDkEerpCv33_fnj7hX8Cu7wFPz7__4D3_TqHBIuAAL1AxH0-gb5AeAO6hHy_w34_vTtJtL1ChEA-fz3-w_7-vQA8iHs_wf59AMA7P0CIAEOED32-RQU-PPw8QT19hAYAgH_CfYA_Qr2BQMG-xL3FxwH5Ar6D-n19OAC_AUP4_ELDvIU7Ob79Ar99Qj4CAXy7-0c_vT77f_u9eMcHAgI_u8WF__6BvwH5Avv8fT1Gfn67_EQ1v36AwAeGg4G_vwG_AgROez49v7vC_fz8PUkBw8LCP369Cb-9e_y-fT7_h_9Ee36Afv7Ge8EBQT9G_Yp-QX8BOkT8f7t9AILAwDj7gkK7QbuCiAaEAL26vf-9AT89ADr7wTq_u727QoVDQ356QgFAPH4BAvnEO_d-QoL_fMFDibe-gEUABAR_vUO_vsF9_sy7QAh-_71Aezy-Cv4_Q4H9Pv9FwLrBPQJ9fL7CAoQG_0D_fQL9PvmAPYS9gkO-P4N9xznCwMJ-e379Or3CO3w_u0R9-ca-vsK-Rz6CwjvEe_7___z-vTqAwUBDu30Ewn68RoJBOoN7f_3CQ_48e0UANr0-Q0ADxIH5hD_BgvrAivu_RAJ_Qz07xIMCPj2BBIEA_oHBecQ7gT17_ka_egkAA71-jEN7d8H7RHs_hDx_ADcHOcE_Qj--gwC8wfq9tgY6wQE8AD08vrxCvcQ8AAM_w0JCP8E9uMUBP7_7NcM_Ov7HPEb7gnn4vj6Ce36BBAG1eoWGADyAg7rAf_9Ev0PD-0A5gvw6_Xt6gUS7wUTDQv6-v8H9Rbl-PL1-Qf63CH1EO_wERDk5_fmDukICP4C7_Uw6xEXIfv2Hgvu8QQD6f3r8SIAAQns7-oF9gv7__789Q4D-CX28_QQB-_v9BX1-QAc7iDqB-z4-BTz7vf6Cf_S7xYqAA8C9fH3_eEB-QAa5_HkE_7M2ufuAwPwCQAR6xAB-fLtFubx8gD0BgAD8usZ5O8JAefd8u0R6PwP7grz4iz_9voY_OcL_Ob--fLvAubnBfoD7-n38P7q-QoO6vzoEBP8JPXs8_T75_P09vrz_QcUCeYE9gb58ufn5_0b9t_4Dx4A6PwY9hH48v4J_ATp-tEG_-Xh5wcC6fsFDRH_9g7kA_v96xzz-vsPEfMV7A31_xgJ9fn_8wLa-v0LAQ7qGvr-BRr64AX55w3--PEI3fv-APX37Or48_rzIPTW-wIO-eg29ff3BPT58xf0-e_4-hMb3v315fcF69UCAfz03usI_wDl7AgK-_fe-AH49ukE7BP7Dv7qG_reEvbv5gMN8Pjy8ADpC_LXBhITHgb5BvAFFf3lHPv1-9_k-QYL-vP2_fkAB_EC7f3fEgnn-hDe1uoW-wvsAuvu9gQD8fcdBAYMCAr27hAdAfzrH-P37foEJgTZ-_Ud8QwFxQMO_AfT4RLnAAT0GPT89tADD-4L4hX79PD9HPD3-QYWDPX_-RXTAub2_uAW9Of1_v4LCAIR4_wkB-sfAvb9zvkDDP7zAwUA-QX-6P_f5eQV6PgYEeEF8v_kI-z94OnrAw7c7wYF_vUTDvjtLQ8V4-IY7wH19-8c--MA9AfsAfbG9wIJ9c7gEOgACP0K_-_94gT78AHaFv_q7ykO_PD8-vsBFuXh8esC5_X74Af48vb2EP_0Bgns-xcBAyQD-evXAfwA_wYY5ewHB_LqAfvy7A_w9_0E6iX2_-0M7-rmC_P_Cvr7HQIFBvoK_O4g8B387RDuCPoDBBcM5QP2Herz_9kOEOwS7uoT3wD3-hHzBATjGwgCD-gN-O7wChoH9v3__RwN8uvxAfj98QfnAfj_-gkH-_78B_kKB_gAEAH56-HsCPsDBR7j-BT_CfEBAADy8_35-RDvJfUF5gb6AfMSBAj4APQHBwkMGOAA7BAPBgwG9vAH9Aj5AATs_fUK9fYU4gkD7RXx7wn2APj7FAv3BvAPAfwG8Az1-PYVDQ368_wN_Q369QH6D_z5E_AC-f74Ag7_-PkHDPAQ9wT_-fzs8vgH-QMG_-j4-Pzt9P__F_nx_OrxBPMa9wPy_f_7_wX7AvMA9fwIAAcR7gD-EfbrDBAABAIC_e_9Duz1-Qf68Q3xCv31H_77CvoA9foN_gYE_AEA-Pz3AgH5AvMICg70A__8B_4OAf8CAv0E9_4A_wwWEP7r8vwFBBD2CQX3EAX7AgwBAvz2-_4DCAgDAP7q-_kMA_b9_AEQ_wAO-wH3-gj-8PwBCwIA_ATw__oM_AH6-AX7AQL-_vPxAAoAAP4A__gAA_75_f4J9QD--wMJBwD-DBQQBP8CBPsF9PsJAAT9_A4I-PoFAgcC_gT_Cf4BCAgN9_b49_4AB_UDDvESBAAAEQoA-P0MAQQYEPoC__r99Pv08P76_hQA_Avy_fP2B_vu_ggLAQHy9_cA-Ab28Pv5Bf8FAvj2-AP8DgAa9v7-9voEA_78_Av8APv__QAHAQEMBQQI_gQK-QUDBAcBAvz8Cgr1-AgIAgf8BP8O_QYAEQ3u8PH5-gMK9QAS5hENAO4VCf30BQv9_AkL7Aj0-f73_ebh-_jyBQr-BfAF8fv-_PDoFQz57vX97QD78gcC9PgEAAkN9O_48f0VAPvyBPvwCPgO9vn_BvcAGPQE-QMACv8MAAL99wX0ABwIAfcQCvIPFfLxAO4J__z8_Qr1DvgnEOb6-fP9ABT9AwblDw376CAR9QwOAv_3BPfj8un_-xMC2eED9v4XDAbz_Pjr8foC8uwREvX69vMF-_z6AwXn7BD8Cwnv5_3y_Bv--_kR-un99Afx8Pzz9wAJ6vn-7_8IBwH1BPnv_fUBAQMA_f8H6Q0d9_YN5gQE-An9-_UL_gsj9vjy7f_4DQABCuoNAwL7CBHoAQ8IA_kGA-IK5QHyEf_i4fv2CAMG_-0A-enuAhMU5PgF-A0G9RP5_Or6F_H6Be8XCvTyBeH0G_wB9PPy5vb1-frj_uwDAATn__0L_gf5EAEV9PAr9PoUB_kH8APyDxL-9vb-BPX5AfwT9g8GFf7a9QXd_fEEAPwL-f0G9_IYCuYJB-8D8AEL5hb2Cu_6A_XhDPIC_Q78_P_y6_r37BjnDRgA-gj55PgBAA4e9_4Q8hP_--3_7vAV-wv3__7q8_oDCt0ACwEA9-L7CAH-9ef78wXy5Ans_Pv48_oIEu0JH_7t6_H1--3x-_D28Pz8AA78COfw8Af5B_gA7xD09AEK6_8KDvzz7Qzx_fML8fkZ_O0R8P8K7xDy-vnrBfX6-e0W-PQB8eno-P7wGiP_AvX2G_oB_fDs8RL4BvbzC-kG_uf62fsB_gAD6gAC-f4F8PgBLvL8D9n87wHy_f0IAggUE-_3-P_88O35A_v9_uoBCvEc_fj9AfIM_wXv-vAMDwzmBQX2_PsCCvn19Avr9BD88QfxDf0S-gv6-O37AAkL8AsD8_zz8On5-QcRHQD87vYh-gAU-frwE_cM--kB7wkM4RTZ-w4AABH6CPrqAADo_wMo9vX-6fb1_vT1_hTxCQUe8vgFDgLu5fj3_P4LCwAX-_8Q8f779Q4I__AE8QgH_u4eA_ru9_zs-_n6HOoMB_v2DPMB_CP-CPsE7QoDCOvyBv_28Ofuzvr3Cgwq__zi8hX4AwH4EvIW-gT8Bwj0Ef8GGt_-FPIAEP8B_P8C-wL5-Tb2-fzf_wH-9QgEGfQE8CPz9A36CO3y-A79-gPrAQEQDwzz-Rrw-QT69Qf1FQHi9vgPFOn_8vH99voC7fUQBvkL9PoE9PUQ_f_tEP7-7ukQ5-8C_Orn-_IcGBT_-ecNC_T-8PIJ8RX6DPv9AvICCPEP6P0OBAANBf4LAwT8DAP2HPX5BvP59_P4GPwJ-wILI-7zAg727gP3Bf_3BBIDFCUGDecAD_oB-fn3APT0DugB8_UV7gb69PzqAwDxB_7_8hDzFQQI8gcC7OkB8wP-6uvo9ff28_T78AcBFAD34wUH-_oB7x7xDvj--gcH6gX7Hg3o9hn5AAX77Qb2BPIT9fkS8vb5-AEEAfr9_Pz18xgS7P4ICwPuE_IEAOYQ_fn6Hv8X8_EO9AHu_vUM8AsL7_4S_xXr_wTx--8OCPYO6wn3BfERGuj9-gAK3gf7A_QB8v3rCvkHGvrv_P__9vHZGg37-yLzDvQN9fL7BQTjCf8KFtzwJBEACwAUBQID_TDy8wTt-OntAObv-QoA6vAGAxbzB_MLAvX-7Az98gEGBvMr8B7y8xwNC-wC5xPpCAkA8_jyIer4BSb88hr99v8A-fMP7_Qe_vf19RvY__YJDPrfAfEGBvoW-u33_vzz9OkmB_X8IgUL9wj3AvoI9t326BL02u0RKgAH6_z1GwHzCfgGF-zt4fT65-X3-RXx7gMIB_IM_PH96xLtA_328xX69hT0KOvsCv_58f36Befz6wP68uoV8v73GP3uEAz2-en44vjt-QIBAvj28t_4_PIX8doF8RYh-kL67e4U8e70-fsH9foNCxb1BvoF-hDv4fb8CgXg9yMGAADyCfQD_vQCBvgL7gLh_P7-9vEFA-r0_Qv4-QL19vfyAPID_PP7IgP-D_QZ7fIG8vr2Ber83wD7DAH37hb8_f4X-t8D_vcL9PLyCejV-fb8BfT14u_1_Az73xD_Cff5PPrq--_16vMTAxHv8QANF_EA9P36DgDb5wIJ9N7xEP0A7-gkAOL98f0A9fnu9vX58hIA9_L26PrvGALwBfHu-PX-7xj85wT7AQPy8g7i6xT09xoI_fnY-PwCBQz0BgPxDhD55PLc9xj_AxMQ5dr0_OQb7wbb9PsBF-P4FOzxCv0I--kHDAXw5B3ZC-vzCCUR8gLuEPgD8NgH-BEFyO0U-gAH7xP27vreAfbjAOwHDuz0GB8E4gP0EBn78OUN6PP09PrnDPzp9PQIA_34B-fwH_b9BwID9Nj16Pv5H_X7Agj7DvLz5-vyCfveEg3o8PYO8CnvA9v97vz-6_UFAPj5ARD96ib7DerdF-oL8PTzEQX3Avb8-AAN0fvu_QrJ8AzsAAbrFf30AO0GD-cM6yXx4PQMDAryAfgLEgDk0wv1-wX-_On4-O7-Bv4T1_YQ6Oob_gMYE_7h6O_x-wIMD-T6BRfy8gn0_O8F_PsPFPEj9wnlHfD36wL1-gXy8hn2-AgB-f_oBgoB--Ya-A_x__wIDPkF9x33_PzlBQjvFt7yCegAC-wdBP4C7w79ABHvCPzk8hwRAwQF9AYNB_jk3gEHAPcB7_z49Pr1Egfm-An9-BUF_w0Q_evx9woDBQ0X7fsP-_r6A_IA9eYC-QwX9Sn8B-gR9ADx__8DCf73Dv4D-wsFAO8JAQMG-Ab7B_H_9wYN_f34H_3yEfL-EQIT5_UK8QAC7AwC9gH3Dv0HA_P9_fTxEgIFAgUABRf4-u34_goL9Q32CPnw-_wHB_HyAgXvFf4J_QX77fb2CPkDEAr6_RH8-Pn6_Az67Qn1BRH4FfoE7vr6__r7-wf6Ae0A-QIDCfb_-BTr_QkDCAgA8vjw-Q39-fsR_Pn9-wUO8xT4-wr3AALmHQj6AfoH-f8A-QD7-PwDBAgO-PYC_P_7_f4FAwf0C_oFAPn1Cw0E8vr_-AUO_fwG-wQE_gMI_QUA__b-_QsLAwL86AD1AAb7Bv8GCQT9CvsA_fwD-fb_CgcA_QEC_gD9_wD0-gAF_PsA_QP4-wEJAAH-AQT8_P0D_f3-CPUABQMC_QQA_AUHBwP_Av7-_vX4AfwF_fgKCfv6BQP_AP___xMA-vcIFP78_P73Axv9-wb4AAMABw0HBQb_CP_9EAkADf3wA-4B_PD-_AUL_vwB9vn69f706vgPDQAMCAL6APryAvL8_wT9A_749vQJ_QcABPsDAPv8_QYB_P0H-wARAQH-BQD_AwEJC_8DA_gACvwA_AP-9AsK9P0A_AYEAAL_Gf_99wQg_PX6-PICIv7z--v5A_z3EgQE_An-AAEOE_8M9fsC6gP07fb8_gX9_gL4_vf5BvPs6Q0N-_oA__4A-_L7__wBCAgGB_Hv5gP-CQEQ-QEE9v73_vv5_gTwAAv_-gYPAAgCBAsf_gQE9_0WAP3-DgrtDw7z-vnzCvf___4P-fb2BBHu7vb17AYR-_X64_EF_PQOCAP-FQcF9AsB-wn4-f8G-envCPsLEB79BQD_9PMH9vjiERPyBQL___758fQH-f4V4QgE7uX6_f0KAAL5AgryAvUA7vP79-0ACvcDCw__AgIJAgL9_gv0-Qj_-PgHBOsUEe34CPUH-v3-_Aj5-wQIEfLzAvLu_Br_9P3n4RT6AgUD_xcTBQb2Cvf5DfP--v79-O_6-wUOAf_2_u_18fb4C-UKEOr_8vj5_vrmAhH6Ag8AE_3z8v_4_Av_EPkAAvEI6Q777fv39gAI9P8SAv__9wUGCPv2EOz1CwH69AYC7wED-PYL7A4K-fL9-fn48_MWBP4R7-r4DgP08_feFPgBHgX48xkABuf8BPb-9_b58An47xL7_xkQEwH48_Py9fAD5wwK7vgC-vb---YFGfH8A_oY-_P08Qj7Cf4X-gP48wTuAQfq_Pb0AB7vBgb9___y_v0Q_PoC6_X97Pz5DO7yChMC9gLdDA_z8v7y-vXr5g8P6gj77PgJ9_Tz9d4T9gsK_ukFBQX-9e74-wLy_vv5CQH0C_r89AQEBvL58_Xy9wzkBwjr-xn36v75DQ8O7_v1_Bv69AQH9fsL_Az8BAv0BfbsDej6GvIA9_H9AwIB_QD5-yn87_zj9wwA-QcSAvH5_RHy9PkI__X2_uz88Qri9g_oCw3s-v3y-PX65BjwDvbw_u0MBfrq_Pf89fcB_P_5-P8O-QoGDQUD7hLz7f724-IE7O74_fLl_vUN-RHr-fj7G_jz9xH8-g36APz8DvcC_OMK5_gK8AAY9gL__AIADfT3Fv0AHOf18v_3AQcL7voKFu_68wP7-PH98PzsFfwFCvIMF-wE-gD69vrpB-4D9-75CQEE9vEJ-_ry9hH7-xEBDQn5DQ3pFBHvFPT3-gb74_v67Pn88-L-8hsDE_D97OcZ9_gABff5Dvwh_AwM-RQFAQHs-BkGACf3BQj1BPwWBPEV_AD04PT3_PUIBwbq7gIO8gL09_D1-P36_PIMBgYHAQUM7gMJ9Pv1_OgB7woG6QLtCQn0-BP6-vP1-_r2DgANBvoS_Av7CPL-8vX1-P_nA-nt_Ov4DP70_v4q8gD3_xP2-_L3C_gP_fX8-vn3DBIRF_H4FAEADf_6BPoF-Rfs_RP7BQzc-AEC8gMc--rz8g7w-Pb9-_UG-woA8BTuCwAT7xXuARH_8_X17ArwAf_m-_0EDvD1Agv88P8G-fgS-P8I-wsIBfny9hbu9gD09-Tq8u728fX4_vP8AxH3AfAMGfv6_OUA_A399vwCEvEUAhkJ8_YMBgD2Agz9DwUAFfX6E_gEAuP98_b1AA4B7_j1CO789vwJ9gD5-gHrFhH77Qz2Ee39If709fvnBe79D_ED7PQP8fMHBPzyAPn6A_rx_gj5ERb8COv4_uj2_f_03-r77AX58Bv-8QL0C_f-5iIg_PcKBAf_B_z6_gb-7AgBFQbu8hQNAPwECPcDBP4R8u8D8__-5P7s7vcC_fXw9xIG4gfqBQH4AfcA_er9-ebvF_gd6vkOBfjmBOsJ6vz7-AHu8hvzAPgA_e8GA_kA9e77Dvj1Dv3r_fT_4fH98fzg5f_2_wQBF_7v6Qrw8wXrFBb8-Bj4AwID-uL-_vPm8AMR-urvISMAAQIWBg4D_B7y9f_x--zl_P309vv4DOrnEQvdCPAE-PIA-QP87f8E_PgK4SDm9yAD9u7_8Abs_fz7BProB_YA-hP-6_0I-gTe9e8R-PMUDAzx9fXn6wECEufnAu8DD_kU_e4AB_XyAQAGGfr2BPsMAP755f8I9Or4AgwC7PQVEgAA-g_6BwECDvLyBPP08eb28_36-fn-7fIB-eAH7Pvo8v77CvvmAgQj9AzqJ-L4Df75-gjo--r49f4GA_Yb-fsLAP7w_AL7Gfn19wf16AcA_QXz9-zw__8S6-kL-wr_ASz-7d4BDer-FwIO-PL9_Rb-_vQU_wPu7vP8DwPr9BwHAAX3Cf_7__YK7e_59gYb8PEACgT9AvP1_Qfv4v7t_u3w_PoL_tv47AMN9_AM3PMP-vIDEfL54_z5BQIX-P_98_kf_vPr8foS_OQcCPPm8xrwFe0H5vP_8gbh7Q_99gH-Fv7p-wgW2fEtBRT09vQLBgMA8BL--ffr__H1At3wHfgACvMb-wD-8gj27P_2Bvzh7gAVDNoK4gAa8efXAewB7_T49hz_5_MACRDc_wvg9B779gQU-vDn_PYA_iP--vz2C_v58-rv9wfy5SoI9f7xF_ER8APoAP4BCuf3DgTx-QL9_-0ZERDd6x7wFvX3-hYFBAHzEPsECur6-PML4fIM7gAK8RQC_wD1Fv7y-vYhCOLsDhMP4xDkAAj88Nv89vYB9_j4DPrq9v_rAe32CejvHgD4DBTy6fD68v4ABA3t_gMF5_j49vP4_QDuEhj4IfcY6B30__QE_wML9_gGBPwCA-oA7xD_DOv1C_US8fj1CQUBA_Yl_AsF9gMM-A3t9Q_xAADuIQr8AfoFAff6-Q_u5u4GFQj3EegABPf27OjxBPfwB_r9-O36-hD_7fEH8PcXA_v-Dffu9vQB_QUUD_kADvz--Qb7-PzlCvIMG_svAArvAfj79Qj6_gH1-BQEBf4NAQD4EQII9_gN_Qn49vYM-gP7-hf-AwL6AQv9EvH5AvQA_PIgAgAA_gkGA_n8-v308gT9B_8P-wEE9f308fwH-PMN_v369f4EAP33_QT29g72APsD9Pj8-_78AAgF-AEH9ur79wAD_foG-AkR_R0BA_b3_PP5AfkH-Pz5BQH_BAMF__sW-Qv1_AUJA_f79gsH_ff8F_4G-AAJCf8S-vsC-gD58hYE-_8BBfT7_f_4B_n4_QQDAfz7Af_-Afr49gIB9hL9BQD9-gUDBPz5Af0DB__4Bf0HA_4FAPsIAf_6__0HCwAA__cD_Pj__wP_BgQG____-__9Afz-_QYCAgMB__8A_wcE9v7___72__0C9AMACQAB__z8APz4AQH-_gP7AAMBAPcJAfz_Av_-AAT8_f359gD-APT8Awz-_wH9Af3-_wAIAfsG_QsG__4D-wUNBPn8_AYG_QsD-QwQAv3__AwH___-9Qb0-vv-__8GAQT9-v75__8A9_T6Cv4E_gYD-gD-Bv78_P8B_v_8-_z6Df8JARH-BAAA-fUDA_79AgMACwP__AAB_AP_AAb_BP_7_fX4__wDAvoPCP3-Avj__fv-_woB-gL1EwX68Qb6AhEB9vn1BAf8_gv-EQMM9QD9BRb-__r7BPb48vsB_gcQBgL-AQn9Af_v-vEHCAED_fzy_wD3-P38AAL7Bfz18fIRAAwBD_4G-v_19Qn8_Pv6_gAV_wsBBQH_BAL-Bv___Pj8_v3-9AkI-A_7-_369QH8-fv-B_72Ee8Z__f0_PUFBgL79-39Bfv9BgIPBREBBPIE_fz_-_UDBfzw_gX-CxAQBfYFEPv8__f-7QMU_f4F-_j_APr8APwBC-__-fLp_gwADwH-_Qf7_v74_vf6-O35ABz4_wkVAf0ECPv4_gAC-Pr-__z6Bwb4FQH5-gjs__v3-f4F_PUL6w7_8vzw9_8CA_v06PEH-vkLAwUSFAwF7gcJ-P37AAH7EfT7Bf4FFREK8gAL-_j8-gbuAAv49vr48QD_9f0QAAYB7w339uf6CP8PARH8Auz_APcE9vr58gAAEfwEAggC_fkC-vT-_AH5-fsA_v4J_PQLEPX5AOb-9vb8_fv98_7yEQPu__j1AAcC-PHw7g77Agv-BfkRBwLu9QX29_0AAfYA8_UG__cYCw_1-v_6-wD7_-sDC_j8-_r5AP7vBAX6__72HPj25vQGAQ0AFPwB9P8L9vz3-Pnv-gAE8wD9CwIA__3z__4FF_f4-P_-_w8A9QoLCfn83QH29_r-8f3x-PL5A_gG_PX-_QX67PXrD_kHBvYD7woW_-3w9Pjx_QYB_Pv8AAb_Ahv-EATz_Pj7_PL56Pz8-_j9-vUA-_0A_fX9-PIi-fnv9AYBDv8E_PsF_gHu-vvz-P72ABb2CfwIAv0K_fAK_vga9Pfs9P38Fe_2AgAL9QHmBfX49P_3_-wF8_sM9AUK9f_zBwHr_e8M9Q_89AX_Cwb87_T1-O8ACgL4BvYHEf7_Dv4FC-8T-PoA7_zn9_n-9f758AD4_wIR8vn5-iT2-_z5AwAR_AX9Bgb9Auv6AfL3AgMAHfkLBQAC_BP68RL-BwTu9fP6_QUH9PUG_w70_vUAAPn1__X-6gP5BhDsBv70AgcG_vED8wPxCfruBP0IBPny__r47vkLAvgM9xMT_gUFC_0C8hH5-fb38-v0_P_6__XrAPgN-BHy-_jtIvb__Poc_RP8A_z5Gv4K8_kK9PgPAgAf-v4A-wP-DvbuFf4BAezz__7-BRPl8gT7Dvb-9fD8-vn--v7sGQAJEg4CFfMEBgAA8ADzBfD5-e8GBwkI-fkG_fnrAhAA_QrzDAf9CAkG_wb2Bvf0APb37fHzAPb89fEA-AH_CPkB9fkm9QDv_hD9Ef72_PYF-RH3BQP3-AgHABP7-__7BAEV9e8M_QUQ7PT9B_8DCfv2__4T9v7vBgL7__zxAO4QBP8CBPUZ8QEJBPnw_PEC8Pj_-Ajh_wL4_gMA-u39Ev_6Avf3Bf0BAfv7-PYQ8vcC-wPr7PP--fH6-gD5-f4Q_wH4_Bv3_gf8__8O_gH8AP3zG_oDBfn2DAcACv_7CREFBBL48Aj7Awfp-fUEAAH9__r5_w_xAPD5A_z9-vwB7Anx__wE_R_vAgoK--wI8f7vAfbvC_b8CvQBB_z47AMS_gL58wUG_P8QCgb09QXt9QD3_ufo-_r89vwHAPf8AyH-AeoNHPj7D_EEAgn9Avz56PAJ-wIF9vMQEgD2Av4BFQUFG_Hv_Pj-_-L7__0C__f39vb6BOcA9P_2-__69f7nCwPt9QftIe0AEA788BLz_u8I9vMI6_wL9wYGEvfqAhn_APHnBgf7_BED_vTzBuj3BfsE5ez1-fv6_R3_9eTzD_sG-hMP9_oR-fwEB_wL_P_g7gX4Agjx7xYVAPX_B_0JBAQV7Oz49vMA5PjyAwH4-vb08QAG4QH3_gD5_fsB_enu9P0BBfcf6wIPCvz0EPL68QEH-wjx-hj9B_YA-OwBBAAC8ukCBPv6GBQA-_bz7vX99BHo5wf-BAX5Kv_15vr4-QYGBQ31-gj2BgIG_Ar8-ufz9vEXBPLyHBAACf0QDu4D_wfz6-r39e7p9fAEAvL49fbo_fXn_u36-fj-_An95_b6AQAF9B_qBQMO_fsT8vXyCQIACgn7CP8CBAj36fv-Agjy7A0B-_cOAPQG8v7z8wbv-unpEgT1-_kc__QECwTyARYJE_b6AAkJAAb79f358fj-7QwJ7_QVAwAU-AIBAgMBEvHp8foAEuzx_wUJ6v35_AX3-egC7_v39_39DP3f9O_6C_zuE-YDDAb--hry7_EJ8gMOCQMHAAMDCfbo9wX__fTdIwL59gMI8BXtBe76B_YC5usSBfj2_BkA8vsJBOr_Hwce9Pz_FRUEBfcM_vwC9wDwAADq8g_4ABf5Cf3wAfkM7-v2-hUE6e4EIQ_xBe__A_L44fz7_fj3_P0I_ub85PgF5PYU6_0KAvn7Gffu9gH28wUWA_cBAPrp9On29v36--EiBf0E-xb5Ge8C7vsA9_fp8AYF9fMD-wD0_QL-6_oWAhr0_QD6BAQI-hL9_Qb4-vD1CO_3_vYAHPQP-_gB-g3z7uv5Cgzo7v0RE_AN-QMA-vXk-gD4_ff-_v397PPz9QTm7w7u-AkA_P0Q9Oz4AesCAAsK9wIBA_f28PoB_f317B0Q_BcBE_YO-_34-wL5BfL2EAUA9wLx__gKAhL0_Qj4EPL99gv0BAb7GQD4APz___gA9fj58QAJ8xwC-wL-D_fz9PsJDezz_AwN_QLpBwX-_O7x9wP29QT8_P30_QT6APLxBPX6CQD--Qr28PwD-PgEBAnyAgMA-fj6-wD8-gHyFAz_LP8U-_78_fkB__399vQGBQX-BAoA-gr7Dfn3DQoH-_zzBP4F__0PAAEC_gD-Av_5_Pb2AAH5FAD2AQEJ_Pb6_AIK8vn7Bgf_A_kCCQX99fv9Bvz6CQH8_vkDA_0B__cB-f7--_3-__f2_f_7-f8CAfYBAfrt_vj__wAHA_kIDQAY_Ar_9P35_AD_AwL88_4DAQIDEAD-GvcJ_P8FCAL8_vkQAAAA_hL__vwBBQQAB_77-PkA-QAR9_8CAAX3-fv_AAr4-f79BAP7-gEBC__7A_sE__0N_wIB__wJAAP6_QD_AQcC_f38AQD__wH-Af0D_f_9CAMAAf8CAAH_AP8CAAMEAAL-__8A_wD_Af4AAQEGAgL9AAABAP3_AAAA9gD-AvgGAAEAAv_8AQAB_v0BAP8D_gD7_fz5CAH9_gAA_QAF_f4A-f4A-wL5_gEG-f_9_AX-AP8ABQH9AQMGCPkACP4CDwf--fv_Av4ABPsDBAL4APsH__79_QIC_gD-AAMAAwP-_P3_Bf____r9_AD_AAUCA_0A__n-AP__APv___z_-ggBBAH9__4FAAL3AwD___0DAAIC_gABAf39AP8BAAb7_f72AAD7Df76BQj4_gL9__3--wAIAPz-8RkF-PcG_QAHB_n59v4D_v4H_gv2C_wB-gcH_fj6BgH_A_v-BAAFCAQD-QEIAP8A9AH5_wf_AAD78v8A9_v_AAD7-f4A-fb1CQEGART_A_sBBfMB-_7-9gMABAABCAMB_v0A-_z_APb8-_3___gOBPkC_vf9__v__fz0_wIA-vvuFQb19QX7Ag4F9vrz-wH9-Qj_CwAM_wL3BQb79P4EAAgH-AIGAAYPAAP7Agz-_P_2__j_C__9Bfry___2_fsAAgL1AP739fUKAgoA_f8F-v8D8AL7_vz0BgAK__4JCQH9-v74-P8C_Pr6_AT_9QsA-gj88_sG9f_8-_P-A__5CvkPB_f7AfsCEAf0-O73BfwACfYH-wsMAff9Bfr0_gX-AAX5_AH_ARUIBf3_Df76__QB-AEF_wEA-vEA_vf__gIC__MK_vv08hgDCgAS_gYDAP7z_fL-_PEBABEC-wMUAf0F-_b-_wH6-vv5_f_0Dwn4AwD2-gXz_v369P3___cE_f4E_QD7-gL9CPLz8PcF-wAD9AT_BAj-9gv69_D9Bf74_vL_CAAAFAAE_foG__v9-f31AQMC-P799gD-Bv0B-_wH8Az9-vX8CQMJAAT-AgYA_-7m__788wEADf38Bg8B_Qb38gf_BvL5-fP-__MS8_YIAv36BugA_fv1_vj-9vnyCgn7BQj6AfoL9fHx9gL7BPz2BfQDD_3z-_737v8J_vj-9gAMAf8P_gb_9wr-_P_3_PL--QL2-Pz5AP39-Qr4-v_yE__78v0NAgv_EP4E_v8F6ff2_fv3AQAR_vz-CAH8C_XxBv_89ff38QD_8A7z9gL-__kG9Pz9-_IA-v7zC_j-EPT-A_r_-gv48vj4_vkD_vYB9AEO-_MD8_fu_RP_8gD3Bg0BBhD_CgX2Cf34_Pn98Pv8AvT3-vYA-_z7Bfb6_fYl_vz08wgCDf4O_f7_AATn-A78-_r_ABD-_wADAfsL9PEO_wME9fb3_f_vDPb2_PsC-AT0_QD88wD7_vMG6RER_wEN-QL2CPn0_vn89wH58gUAAhD79QL-9-v_C_74__YPCwADDgoGB_gL_ff--fvz-vwC8Pv67QD87vsS-Pz09xj9__j-A_8N_gT9_wMAC-v6_Pz6Af4AFfv8Cf8B_BDz8Qz_Cvr18_cCAOwI9vX9-gD4BvD4A_31__j_8w_6_gMEAgf6AgcK-vP_9vr2BAT2BvwCDvv4BgP37AEK_v389QwNAP0NAf_6-gP89gL8__b5-AEA-fr8AP0A-BP6__4BG_3__QkR_wz___z7CP0H7wIE_fkAAwAA-fgKDgH8DfXyCf8BDfTz-gQB7gPy-P_4-vkC8f8A_fX-9__zEgcUAwH-FfkDBQz48wLz-vUD_fcMAP8M-_oFAPfsAgr8_f_1Bwv__Q0F-_f7APf2AfkB9PgDAPz3_vgA_fXxFPz_8wAV-_7-BRD_Cv_-_Pz_-grtCAX-9wQGAPv5_wkCAv4Q8_IA_ggM8PT3BALw_vX7_vcE9gPz___88_z3__AHAAr-BvsR9wEHE_jzDPT89AYD9g3y_Rb5-wj59-sBE_v88fQGCP7_EAMC-foD8vMC-fvx9_b___0BAwD86vYW-__9CQ_6_AgGFAAG_-v8-_n4B-wHA_31BwsA__4AAf4C_BPu8QH8APXr9fQLAur8_fr19wTuBvz_Afv2_f3_7wsF9wgA9B31AgcX-fUW9vz0B_j6Ce_4EPr8Bvn36gIT-_v18QoF_fgNAff6-gby8wX7AfD3-v_7_gEKAPr5-wT6AQIKEPj7C_YBAgP_-vz7-vgE6xMP-_MMCQAC_QX-BgL7F-3x_Pr9--r0-A8D6_39-fb1-usE-vwC-vf-A__yBQnxAf72FPMBDBH69hb3_fYG-v4E-PgW_f0F_ffr_w_-__XtCgL-9Q79__77AvbzAvsB8vYQAf7-_g0A-_j3_fkDAwQY-PwG-AkBA__5_P7y-f_sDP_79QoKAP37BPz2AvoQ7fH-_Ab27_b4DQTr_fT59vb97wcA_Pv6-f4N__Lz_fUGAvYW8QUPDPr5Fff6-BH1_AQD9hL_-wf59-37__798e8U_v71BvoADvkI-PT_-ADy9AoE_vj9HwD5_PcB-AMS_xX6_AECBwECAAb9_An7_-wGBfn2AwgADfgDBvMC9w3t7_H9Cwry9wgWBu0B-_328fjwBAcA_vr3_hH_8fb3_AP58BDvBQ0L-fsW-Pf5DPf5Awn7DP_7DPv37fz_-_r16SL-_vgK_PgL9Qz09QD1_O7zEQb9-gAOAPkA-Af1ARQJFfn-BQYQAwL-AP4BAfv36gf_9fb6AgAW-Q0A_AH2B-_v9_0RCvD2Bh4K5hD___jw_ev9A_7_-_f_D__09O_xBvP0CfMBEAr3-xL99f0L-Pn_EP0BAfr__fXv-gL88v7pIgMAAAYHAxf0BPP1__L27_cMBQL5BgsA-QoECvL8DQke-_38AAMFAv4Q_fsJ_Pro-AX0-_QBAA73Cfz9APoC8vH3_Bj88ff_GAzsDfQDBvH67PsKAQL9-QEJAPb77_YF9PgF9P4KBfj7Cf71_QTz_gH_AQAD_gQD9_b8Bv37A-wWCv4NBgsBCf0A-ff--f3w-AUGAQQDAf_9AgIL-AEHCRT6_vgJ_AX__hX_BQD9AOwDBfr89fsAA_gLBvwA_AH49fX9Bv32-gMNCvII_AP9Avny-Ab8_f35_gT_-wL_A__09v74_gkC-vwD-_X-BPz9AgQA-QP7AAb6_PoD_fkJ9hAHABEGDf7__QH7_AD8-ff5BAUFBwYA__0H_wr4-gcIC_z_-Qb_Bfz-CgD_Af4A8v8B_P7y-wD--gkFBwD8Avv5-v4G_vn8AAkG9Qf4AQUD-vj7AAMC__8CAv_9BAv6APf4_fz_-v72_v39-_4CAf3___75Av_-_f4A_gD_AAT8CQcADgEPAvv-__4AAAH__fwEA_0EAgMA_xT-Df3-AAMG_f__C_wB_wAU__3-AAL9-wP-_vgAAP3-CvsBAP4D_Pz8_wUD_P0BAgL7BPv_Agn8_f_7AgH_AwAAAf8CBwEDAP__AAEEAQAA_wD_AP4BAP8CAP8A_wQAAAD_AAAB_wEABAACA_8A_QAEAP8B_gL__wMB_wABAQAA_gL_AAAC_v0A_wL9AgACAf8AAAEAA_3_AQAAAAMAAAD7_AMAAAEAAP8ABQX___oB__0CAAACAP3___0C_wD9AP8A_gn-CQkF_AUAAwkE_v4B_wEA_AEAAAQBAAD_Bv4A_v8BAf8B_wIEAAME_wAB_wsAAAL7AP3-_wH5AgQAAAD___4BAQT2BP_-__4FAQIB_AADBAAE_QMC___8BgAIAPkAAQABAv7_AAAH_f__-QIA_QoD_wYD-_8A_f7-APgA_gD-Ce8DCwD3DP4EBAb8_v_8AP_9Av4H_wMI___-CP37_wT__Pr5AgUAAwsBCP__CAAAAvcB-_0FAPUEAvwA__cD_v8AAvECAfz2-A8BAQEEAAMBAAH6_QMA__gFAAwA9wMGAQMD_fwCAAb5_vz5_AD6Cf__Bv33_v____7_9f_-APwG5QcIAvcL_QYPB_z-__0B_wEE_wb6AQ7-__UM_PgDAwD6__EIA_8CDvwKAP4H__4D9P76_QAA9AUD9wD_8Qf2_QEI8ggD_fH4FgIBAP3_B_4BAPn3AQD-9wYAE_7yAxMBBAH7-wT_BvT9-_oCAfQEBAED-Pj-BP_-A__0____-wjuBgj89wn8BwkC-_v5_AH-_gn7BfYCE_39-wX6-AQEAPkB8QAD_wQSAA_7_gT__QL0Afr-AgH1BAD6AP71APz9AQbuCgMA8PQTAv4ABv8HBAH--vb9AP3xAQAU__b9EwEDBvj6Bf8A8_36-_kB8wUC_QL69_0D__4C_vX__f_6Bur5BAL4CPwHBgL6-_n8_v7_BPkE_QEU_f36Avj3AwQA9wDyAgUABBMBCQD9Bf_8AvQB-P0HA_QCAfsA_fr9BfoAB-0MA__w8xICAAAL_wUDAf73-v0A_fEAAA799PwOAQMG9vkFAP79_Pr8-gDxAPn8BPn4_AT9_gD-9v_7APoG9QkIAvkG_AQEBvn69_z7_QAF-AP1ARL9_AT9-PgDBgDw_PIICQAGDQEHB_sI_vwB9QH2-wED8AYCAwD9_AEC-v8C6wwE__D4CAICAAP_AAAB__X0BAD-9gIAFP35_AoBAQv2-QMAAvb7-vr7__D_-_0D-fv8Bv3___71__oA-Qj2_An8-gb8BAIG-vn6_Pr8Af33BPABEPz7Afv4-AIIAOz-9AkLAAcLBAcE-gn-_AL1Afb5AQHwBgUAAPz1AQ35_QTvEgT_8v0MAgX__P8CCQED9fEG__34AQAI-_r8DAEACPb5A_8B-vr5_Pz-7_38_P_4_PsC__0B__QA-wD5Cf4BCfz-B_wEAgL8-fz8-vwAAPkD8wEN_P3__Pn3BAz_8v70AwkABw8EBQP8Bv77AvYA-Pn-AfIEBfoA_fb_Dvv-__YVA__yAgsCBP8F__8GAQP38gMA_fkCAAb69v8JAAAG9vkC_wL7-vn6AP_u_Pz9-fb8-wIA_gH-9AD9APoNAfsHAf0L_QUIA_34__v6_P7--wEBAg79_wf7-fgECQD2_vMLCP8FCwAFAv4D_voC9wL5-f4B8gEH-gD-8P0R_P8E_BEE__UCDQEC_wP-AAkABvgCBAD9-gEAAfn3AQcA_w72-P3_APf5-voFAO78AP759v37AgD8AP70_v0A-Qz8-QkC_Qn9BAQF_fkE-fz7__r6A_0AC_0ACfz5-AMHAPj78woI_wQO_Qb8_f_7-gH2Avj5AgH0Awj_AP7zAQ78_wL9GAP--QQLAf7_9_7__v4I9gIEAPz-AwD--fb-BQH_DvX4-f8A-Pf69wkA7fn___f3_PkDAP7__vX-_gD3Cf_yCAP7DvwFCAj99wz5_voD-_oCAQEL_QAK_fn3AQgA9_zzCwv-BAwCAvv9B_j6BPf_9fr_AfQDCgYA_vH_EvwAAAQQAv_-AwoB_f_5_gEA_QL0_wcA-wEFAAb6_fsFAf4R8ff7_v__9Pr0CQDq-wb--PT_9gcE_v_99f_9APYK9_AIA_gQ-gMLCf73E_v--gL7-gADAAj9AQX7-vcBBwD1_fISCP4DCPr-_f0M-PkE9__0-v0B9P8LBgD9-fcQ-wAHAxIA__4CEAH-__L-Af_9AvMCCv77BQgAC_r9_vwB-xHw9_3-Av_0-fYJAev-Bv368gD0CAT7Bf30_wEA9wv2-wf-9wz5BAwK_vgU-_37Avz7_QYCCv4BDfD69wADAfYD8RAG_gMJ_f7__BH7-gL2AfX5AwP4AgkPAP38-BX6AQoDF____wcLAf__A_4E__4A9AwE_fsCBwAN-gH9-AH6EPH4_P4G_vf5-gwB7P4L_v3y_fcHA_wD_fT_BgD4CPX5Cv72CvYFCgf9-hP9_PwB-f38BgEH_gAU6_r2_wAA9wHxGAb_AgP7_AT8FPv7__b_9PgHA_QABw8A_Pr0EvkBEwMY_wD9Cv8BAAD9_QQF_wD1BAj9-_wGABL6BP31APkP8fj4_wj--foCEwLs_gkA_u_99wYH_AL98_8NAfcM9_EO_PIC9gYIBPv8E__6_QT8-vkQAwL-_w31-vX--__0A-0dAwAEAP_5Dfwd-vz-9f3y-AUE9AAIBQD8AfUR-AAYBB3_AfoJBgMAAAn-BAf_APP_Cfv7-AMAFfwGAPMA-Azz9_v_Cv_3-gYTBOoDCQIC7P71Agj8Av7zAAsB_Af59Az69gX5BQYD-fwP__v_BP_6-QsCA_7_B-_69f3-__EE7B8GAAMCBP4J_Ar6_f31_fH7BgT1AAkAAP0D_RD4_w4HHAAB9wwDAgIADf0FBAD98fsG_P70AAAV_Ab6-QD5CvX4_P8J-_n7BQ8E7gcDAgPx_vYBCfsD_vUABAD9BfvvDPP2BvkFBgH7_AcA_f8B__v7BP8I_f8C-vv4_gL_8gfuGAYABAID_wL-C_3-_fkC8_oEBfoDCf4A_QUAEPsBBwYWAAD4CgMC_gAL_wH___zzAQP-__T-AAn9CAACAPsF-fr9AAX5-vwDDQPyBv8B_fz--PsG-wP-9QACAP8FB_YF9fn-_AIAAPz-BP_8__4B_vwD_QP-_gL__fz9Af_2BfgNBgEEBQgCAPwL_gD_-wH5_AcFAAgK_QD-AQQN-_0FCQr_AfoFBgIBAA0A_gQA__f6BP__9voAA_0D__wA_QX7_AIACAH8_f4IAfIE_QIB_v_8-wICBP_5AQEA_wcG9AH__P3-AfwA-QD-AP7-AQAA_f7_A_8BBPr_____AP4E_ggEAAICCAH9_gX_AAD_Af39BQMCBAUDAP8N_wb-AAMCA_4A_wYDAQIACv__BAD__P0GAAD4_wAE_wb7_wD_A_z-AQAG_v79AgUA-AUAAQD-_v7-_gID__wAAAEA_QADBAT_Af8AAAAAAP8A_AAC_wABAAEBAAABAwAA_wEA__8AAAMAAf__AAIAAgAAAP8BAAD_AfsAAQIAAP8B_wAAAvz9AAAA_QMAAAAAAP_9AAP__wQAAAEDAAIA-_8CAAICAAAAAAIDAAD-AAD-AgEAAf4AAAEAAf4A_wD6AQD--gQGBfwE_wMCAP0AAP3_AAL_Af8CBQYAAAEEAP8ABAD7AQACBAAAAgEFAwADAAAA_v__AAAA-gED_gAA_QH-AAED9f__AAD7BwAAAQMABP8ABAD8BQAA_QMABwH4_QMAAwT__wIAAvoAAPr8AP4GAAAG_QD_AP0A_gD9APkA__ztAgkD-gn_BQAB_P8A_f0AAv8ABP0GC___-Q3__AEEAPj_-wYFAAAEBQkAAAAA_wH7_f8AAAD2AwX7AP_5Bf7_AAPz_wEA9_YTAQEBBQADAAAA__oKAP_9AgANAvX8CAAEBf39BQAD9f_--vsA_Af9AAf2Af_9AAD___oA-gD_-uUFCQD5C_8GBP_6__79_AD__wIB_wUQ_gD1C_76AwEA-AD3CQX_AAcEDfn__gD-Afr9_v__APMEBP4A__oE_v8ACPUAAwHy9xUBAQEAAAf-AP__-wcA__kAAA8A9P0LAAYD_f0CAAH0_v36_wD5BQACAvMB__8B_gP_-QD9AP737QYI_vcL_wX8_Pn__P37AAD__gL6BRD-APUK_vkCAQD4_vcIBf8BBgcP-gD9AP0A-gD-AQH_8wUB-gD-_QQF_wAE8QEEAfL4EwH_AAUABPwBAf75CAH_-P8ADAD4_A8ABgP7_QQAAPL-_fv-APkFBAEE8gL__wMAAf76AP4A__nsAAUE9wn_BPv7-P37_foAA__9A_cEEP0A-wX9-QMDAPj--QYF_wADCQz-__4A_f_6__4AAADzBwH8AP_-AwQAAALwAAMA9vcTAQIADAAC_wH__vgLAf_3AgAO__n9DAAFA_r9AwD_8_79_f0A-QUKAQTwA___AgEA__sA_QD--PMABQP3Cf8D-f34_fj8-f8E__0E9gQR_QD6Bv36AwUA9vz6BQj_AAUJDP___wD9_vr__gD_APQHAPsA__kEAQAA_u8AA__1-RMBBAALAAH_AQD-9g0B__cCAAwA-v0OAAUC-v0CAP31_v39-wD4AwABAfEE__8BAQD_-gD9AP778gAFA_gI_wL2__n9-vz5_wP__gL4BA7-__sH_voCBf_0_foFB_8ABAgJAv8DAP3_-v3-_wAB9QcA-wD_-gIG_wD_8AQD__f7DgEHAAkAAQMBAv70CwH_-AQADQD8_gkABAX6_AIA_Pn-_f7-APcDBAIA8AT__gABAv_6AP0A_vvyBQQE-gb_AvoA-v38_Pn_A_7-APoEDf7_Av7--gMF__b--wUG_wACBAgA_wMA_f_6_f7__gH1BwL6AAD5Awf_AP71BQT_-PwMAQgACAAAAgED_vsLAQD5BAAKAPv_CAAEBfr9AQD9-v_-_QD_9wMHAv7xBP_-AQEB__oA_wD-_vIDBAT8CP8D_gD7_v38-f8B__8AAQMM_wABAf77AgP_9__8BwX_AAIEBgD_AAD9_vr8_v78AfQGBPoAAPcEB_8A__wEBP_5_A4BCAABAAADAQP-_AwAAPkFAAv_-QAIAAQF-_0AAP78__78Af_4BQcC_vED__8CAAD_-gABAP3_8AUFBf0I_wICAPz-__z6_v8A_v4GAwn_AP_-_vsBAgD5__wJBP8AAQUE_gAAAP3_-vz-_voA8wUF-wAA-QMN_wAC_wUE__r-CAAGAAAAAP0ABP7_CwD_-wYAB__6AgoAAwb7_f4A__v-_vwD__gHBgL88wP_AQP_Af_6AAIA_AL0AwUE_Qv_AgcB_fwD_fv9AQD-_QwCCP8ABPz9-wAAAPoA_AkE_wEBAgL_AAYA_AD6-_79-ADxBQX9AAD5_wz_AAMBCgMA_P4FAAYA-wAC_AAF_gMKAP_-CAAJ_vsEBAACCfn8_wAA_v7-_AUA9wkJAPz0A_8FBP4D_voAAwD7A_MBBAT-Cf4BCAP--wj9-_0CAP77DgEG_wAI9v36AP4B-QD7CgL_AAEC_wL_DAD8APr7_f34AfEEBf4AAPn8Dv4ABgIOAgD9_gAACAD9AAT9AAX9AwsA_gAIAA7-_AX5AAAK-PwBAAP__f3-CQD2CQf__fQE_gUE_wX--QAEAPwD8wIEBP4G_QAGBP78Cv_7_gIA_vkOAAP__wv0_foA_QD5APoLAv8AAAT-Av8P__wA-fv8_vsC8wMD_wD_-_kP_gAIAhEBAf0A_QEIAAQABv__Bf3_Bv_-_QkAEP7_BfgAAAr5_AIABAL-_QALAPUHCwD_8gX-AwT_Bv73AAcA_ALzAwQD_QD8AAQD_v4LAfr-A___-QsBAAD_CvX9-gD8APoA-g4B_wD-AP8D_xL__f_5-_z-_gLzAgIBAP_8-A7-AAoCEgIB-wH_AQgAAf8H_wAE_QEE___5CAAT_wAE9gD_Cvn8AQAFAP_9Aw0A9QUKAQHvA_0BBf8F_vYACQD9__IDBQL7APwAAQH8_woC-f4E__76DQD___8L9f35AP0A-__5EgH_AP0E_wUAEwD-_fn8_P__AvMBAv8A_wD6D_0ADAEUAgH4Af0BCQAL_wYAAAT89gP___YFABT_AwTyAP4K-vwEAAQC_v4FDgH2BQ0CA-4C_QIF_wX-9wAGAP7_9P4I__r__QICAPv_CAL6_wIA_voGAAH__wf2_fn_AQH7AfgSBAAB_wf_BAARAP_--v38AgEC9AED_gD-A_4L_QAK_xECAvcEAgEIAAf_BfsAA_v7Bv__9AIAEf8FA_gA_wj8_QMABQD-_gQLAfcEAQIB8gL-AQT9Bf74AAMA___5-gr8-gL-AgP--_4FA_z__wH9-wL_A_4AAvv9-v8EAPsC-Q4DAAEBCAICAAsAAP76__0AAAP3AwT4AP4B_wj-AAQADQIB9gMEAQQAB_8C9wD_-_wD___1_wAJ_wQC_QABB_39BAAE__7-AgkC9wMDA_z4Af__A_4F__kAAgD_AgL8Bf79Af8A_v79_wIB_f__AQD9Av8C_gAE__79_gIA_AL9CAMAAAEHAgL_CQAB__v-_gECA_sEBfkA_gABBv4AAwMC_wH7AQUBAwAFAP__AP_7-wIAAPj9AAT_AP_7AAAG_f4EAAQA_v7_BQH3Av4D_vsD__3_AQT_-gABAP8CBPoD__0A_wD__v0BAAH__wEA____AAP_AAP8_____gD-AgEDAAAAAQUCAgAFAAAA_v7_AAICAAID_QD_A_0B_wAAAgH_Af__AgACAAkA_wAA_f36AAAA-gEABAAC_fwAAAb-_wUAA_7__gABAPsEAQEA_v___P4EA__9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' },
+  { size: 48, scale: 0.010840065,
+    bias: [-0.181,0.313,0.491,0.172,-0.01,0.081,0.266,-0.01,0.546,0.318,0.166,-0.149,-0.167,-0.579,-0.349,-0.161,0.063,0.403,0.325,0.07,0.021,0.143,0.322,0.172,-0.051,0.562,0.004,0.04,0.161,0.441,0.502,-0.047,0.367,0.114,0.633,0.378,-0.113,-0.038,-0.135,-0.172,0.061,0.273,0.027,0.24,0.148,-0.093,0.109,0.395],
+    weights: 'GAf19isYDhvZ_PwACuj61BItC_gK4AL7APsJF_HL8uAA7_4BEwATFvkBE-4ODgcJD-MVvAARCiHLEOIABx8T2gfi60kI9AAAAOklDO3c_-RG3ukCDgDyBP7b8dr7MQsVAQv5-hXYDAEECPwAA-oF-BASAf3wEQEJACLwDAcPEBELBhoB9QAD7Rv89_Hj9xEDO-4E2AQMAw3rCC4ABAgj8gfa8BgY8hweAB0bABYTAxIMIP3-FgAJOv0K-QjQ7gL93NUaERIT-Ob8_jwA9wb_LOsDAv0FKCoIAN4TCfMcBhH6POw2AAACBvkrugfr3izYCy0Z_Ab_BuzdJt8AB_sAJB37_gcPBwoVAPQB6gwRId8q9vsaEQApAwf1PgMG4vkz3_oM7wo47PHx9fAA-hwRCwruDSQWAQoTANgYBQol_gMK_gkACAAAES0K3BD6A-L6HAz3EeX2JOMYC_gA9QsEE__uD_r7_-vqAA4O-AgI7B0H-xowCQDtHBr6DvT2BRgE7BT6GAIUABLkDPsA_N8KIP0FAyoNDfDyAAvr9-7_-Af74RspGQDwDv7zEPTX-eklAeMi9f0vB-zj_BAACAT-6QsEAwj72SH3APws6B3g2e3XDDPxOwC3BiQTCjj38P7k-NkD6OkP9PId9ggABwf76_gR6PXrB_wEABkD3fbV--rnGwUg_wDjAhP9DyAH-PDnF_D5DNb_4OQA_BYAAx4UBCb9A_MbABTnAPkOCika6iQS-Pf15wD1DQIP-fkV9vP_BdUL9N0dBce27BMACh0l8AnlvgD44uoTANoB0OAT7gkbKwkzDQAKDTAy9ywMAgDzEjrmDgcg7SHS5_8A-CQREA0N_B5Z5ArMAOn79d_WyOvn4fH79QCo__bLIlwF9vTUBBgRIQ_9_OgXy-IACBL2IuIoFO_ZBfTyABkD3wsFBgXQCOAC3AAUJuYcIxAA9PUXCvb48Av7_v8R_f8ACeML___fDBH51fgIAP4K8iQKGSIT9Oa--QBDEv0D59_n8AH_-uj0Lwv68w304hEAAgAUDxPyCP3m5SQyAAUW__beHRTxCvb3HwAjC-IhAQIlIP8H8vTk9Aki8RH_CesABN723S_p3_UhEgTgAP8OAvzsGsj54vr9JgDpHQ3YNPcbDPTw9dLpBfkI7wAr7SkAAfcE8uz4E-kHKvgGAO0Y-RIAAPTrAQkQEgAB__T-_gvwDPfwAOc0BBkMDfb47vEACQIC6-fu_RbI3QklAAwJ9iAp3QMNzxvtBgDqwPn58AcHy-fc9QAOFv0K8v_8CfsA8_kRDtMUCuzK8AgAACP09_P4ESb1FQwIKgDT_x_1HQUjIywAEgj48d3Z6vzxLAoACB809gcY5jISEBUQAPEVBAoB7t4MHfkI4wAK-O3uHAMjE-kRFRMUDRP0BQMcD-gA9esFBeYfAOn_4QkBACME-PsUCw_xA_j37wAJDv8IExADAO3s-BQa-_36AhPwFg8A-gkN-AkFBxMm0xXxAP7zKhPbBPwZCQ38BQAI9v0ECwoxLiYWLjP1ExoE9OnV_RgA9AcZG-TswRbz-fDkAPP24RYX4uj_C__qBgAfCvviEAXwBvXmFi3-HA3oLvYNFvAACAAIBPL6GBH4E-3qAEHiJQML1wbv4Q76JwAC4gDcFOz-BSvmDfP7B8Ps8hIWIwQA_hQB8-HUF-oM8vUBAAYT-gnr8OnxCAYM7wDHDBki7PkEFhXpAQj79kcPA_v_Av8A-egIJxTW-D4TDgcDAP_u4hcd7wQb1_vo5wAQ3xAG9_Lt7-4FEg8EBAjh8fIVMe8A9vMOBhL2C-ISyQX7ABsCD_fg-P75A_MDCgDy9wkkHfwJJyzjGCDsDOf8GRECHgkA9QL7CQbYCeULCgrFAAP0AOMW_QkFEAUmEQAGEwMOA_vxFRwW6PgtKA_0_LPS6_0AAO79-QLm-erV4hLkAPPu8AP_1eY39jL1-AD7zvrlPvMPFxHvCwcdHQsNDwMJBgkABB_sDvEJ_hTR8dz6APkWyDoI7ykUAR75DgDp6B_f0fHyzgcQDA8J8Rz56gMNBfAA-ucR-hkN48gOxxkVAAT0EAPm_ent7wfk7AAL7vwOHBQACPj9HgsHCfPx_gsJBgYA-xbuE_wNBfTk9eX9AA4FCwIVAhAMAQ8TAQDw9Qv7BwIzGwANyA0O2hDzEBIc3uUABObl_s4YBQ3eCrf4ABgSA83kDir6KQr79gD25xTQBgsRHvL35unq9rsa_jAcFRkAAOnz5SnkBfQu9OEUAA4G9uUFEv0S9QEjCQD7OC_tDQIVHPP_DBnMJsnnD9no6vQACuzJLeTbId33D8TqANvo29RXBEn0AvBL_wDq7SrQCRX-BOL_3dtHy-ALCv8E7vAABwcb_RTm0QgAAwEZAMoP2uXp_QUQKfnbIwAgC_UGFyf-O-UN7AQh5PYODP73ERwAAjLyFOP96wv5J_LxAPIEGfkSADAtJv8H-gD_9v0A3e7kExr4FgYJDSAjG9b90RQA-gEL9fUN9gvv9fLlABkWFiAW9PsRLiPiFAAQ_wMgGhUuCOjb6RX3-Rf5EwP8_tgA_fUBEvwHByH3DAESAAUM-PkIEwvwDPoOCwAJESMKChwm9un9FN0Q3wMN-_fp6AUACB4k7Q7g8_zi7wAKAP4P__4N-ww8_BDvHQAB7yUE8gnvMRgE_wiz6BsEHCbE6OgABukGJC3lJfI7_-8WANLnDiIiEPbv1csDHQA1DgEK6Bv6--EIBO7ZAfvz9_gL8RMAAQP-_e7vB_32DyQRAP8Q_QgLGP7z_uYQ4wAJBu8REQwd_u8E5BP5FxQO8hD6BPEAA-_oGSULC_ABEwAAAOTRIfTu--74BfYB4wAhDxkV9d8T6eQCCPUBIe70AAoO-QMA-f8RCvP2_9zyEwfbAAf-FAoUEgQOBf8N-QAA9hP5DN8N9_UQBQDw_-wIBxjn8CEACPwn3RvSKvMDCAoaAPr5EPT_Eykv-98cDgAPDgn4CuwgNRURIv7SBAH1Aww18sIAAuYE8jgRyvEGN9rjAAnv7OoSCduwBwL6CAD1BRziGif4Et4I8hoyAAsdEAAI4yAAAAkzCBP89sfgGD8tAL8uAAIBAuUzT-kHDwDrFwBAAhUV8gW7A8P-DiYhFBwazQQAAOrmD_kU5P4e9vAGAPEM5BnuBP_iBRQLBgD6Bjnp8QPvAOL1-_kBBxn3FQH23_wA-wD6Ivsa8xwFCAMGABkE9Rf6-PUD_xP8EQAL8wrx_esJ-N8OCBUU7DES_PD3HSAABv7u_PEF_R4e_AkYAOgm7hUDGgoU_vAU8QDhJ9_TDP4M8O4AJQzpBfzlB_rpHu8AAAX45S4NCw396gLsAA3yEfkaDh3ZB_UJ3ADy-9gS8xYUDiEJ7BoI0vT4GR8SH80AAOnk4xErDAcJCdwEABED_cMNKv8NIQgg8wD57S3pBAwfJwT45Mb2Kg72BfztBhcA_Av9AAYE8d8IFCccAOwKAtT7LgPaEOohEQAbFeEF6wn16iz39N0OHBb1Mf4f-RUA-gAPAdsGCg4DGwvoAAId9iP9DNTd8vwOGQDvChcCCezl4O7X_hP_Dwns-gcIFQ4A--kA9RADCNX4BR0CAAP9EgUK4_oCDv8I4AAY4QAlBvoTBQriKBTU6hAjAg_o_xIADCA7-DEC7hM6Bj0AAOkX6zj3COkmE9HkAwAHOMYPEA7t6R0iI-7z_vPgAgQL5f8ABQf_BvIcIObV8vQGAAf5--cEBxjsFfTk-gD_-BT6Cvr_IvrxHeoHCfb--gn9B9oAB_3zxgbdOPjvAgAcAPQJ8hwPFfk88gL_BQDb69IV8u4I8xAdGh4CBxYB_Azt3AcAAALrDvEVADLnDej4AAUJ3_wQFBkPEfbzGQAQ-foB-DA_C_TQCDEK4fLwBRgcJ-YA_wAM9yH9--Ix_93SAP0KD-T4_e0v9w9FAQDgEBRGMOngPSLqIOUa_eINIPk2FB4AATEY8BK5ISL92v_kAA0Q1_PxByc72PrDJwAK_Mzm7abw-hQJ_iMqAx4J4-T7-tkABf4PCRgk-PoPFBQLADQE0OoL_O4G4Tf-3gAFA_4DDRoM4c4D9-7-7xsjIEoYE_0ABPP-CwvWwLEb_RTeANr7Ohm3EvQS89fLDQAHEBQt-woTGh7X__0R-h0A7Pnk9yQA_PH78tc2IxABE-wGAPQV_g3uAiYEERLu4QAJAu768gEd8eHk3fL7_dAeNhcG-PwA_Nz9AcH9-v_oCPvqANgGCf798eca4Qr4BgAZ4eX8x-vq1v4MAxoTAfziFwv2NggA8hf_COcm_cHz_OjvACPv_-v_7wHtGAAk5wAG8xcIHPMCLSn63Q8FCPW78xLxGf4AAvUDCOgR9g_37eQLADPY_e7k9hH7IfL48wAK-QYwKfkxejqjDQjnDwcLDgIZ3wYA-wAjCiHq8OoS8f3yAP0M_Pwc_gsC8fcB-wAPDhj3Gvzn8O0gNgDo8vv8A0Eb2iEACSUezxAL9AbHDRsHABbp8EMd2jQbDRoXHADsBujp9BgFDgzvvt4VLfYZ5ubt8D4ABR4WHN0B7wDuIQ8tAOT8Eu7r9yAPHB0gCQD47gz53g72EwkA3gb61DsQICYPAtIA_87e3tcT5BDz6vDpAA707gHS-fwdExDpHwD08hG0CjcR-e0XA_X0FwzP5f30-w4AAQwUEgzN6xT8AD8dAOnv-ggeF_bkB9L74QAWE7IdJQT15T0KCPzb-REQ90cX-QQADhQL9wUbDB8PDTENAPgd_yLyBPcP9-7uJAAGAtYfCgsQ4zoQBhUFDxIsNvgU8-oA-9_wC_sN__kZ8vX6ABUDDiMa_eYNAhQWAQAD9QwV6QPr7e7rHefu99f0BA0H4gwACQb5-wn_GT7m6PoBAOQGACEN9vsT8fPNDADd_Ar939j-9gX4D_4c4h8L8AoN-fUA_CQJ_QoeG_zgFAcVABwY6vcBBf7q4hj4HADyFM3JDgPp780tBDHhFQTkHSbWAQ0A_AwlHxkBDSEPFPffAN_0GRz6C-IJ6OELEwAzLu0UGfr61iDkGujlxe78ByHkAhcAAw4LwB_u9goZDPsXABDs-RL2--cl5AoBFQAM8fr_9OTzCyIpHQjv9gbUBRUHEvYAE_YV3_jZLuPtFgPJAO77NOH1BwEK-eX-DgD-0Nz---D4GjMeJOEK59olCgTz9SMABzf7ASLpD_sQyOfMAO4Unh70HUfpBRkAFwABHAH22_nuFfjt__ntGwf9-gYd0eoA8wEfHg4ICAsCG_sRAAQL_tMXAPLwBggVBAAGFBwFKyX__t0YASf8BSkONTkfEOoAAdkEBwoe-AYm9wLuAP8j--7a8wH-Dh7yGgDuIQXeJhL1__Mp7ccFCNwEA9nhFS8A_Q4NG-bw6PcFCwATAAL7_OwD8RUfFQ49-QAM_RQE-A7r-gb08iUJFfL8FwUDBAAA__77MhT_HQQJIPsDAAfxDwYiAh8p_AMB8QAn_h0FCwDp6PwLGPcBFQj29gT6-PYA9v8OCw3yCe4GCA3wAATlIxMS__7fAPQA3wAb9gwi7AD5AwwUGAP4-xUEFQsTCAYA_QXtFiff4i0b_QP-ACj81SUA7-II7hIS_QD2FQgO9hDs-AH--PYLAvUFGhYVCAEA-fkAC-kYA_Te6c0NAAMhBh3o_SwNG-vdFwD4BxXy1_0h4BDk6_0IDx4B9-rmFwYA9Qr8HwQg3uod_BkOAOzcKdcT_frqA_cTzAAW6-oe5e7sHxcU3u8U7fYA8fL1FBAA-enlBvUC_v0IF-sUAAf07-YK6gj-6yUo9wDwFRftDwDuBfcK9gkEDALvFRP9JgwAA_X45ProIfn4A_sQAPlEBBLkBP0GIu4RHgATN-X69_nv8xAM9gICB8T61hv8_Q0A-zAN9wQRDQoTCe73AB8bBO8DChARGf0DAwD5Gv715wQhJRr0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA-AEDDNUGDxIC6wQAAwc75A0DHO_pBgQRAAUQDfvw8gT4GekFCQD6Gu0KF_wM9wEE6A0K-SQ5DAQMEPYA-xrxDwUGPRUR-K8KANMNEgbtARn73PPhBQD_DPz04NnVC-Yl9QvoF-0fCAoe-OoA-P36-xMU-Oke_trzAO75FQj8E9zaGAUSDQD5CSEsCRf_Cw7iAiccBRIS3RsEHv8AAQ77AOUeGAET8greAP4UCvnZA-IN_xH79wAeAeYFIwMb-xcaE-YS-Bj0CPX9EyUABfvl-ukKA-Lm8h0VAAIB_A7pABEe9_zy7wANCPv-D94F_-cjIkArpFD24fQC1i0A_TUM3SUzERPdIDcEACIO8_zs-ikDHNmrGQAnC9vE0NEe6_YMBNfm6PTv7vgG_goACwUSAgbh-REUKCcFAOIdHPfgHeoZ3v8UBwD4IhLPAdka9vA4AxXd9ub-8-_j_-MA-A7_FP_s-hr6_OTrAP8LDfwjA_rxAtsUDwDhIP8KBxUjFwkE8QITBSUJ7wYa9AEAAvYA-B0NGOz64QQLABoE_Qv0-wsA4AfF9QAP5_4IDgwe-PYcGf0dDxn0--wK7g8A_iDuB_sU-_3t5AQbACjs5yUI-x0CCg_hFQDo_hgLDAoaBQAF9wUfHA__HBgAHScA9gH14uLgFw_xKyYCAA39IgQGEQQREwP9QQDd9br58fMN_ygW9AL5Gu75F_TwyfwABP74KgAEIt8czfoVAA0I2_Ec_jD0AhcjBwDjDRT69BUF_dn6DRH5FA8OISkV6PMAAx8J6w0MFQnz2ST-AAMEzhvQ9fbDJdvmEAAWKar66Bfq_BDxDjcT2zoQ6P3WJD8ABfYAD_IkCQUoGAYNAMAS9xQF_AQh3uzS3QAR-voNx-L3-AgXHvnz694L3PbADP4A9-zk-Bn-1i0t_gDtAO3j8wcO2NsY4hQv9wACDwftAPb-GxIOFQUQ5Q33JQAQCe8AAxPsLg8RDO7wBRX4ABvlDAUXCAYVAwbxDAD97fzxF-3qABApBhAXCfP87QwSKBAA8vQL3A8dD_nW-gD2APvzFurx9QH3Bxvq-wARDP4PEQgfLCErMxUJHAAQCCAM5QoA_wUEDPYc9gbW4gkgAAv4CAjh8PgEDRDR_QAfAfoL3AoEDQLxIzj1_CEV9MfazyEAA_zs6d_0BQrwByYZAAcd0yhF-vfwHgM2GADyGtX9GhQBtLf-A-wQ7OYN9-nnE_oAAwD2F9_lAeUf4_nwAB7uBwbb6ekt5vgK-ADc9xkdBvnxHwHLCxnh7AEV8_3i8jMA_x0IBQ7UCskTHzTeANcVOQcEwtAUDwQpGAATHxAj8yhILublBi3iFhACAvTsAQYA-ykXF-Qd4Q_8GAbfAA0HAOzg_uQHDeAfIwAjE-f8CfIQ8fIKL_kPER8S9QUXFRcA_RoME90cDs3d6fvhABUa7AH6yxMZ8AMJHgAJ7gL1ANz82QoJHP34Ehf2GOv75_oAAw42_Q717fv2Dh3mAAH9DA4O_RkS3-v7_AAH5tL-BwIN0Qrv0tMF17og-ufkHg0ABgDp9CvcyBI1_w74AOL4_-4JG-0b1Qsv9gDbAg_ODvXpHQIY-Q_2Fw0LD_Am7xMAAfQMB-wMCAf2LuP_AAMKAQnp-_4DCv4JHQD7DQb2AAr_2fQLA_H1JwL8D-8H__gA8-_5IQ_7-PsgDBYTAAXnEA4mJALs-ikiAAAG7RgVBQz-KAX56Bj8-u7vGuTxBAMA_-4LCgnxExAIDAMWAPgB_wwpKwkcDQw8CQDZKwcLCxT7DO3j9ukKgSokEgsMKfAAAf4G4xnw3hcbAT3kAPT7MT6N9MMPFs2xEADW_AU7IQoPEhczDxHo8vvP-QP09fsAAgQO_wsA_ebj9RHuAAPt_QQXDALtFdj2CQDu_vzuAAAPFg0FEPbsCtsIFQ4Q4gIACAEZ8ArxBwf2-ywpAAEiEgQMAuX_9twe2gD4DdwfDQAWA9T3EO_vyucFLhPh8-kADxz73SHbASQS7er8AOMB-vICFPAs0_sJDQDs_-rz9NUD9Q0vCwD_-_nTB-ne-BIABhTdFSTgGOn50hEPABHeCi8BMhr0-_IACgAX-uwf8PDm6Bv69OgO4f8J7_sVAAAABiINLgsj-vsg2-glAO756BMAMh7tBgzs3wAFDTYS1QPvFv3l' },
+  { size: 37, scale: 0.0106297,
+    bias: [0.404,0.402,-0.243,0.287,-0.113,-0.063,-0.021,0.198,-0.115,-0.278,0.081,0.223,-0.036,-0.123,-0.022,0.153,0.175,0.215,-0.051,0.083,-0.288,0.25,-0.41,-0.204,0.431,0.128,-0.139,0.262,0.131,0.449,0.627,0.235,0.353,0.365,0.338,-0.092,-0.501],
+    weights: '-_gT4gzk1xzj5zjS1MYFJfz5Eyj3EdTy1v_n3cv42tneKbwYGNv2D9Pqw-Du_vbF2CjzMSXstBDhIgDNsgoh9gDy8sEA2QEPMiYd8yYhCffwGiQW5vnT8bv03Ar47_aIDeIDJu4V9Az9-w3-HffxAAO7yJ7T7__o68cgFS4A3uL6BQz5NikLKOXi1OQEJOLz4OzLEPHSHwC_1MYo1fjAwSL4F_3Q5ALk_vUsCPoX_CPiCPIjpR0cNwcjMAvvFOj2_wshFvET59y3C_bvD7jB3OUa_SQU5vL34fK_wesg9P0KHfP58RjPz_D1Fib37QzXIgjsHvvfFtIl7vA1-5r35ugLCNH_zsUcBdXZxfAt5CELBh0J2PoRG8YV8gwpBhIGFeoE_Av-whDzGIPy6e3n_bfjEPsPH-sU_9wCNPb8sAsDCvULyDzx8RfZL7gJ6SgHB9EN7SD5__rO-evzBA_g4MIB1_oY6ujyDx4ryf4VGx7q-vaeLhfZDsgH4ybf3d0B2P3uGdQl7ef0CfYtFNbl8QMhD_oU9R4BAAAA_wAAAAAAAAAAAAAAAAAA_wAAAAD_AAAAAAAAAAAAAAAAAQrx4fvzBf4A9gD-AAYEARH_BPoBAPsFAQL8AAARBgH-BwAIAA0LBw4A7Pv1Cx3p9uoLztv5ERIJuK4aAvAW7v4B6Nzuvc39vSD5-e8TGfEJ7xr17wXUzNjlxP4dE_8ZEhjL8NET6QYKFQcD7-oiCwET9gPp_sYQD9wFEAsK1g_9-sYQD_MKDuYl_hG8CADKAu3qAgsPz_5DExMJ8AYa1Onr-fLxzg4AFSja78POxtD68Pf7yPfe8gkP0wa2_8QMJQUPHRT0BCE3AgXpyujuGPQJSvEe6xQJHOfZ_wnutzQiFNbUzhLv8xMM5xUC-tP_DwEQDQ355BPCBfrx2QUdDdwo_-Lp1doRvswP1NU21OfSxOjxL-zsL9EWWwfp6VPw_xkuPRsY3hLS5-v4M-H8H9AYErYan8H2JuvU2QzyyhL9_iHS-MXN_hvQyPgVB8Qc98_UvDHUCt7k6hDN9OfZ2ybe4Ay0BCcQ97r2DiW8_A4K7sPx3Ocn2O8B0r8fzebN4OXcJx0RBugbF-jq0cnn1A8tHggn8BwHBuLiDuTTA7cdyf3TKsbz3xD3IcQMHSDs8wHb6t0nHf3R7ej_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMcOE_u96AIeCuf5A-fjECTODwLvHAXJ4K_7qPERGrH_IyYgEe8lARLq9vv5Ie0XCv_kAtPlKQQKBdvbAwYZ9P_v5hb36xTs9SQnxQAnzhXH3czCCNfc9uXtwdDi8sAK7S8a08AgEuP58yP_GPLy6ekRG-Aa3M_o0tBKzegL2enits756-bX5_IVDCDe2en4Mh21BxoVFB71G-P_nQz9B_sT7xGW_LX3HuI1MskCofbZ-s8WFNLz6gbvEh763tMr8M_YHeEE1fYZ8yDyD9jWDev1_q4I6Ab6Gxv4AvXh9wEiGh2_AeoRCTfSE_n_A_cmvf4Im_fHuvbyCegQ4PzvudrdCQXbAvQzFuHpHQLlBvPgyePd_NscK9rYyb78xfzaBhgE7REOBwkKGZ7t_OwNA80PGOElyg7_Dgso8PTf4gYN7CP2HxPfCeYMy9jZByTkFBUdFAgOHOsBIRYQ7wHw3_T8-OL40hMU6QrqBv3-6wP4D-ML_eIF2BQK3AftpgQUHPatKei5888D_e8pxw6lKO4o9tTJ3QL7_x7pF-su7x76vtjl1xXU280KCAv9BAwBFOQlq8b63v_42CYSFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACsqNcGAwz95NXb8rMcw-jivfLO6RkPHerrCgD1-fHmIdsQ9BghJhYiyesTKt3T-dO7EQ0OGv-4C-7PENb0GeEMvwHFCPYQ19_NGRrU8AgPFSLoIRwWGP8WDtEW2v3r88riDPXbDg0a2ea4G_CcFeXw6NHT5M7bu_jbJv757dvsGyghCicIBxzk2QUn3acF9QYAw-oI1daBzvYgE_EZrsgEEtsSE9P_CeAzA-b_2s3m7f4h7PwtADIMEAfIw7nm8BnhAv_sIxcDHwYMNvvmC_vp2wQcBwO24R7u-rbf1AnJA9H3F-8FyvUEEA764AwF-i62rhrqHA30-vn_277d9CXzDNIO5_PtD_gmLcgYCBkPuM4IEfYK_xAP2QQYufa6Hijk3O_kFv3N_NgP7R3eGc4REvke5dS6ufO3I-T0APAeNsD1ngQY6vMKxzIv5hIBNOTbAODg_-Tux_Ls4AIOytofIOkUj-Hl4b7c0Uvc8tMGJ-Tr' }
+];
+let ORDER_TEXT_READY = null;
+/** The network ready to use, unpacked the first time a label is read. */
+function orderTextNet() {
+  if (ORDER_TEXT_READY) return ORDER_TEXT_READY;
+  ORDER_TEXT_READY = ORDER_TEXT_LAYERS.map(layer => {
+    const bytes = atob(layer.weights.replace(/-/g, '+').replace(/_/g, '/'));
+    const weights = new Float32Array(bytes.length);
+    for (let i = 0; i < bytes.length; i++) weights[i] = (bytes.charCodeAt(i) << 24 >> 24) * layer.scale;
+    return { weights: weights, bias: Float32Array.from(layer.bias) };
+  });
+  return ORDER_TEXT_READY;
+}
+</script>
+
+  <script>window.PPMS_HOSTED = Object.freeze({"apiUrl":"https://script.google.com/macros/s/AKfycbwIgmKnEBVebh2EAv19Ai1fv5XA7WWg9X72YHg-ZvNV_1P0Bjz8v_GlZ7AnS1p8Kuo4xQ/exec","api":1,"build":"2026-12-29 07:20 UTC 1fe1ae5"});</script>
 <script>
 let PPMS_USER = null;
 let PPMS_PLATFORMS = [];
@@ -1972,6 +2597,7 @@ const FAST = { open: false, state: 'scan', detector: null, platform: '', orderId
   // Live camera (hosted page only): live = this session uses it; stream/track = the camera while it runs.
   live: false, stream: null, track: null, torch: false, imageCapture: null, startingCamera: null, shooting: false, detectTimer: null,
   picker: null, quietUntil: 0, ignoreKey: '', ignoreUntil: 0,
+  tracking: '', readText: null, // the parcel's tracking number, and how the printed order number was read (Shopee)
   // Video (optional, one per package): mode = the Photo | Video switch; video = the recorded clip; recording = while it records.
   mode: 'photo', video: null, recording: null, lastWasVideo: false };
 const PPMS_BARCODE_FORMATS = ['code_128','code_39','ean_13','ean_8','upc_a','upc_e','itf','qr_code','codabar'];
@@ -2560,18 +3186,118 @@ async function filePhotoProblem(file) {
 
 function photoProblemText(problem) { return problem === 'dark' ? 'This photo looks too dark.' : 'This photo looks blurry.'; }
 
-/** Every barcode found in the first image that has any, largest first: [{ value, format }]. null if this browser can't read barcodes. */
-async function detectBarcodes(sources) {
+/**
+ * Every barcode found in the first image that has any, largest first: [{ value, format }]. null if this browser can't
+ * read barcodes. Where the order number is printed as text (Shopee; a returned parcel may be one), it comes first,
+ * with format 'text'.
+ */
+async function detectBarcodes(sources, platform) {
   const detector = await getBarcodeDetector();
   if (!detector) return null;
+  const text = orderIsPrinted(platform) || platform === PPMS_ANY_PLATFORM;
+  let kept = [];
   for (const source of sources) {
     if (!source) continue;
     let results;
     try { results = await detector.detect(source); } catch (ignored) { continue; }
     const codes = codesFromResults(results);
-    if (codes.length) return codes;
+    if (!codes.length) continue;
+    if (!text) return codes;
+    const order = readPrintedOrder(source, results);
+    if (order) return [order].concat(codes);
+    if (!kept.length) kept = codes; // look again in the larger picture
   }
-  return [];
+  return kept;
+}
+
+/* ---------- Order numbers printed as text (Shopee) ----------
+ * The barcode on a Shopee label is the courier's tracking number. The order number is only printed, on the line above
+ * that barcode, so PPMS uses the barcode to find the line and reads it on the phone (OrderReader.html). The packer
+ * checks the number before saving, and the tracking number is saved too: either one finds the package later. */
+const PPMS_PRINTED_ORDERS = ['Shopee'];
+function orderIsPrinted(platform) { return PPMS_PRINTED_ORDERS.includes(platform); }
+/** The form of a Shopee order number: the date as YYMMDD, then 8 letters or digits. */
+function isPrintedOrderForm(value) { return /^\d\d(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])[0-9A-Z]{8}$/.test(normalizeOrderIdClient(value)); }
+/** The tracking number among a label's codes: '' when there is none. */
+function trackingFromCodes(codes) {
+  const fits = (codes || []).filter(code => code.format !== 'text' && /^[A-Z0-9-]{8,40}$/.test(normalizeOrderIdClient(code.value)) && !isPrintedOrderForm(code.value));
+  const code = fits.find(c => c.format !== 'qr_code') || fits[0];
+  return code ? normalizeOrderIdClient(code.value) : '';
+}
+/** The middle line of a barcode in the picture, from end to end: [x0, y0, x1, y1]. */
+function barcodeMiddle(result) {
+  const p = result.cornerPoints;
+  if (p && p.length === 4) {
+    const side = (a, b) => Math.hypot(p[a].x - p[b].x, p[a].y - p[b].y);
+    const middle = (a, b) => [(p[a].x + p[b].x) / 2, (p[a].y + p[b].y) / 2];
+    return side(0, 1) + side(2, 3) >= side(1, 2) + side(3, 0) ? middle(0, 3).concat(middle(1, 2)) : middle(0, 1).concat(middle(3, 2));
+  }
+  const b = result.boundingBox || {};
+  return b.width >= b.height ? [b.x, b.y + b.height / 2, b.x + b.width, b.y + b.height / 2] : [b.x + b.width / 2, b.y, b.x + b.width / 2, b.y + b.height];
+}
+
+let PPMS_TEXT_CANVAS = null;
+/**
+ * The order number printed beside a barcode found in `source`:
+ * { value, format: 'text', doubt: [places that may be wrong], picture: the printed line as an image } or null.
+ */
+function readPrintedOrder(source, results) {
+  const width = source.videoWidth || source.naturalWidth || source.width, height = source.videoHeight || source.naturalHeight || source.height;
+  const bars = (results || []).filter(result => result.format !== 'qr_code').map(barcodeMiddle)
+    .map(bar => ({ bar: bar, long: Math.hypot(bar[2] - bar[0], bar[3] - bar[1]) })).filter(b => b.long >= 200).sort((a, b) => b.long - a.long).slice(0, 2);
+  for (const { bar, long } of bars) {
+    try {
+      const room = long * 0.42; // the barcode's own height and the lines beside it
+      const x0 = Math.max(0, Math.floor(Math.min(bar[0], bar[2]) - room)), y0 = Math.max(0, Math.floor(Math.min(bar[1], bar[3]) - room));
+      const x1 = Math.min(width, Math.ceil(Math.max(bar[0], bar[2]) + room)), y1 = Math.min(height, Math.ceil(Math.max(bar[1], bar[3]) + room));
+      const scale = Math.min(1, 1400 / long);
+      const canvas = PPMS_TEXT_CANVAS || (PPMS_TEXT_CANVAS = document.createElement('canvas'));
+      canvas.width = Math.round((x1 - x0) * scale);
+      canvas.height = Math.round((y1 - y0) * scale);
+      const context = canvas.getContext('2d', { willReadFrequently: true });
+      context.drawImage(source, x0, y0, x1 - x0, y1 - y0, 0, 0, canvas.width, canvas.height);
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+      const gray = new Uint8Array(canvas.width * canvas.height);
+      for (let i = 0, p = 0; i < gray.length; i++, p += 4) gray[i] = (pixels[p] * 77 + pixels[p + 1] * 150 + pixels[p + 2] * 29) >> 8;
+      const found = readOrderText(orderTextNet(), gray, canvas.width, canvas.height, new Date(Date.now() + PPMS_CLOCK_OFFSET),
+        [[(bar[0] - x0) * scale, (bar[1] - y0) * scale, (bar[2] - x0) * scale, (bar[3] - y0) * scale]]);
+      if (found && found.score > ORDER_TEXT.LEAST_SCORE) {
+        return { value: found.text, format: 'text', doubt: found.sure.map((sure, i) => sure < ORDER_TEXT.SURE ? i : -1).filter(i => i >= 0), picture: printedOrderPicture(found) };
+      }
+    } catch (ignored) {} // reading the number is a help, never a reason to stop
+  }
+  return null;
+}
+/** The printed line itself, straightened, so the packer can compare it with what PPMS read. */
+function printedOrderPicture(found) {
+  try {
+    const { band, area } = found;
+    const pad = area.cap * 0.7;
+    const x0 = Math.max(0, Math.floor(area.from - pad * 0.4)), x1 = Math.min(band.width, Math.ceil(area.to + pad));
+    const y0 = Math.max(0, Math.floor(area.middle - area.cap * 0.95)), y1 = Math.min(band.height, Math.ceil(area.middle + area.cap * 0.95));
+    const canvas = document.createElement('canvas');
+    canvas.width = x1 - x0;
+    canvas.height = y1 - y0;
+    const context = canvas.getContext('2d');
+    const image = context.createImageData(canvas.width, canvas.height);
+    for (let y = y0, p = 0; y < y1; y++) for (let x = x0; x < x1; x++, p += 4) {
+      image.data[p] = image.data[p + 1] = image.data[p + 2] = band.gray[y * band.width + x];
+      image.data[p + 3] = 255;
+    }
+    context.putImageData(image, 0, 0);
+    return canvas.toDataURL('image/png');
+  } catch (ignored) { return ''; }
+}
+/** An order number with the characters PPMS is less sure of marked. */
+function markedOrderHtml(value, doubt) {
+  return Array.from(String(value)).map((c, i) => (doubt || []).includes(i) ? `<mark>${escapeHtml(c)}</mark>` : escapeHtml(c)).join('');
+}
+/** "Is it 0 or O?" for the marked characters. */
+function doubtText(value, doubt) {
+  if (!doubt || !doubt.length) return '';
+  const twins = { '0': 'O', 'O': '0', '1': 'I', 'I': '1', '8': 'B', 'B': '8', '5': 'S', 'S': '5', '2': 'Z', 'Z': '2' };
+  const first = String(value).charAt(doubt[0]);
+  return doubt.length === 1 && twins[first] ? `Check the marked character: is it ${first} or ${twins[first]}?` : 'Check the marked ' + (doubt.length === 1 ? 'character.' : 'characters.');
 }
 
 /** BarcodeDetector results as [{ value, format }], each code once, largest first. */
@@ -2589,7 +3315,7 @@ function codesFromResults(results) {
 }
 
 /* ---------- Built-in barcode reader (Code 128) ----------
- * iPhones, and some Android browsers, have no BarcodeDetector. Order numbers on Shopee, Lazada and TikTok Shop
+ * iPhones, and some Android browsers, have no BarcodeDetector. The barcodes on Shopee, Lazada and TikTok Shop
  * labels are Code 128 barcodes, so on those phones PPMS reads Code 128 itself: it looks along many lines across
  * the picture (rows, and columns for a label turned sideways), turns each line into bar and space widths, and
  * accepts a code only when its start, stop and check symbols are all right. QR codes need the phone's reader.
@@ -2805,7 +3531,7 @@ function orderCodePrefs() {
   try { return JSON.parse(localStorage.getItem(PPMS_CODE_PREF_KEY) || '{}') || {}; } catch (err) { return {}; }
 }
 function rememberCodeChoice(platform, code) {
-  if (!platform || !code || !code.value) return;
+  if (!platform || !code || !code.value || orderIsPrinted(platform) || code.format === 'text') return;
   try {
     const prefs = orderCodePrefs();
     prefs[platform] = { format: code.format || '', length: code.value.length };
@@ -2816,11 +3542,21 @@ const PPMS_ANY_PLATFORM = '*'; // Returns page: which platform the order is from
 /** The codes that look like Order IDs usually do on this platform (or on any); null when PPMS hasn't learned that yet. */
 function usualOrderCodes(codes, platform) {
   const prefs = orderCodePrefs();
-  const kinds = platform === PPMS_ANY_PLATFORM ? Object.values(prefs) : prefs[platform] ? [prefs[platform]] : [];
+  // Phones may remember a Shopee tracking barcode from before PPMS read printed order numbers: leave it out.
+  const kinds = Object.keys(prefs).filter(name => !orderIsPrinted(name) && (platform === PPMS_ANY_PLATFORM || name === platform)).map(name => prefs[name]);
   return kinds.length ? codes.filter(code => kinds.some(kind => code.format === kind.format && code.value.length === kind.length)) : null;
 }
-/** { code } when the Order ID is clear, otherwise { choices, hint } for the packer to tap. */
+/**
+ * { code } when the Order ID is clear, otherwise { choices, hint } for the packer to tap. For a platform whose order
+ * number is printed as text: { code } with its tracking number, or { tracking } when only that was read.
+ */
 function pickOrderCode(codes, platform) {
+  const text = codes.find(code => code.format === 'text');
+  if (orderIsPrinted(platform) || text) {
+    const order = text || codes.find(code => isPrintedOrderForm(code.value));
+    const tracking = trackingFromCodes(codes);
+    return order ? { code: Object.assign({}, order, { tracking: tracking }) } : { tracking: tracking };
+  }
   const usual = usualOrderCodes(codes, platform);
   if (usual && usual.length === 1) return { code: usual[0] };
   if (codes.length === 1 && !usual) return { code: codes[0] };
@@ -2909,11 +3645,23 @@ function makeLivePicker(platform) {
   let seen = new Map();
   let since = 0;
   let lastAt = 0;
+  let texts = new Map(); // printed order numbers read in this aim: value -> times
   const picker = codes => {
     const now = Date.now();
     if (!codes.length) return null;
-    if (now - lastAt > 1500) { seen = new Map(); since = now; } // nothing seen for a while: a new aim
+    if (now - lastAt > 1500) { seen = new Map(); texts = new Map(); since = now; } // nothing seen for a while: a new aim
     lastAt = now;
+    const text = codes.find(code => code.format === 'text');
+    if (text || orderIsPrinted(platform)) {
+      const barcode = !text && codes.find(code => isPrintedOrderForm(code.value));
+      if (barcode) return pickOrderCode([barcode], platform);
+      const times = text ? (texts.get(text.value) || 0) + 1 : 0;
+      if (text) texts.set(text.value, times);
+      if (times >= 2) return pickOrderCode(codes, platform); // read the same way in two pictures
+      if (now - since < PPMS_LIVE_AIM_MS || text) return null;
+      return pickOrderCode(codes, platform); // only the tracking number for a while: say so
+    }
+    if (platform === PPMS_ANY_PLATFORM && (texts.size || (!usualOrderCodes(codes, platform) && now - since < 1500))) return null; // a Shopee label? give its text a moment
     codes.forEach(code => seen.set(code.value, code));
     const usual = usualOrderCodes(codes, platform);
     if (usual) {
@@ -2934,7 +3682,7 @@ function makeLivePicker(platform) {
  */
 let PPMS_SCAN_CANVAS = null;
 let PPMS_SCAN_TICK = 0;
-async function detectLiveFrame(detector, video) {
+async function detectLiveFrame(detector, video, platform) {
   const w = video.videoWidth, h = video.videoHeight;
   if (!detector || !w || !h) return [];
   const whole = ++PPMS_SCAN_TICK % 3 === 0;
@@ -2950,7 +3698,12 @@ async function detectLiveFrame(detector, video) {
   PPMS_SCAN_STATS.tries++;
   try {
     canvas.getContext('2d', { willReadFrequently: true }).drawImage(video, Math.round((w - cw) / 2), Math.round((h - ch) / 2), cw, ch, 0, 0, cw, ch);
-    const codes = codesFromResults(await detector.detect(canvas));
+    const results = await detector.detect(canvas);
+    const codes = codesFromResults(results);
+    if (codes.length && (orderIsPrinted(platform) || platform === PPMS_ANY_PLATFORM)) {
+      const order = readPrintedOrder(canvas, results);
+      if (order) codes.unshift(order);
+    }
     PPMS_SCAN_STATS.lastMs = Math.round(performance.now() - started);
     if (codes.length) {
       PPMS_SCAN_STATS.reads++;
@@ -3029,8 +3782,10 @@ async function startLiveFormScan() {
   stopMobileBarcodeScan();
   const modal = document.getElementById('barcodeScannerModal');
   const video = document.getElementById('barcodeScanVideo');
-  document.getElementById('barcodeScannerTitle').textContent = 'Point at the order barcode';
-  document.getElementById('barcodeScanMessage').textContent = 'Hold the label steady in the frame. PPMS beeps when it reads the Order ID.';
+  const printed = orderIsPrinted(scanPlatform());
+  document.getElementById('barcodeScannerTitle').textContent = printed ? 'Point at the label’s barcode' : 'Point at the order barcode';
+  document.getElementById('barcodeScanMessage').textContent = printed ? 'Hold the label flat and steady. PPMS reads the order number printed above the barcode, and beeps.'
+    : 'Hold the label steady in the frame. PPMS beeps when it reads the Order ID.';
   document.getElementById('barcodeChoices').innerHTML = '';
   document.getElementById('barcodeLive').classList.remove('hidden');
   modal.classList.remove('hidden');
@@ -3052,10 +3807,13 @@ async function startLiveFormScan() {
   const loop = async () => {
     if (FORM_SCAN.stream !== stream) return;
     if (!document.hidden && video.readyState >= 2) {
-      const codes = await detectLiveFrame(detector, video);
+      const codes = await detectLiveFrame(detector, video, scanPlatform());
       if (FORM_SCAN.stream !== stream) return;
       const pick = FORM_SCAN.picker(codes);
-      if (pick) { onLiveFormPick(pick); return; }
+      if (pick && !pick.code && !pick.choices) { // only the tracking number so far: keep aiming
+        if (pick.tracking) document.getElementById('trackingNumber').value = pick.tracking;
+        document.getElementById('barcodeScanMessage').textContent = 'The barcode is read, but not the order number printed above it. Hold the label flat and closer, or close this and type the number.';
+      } else if (pick) { onLiveFormPick(pick); return; }
     }
     FORM_SCAN.timer = setTimeout(loop, 150);
   };
@@ -3105,7 +3863,7 @@ async function onScanLabelFile(input) {
     const photo = await decodePhotoFile(file);
     try {
       const small = photoToCanvas(photo, 1600);
-      codes = await detectBarcodes([small, small.width < photo.width ? photo.image : null]);
+      codes = await detectBarcodes([small, small.width < photo.width ? photo.image : null], scanPlatform());
     } finally { photo.close(); }
   } catch (err) {
     codes = [];
@@ -3118,6 +3876,11 @@ async function onScanLabelFile(input) {
   const platform = scanPlatform();
   const pick = pickOrderCode(codes, platform);
   if (pick.code) return fillScannedOrderId(pick.code, platform);
+  if (!pick.choices) { // a Shopee label whose printed order number couldn't be read
+    if (pick.tracking) document.getElementById('trackingNumber').value = pick.tracking;
+    showOrderRead(null);
+    return showToast((pick.tracking ? 'Tracking number read, but not' : 'PPMS could not read') + ' the order number printed above the barcode. Take the photo closer, with the label flat, or type the order number.', 'error');
+  }
   PPMS_FORM_CODE_CHOICES = pick.choices;
   document.getElementById('barcodeScannerTitle').textContent = 'Which code is the Order ID?';
   document.getElementById('barcodeScanMessage').textContent = pick.hint;
@@ -3138,16 +3901,50 @@ function chooseFormCode(index) {
 function fillScannedOrderId(code, platform) {
   if (FORM_SCAN.forReturn) {
     if (navigator.vibrate) navigator.vibrate(25);
-    setReturnOrder(code.value, '', code);
+    setReturnOrder(code.value, code.format === 'text' ? PPMS_PRINTED_ORDERS[0] : '', code);
     return;
   }
   const order = document.getElementById('orderId');
   order.value = code.value;
   order.dispatchEvent(new Event('input', { bubbles: true }));
+  document.getElementById('trackingNumber').value = code.tracking || '';
+  showOrderRead(code.format === 'text' ? code : null);
   rememberCodeChoice(platform, code);
   order.focus({ preventScroll: true });
-  showToast('Order ID scanned: ' + code.value, 'success');
+  showToast(code.format === 'text' ? 'Order number read: ' + code.value + '. Check it before saving.' : 'Order ID scanned: ' + code.value, 'success');
   if (navigator.vibrate) navigator.vibrate(25);
+}
+
+/** Upload form: how the printed order number was read, for the packer to compare. null clears it. */
+function showOrderRead(code) {
+  const note = document.getElementById('orderReadNote');
+  note.classList.toggle('hidden', !code);
+  note.innerHTML = code ? `<div class="order-read">${code.picture ? `<img src="${escapeAttr(code.picture)}" alt="The order number on the label">` : ''}<strong class="read-number">${markedOrderHtml(code.value, code.doubt)}</strong></div>` +
+    `<span>${escapeHtml(doubtText(code.value, code.doubt) || 'Read from the label. Check that it matches.')}</span>` : '';
+}
+
+let PPMS_ORDER_FORM_SEEN = ''; // the unusual Shopee number the packer was already asked about
+/**
+ * Upload form: a Shopee "order number" that doesn't look like one is usually the tracking number, from a paired
+ * scanner. true = stop and let the packer check it (the next Save keeps the number).
+ */
+function stopForOrderNumber() {
+  const value = document.getElementById('orderId').value.trim();
+  if (!value || !orderIsPrinted(document.getElementById('platform').value) || isPrintedOrderForm(value)) return false;
+  if (PPMS_ORDER_FORM_SEEN === value) return false;
+  PPMS_ORDER_FORM_SEEN = value;
+  askForPrintedOrder(value, 'Tap Save again to keep it.');
+  return true;
+}
+function askForPrintedOrder(value, more) {
+  const note = document.getElementById('orderReadNote');
+  note.classList.remove('hidden');
+  note.innerHTML = `<div class="photo-warning" role="alert"><span><strong>Is ${escapeHtml(value)} the tracking number?</strong> Shopee order numbers have 14 characters and start with the date. The order number is printed above the barcode. ${escapeHtml(more)}</span></div>`;
+  note.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+/** The order field changed by hand or by a paired scanner. */
+function onOrderFieldInput() {
+  if (!document.getElementById('orderReadNote').classList.contains('hidden')) showOrderRead(null);
 }
 
 /** Close the scanner sheet (live scanner or "Which code is the Order ID?"). */
@@ -3169,7 +3966,12 @@ function revokePreviewUrl(targetId) {
   }
 }
 
-function clearOrderId() { document.getElementById('orderId').value = ''; document.getElementById('orderId').focus(); }
+function clearOrderId() {
+  document.getElementById('orderId').value = '';
+  document.getElementById('trackingNumber').value = '';
+  showOrderRead(null);
+  document.getElementById('orderId').focus();
+}
 function resetPreviews() {
   ['primaryPreview','photo2Preview','photo3Preview','photo4Preview','photo5Preview','videoPreview'].forEach(id => {
     revokePreviewUrl(id);
@@ -3490,6 +4292,7 @@ async function submitPackage(event) {
   const primary = document.getElementById('primaryPhoto');
   if (!platform || !orderId) return showToast('Select a platform and enter the Order ID.', 'error');
   if (!primary.files || !primary.files[0]) return showToast('The primary package photo is required.', 'error');
+  if (stopForOrderNumber()) return;
   const alreadyWaiting = PPMS_QUEUE_ITEMS.find(i => i.kind !== 'return' && i.platform === platform && normalizeOrderIdClient(i.orderId) === normalizeOrderIdClient(orderId));
   if (alreadyWaiting) return showToast(`Order ID ${orderId} (${platform}) is already waiting to upload on this device.`, 'error');
   const video = document.getElementById('productVideo');
@@ -3538,6 +4341,7 @@ async function submitPackage(event) {
     owner: String(PPMS_USER.email || '').toLowerCase(),
     platform: platform,
     orderId: orderId,
+    trackingNumber: orderIsPrinted(platform) ? document.getElementById('trackingNumber').value : '',
     videoDuration: document.getElementById('videoDuration').value || '',
     photoCount: PPMS_PHOTO_FIELDS.filter(name => files[name]).length,
     hasVideo: !!files.productVideo,
@@ -3669,7 +4473,7 @@ async function openFastCapture() {
   Object.assign(FAST, { open: true, state: 'scan', platform: PPMS_PLATFORMS.includes(platform) ? platform : '', orderId: '', check: null, photos: [],
     codes: [], choices: null, choiceHint: '', orderCode: null, busy: '', captureFor: '', altHtml: '',
     saving: false, saved: 0, lastSaved: null, keys: '', note: null, counting: false, waitingCheck: false, autoSave: fastAutoSavePref(),
-    live: false, torch: false, shooting: false, picker: null, quietUntil: 0, ignoreKey: '', ignoreUntil: 0 });
+    live: false, torch: false, shooting: false, picker: null, quietUntil: 0, ignoreKey: '', ignoreUntil: 0, tracking: '', readText: null });
   FAST.savedKeys = new Set();
   try { const Ctx = window.AudioContext || window.webkitAudioContext; FAST.audio = Ctx ? new Ctx() : null; } catch (err) { FAST.audio = null; }
   const chips = document.getElementById('fcPlatforms');
@@ -3760,7 +4564,7 @@ function fastDetectLoop() {
     : isFastTyping() ? 'typing closed' : '';
   PPMS_SCAN_STATS.waiting = waiting;
   if (waiting) return next();
-  detectLiveFrame(FAST.detector, video).then(onFastLiveCodes).catch(() => {}).then(next);
+  detectLiveFrame(FAST.detector, video, FAST.platform).then(onFastLiveCodes).catch(() => {}).then(next);
 }
 
 function onFastLiveCodes(codes) {
@@ -3771,6 +4575,7 @@ function onFastLiveCodes(codes) {
   codes = codes.filter(code => !(now < FAST.ignoreUntil && normalizeOrderIdClient(code.value) === FAST.ignoreKey));
   const pick = FAST.picker(codes);
   if (!pick) return;
+  if (!pick.code && !pick.choices) { noteFastTracking(pick.tracking); return; } // keep aiming: the order number is still to be read
   FAST.picker = null; // the next aim starts afresh
   if (pick.code) {
     const key = fastKey(FAST.platform, pick.code.value);
@@ -3809,7 +4614,7 @@ async function takeLivePhoto() {
   if (!FAST.orderId) {
     FAST.busy = 'Reading the Order ID…';
     renderFast();
-    try { codes = await detectBarcodes([canvas]); } catch (ignored) { codes = []; }
+    try { codes = await detectBarcodes([canvas], FAST.platform); } catch (ignored) { codes = []; }
     FAST.busy = '';
     if (!FAST.open) return;
   }
@@ -3892,7 +4697,7 @@ async function onFastCameraFile(input) {
     const photo = await decodePhotoFile(file);
     try {
       canvas = photoToCanvas(photo, 1600); // the size PPMS saves
-      if (readCodes) codes = await detectBarcodes([canvas, canvas.width < photo.width ? photo.image : null]);
+      if (readCodes) codes = await detectBarcodes([canvas, canvas.width < photo.width ? photo.image : null], FAST.platform);
     } finally { photo.close(); }
   } catch (err) {
     FAST.busy = '';
@@ -3958,11 +4763,27 @@ function useFastCodes(codes, from) {
   }
   const pick = pickOrderCode(codes, FAST.platform);
   if (pick.code) { acceptFastOrder(pick.code.value, 'photo', pick.code); return; }
+  if (!pick.choices) { // a Shopee label whose printed order number couldn't be read
+    noteFastTracking(pick.tracking);
+    fastBeep(330, 200);
+    renderFast();
+    return;
+  }
   FAST.choices = pick.choices;
   FAST.choiceHint = pick.hint;
   FAST.state = 'choose';
   FAST.note = null;
   fastBeep(880, 80);
+  renderFast();
+}
+/** Only the tracking number was read: keep it, and say what is still missing. */
+function noteFastTracking(tracking) {
+  if (tracking) FAST.tracking = tracking;
+  const live = fastLiveOn();
+  const text = (FAST.tracking ? 'Tracking number read, but not the order number printed above the barcode. ' : 'The order number could not be read. ') +
+    (live ? 'Hold the label flat and closer, or tap Type order number.' : 'Tap Scan label for a close-up, or Type order number.');
+  if (FAST.note && FAST.note.text === text) return;
+  FAST.note = { tone: 'warn', text: text };
   renderFast();
 }
 function chooseFastCode(index) {
@@ -3993,6 +4814,13 @@ function fastChangeId() {
   FAST.checkSeq++;
   FAST.note = null;
   hideFastTyping();
+  const wrong = FAST.ignoreKey;
+  FAST.readText = null;
+  if (orderIsPrinted(FAST.platform)) { // nothing to choose from: correct the number that was read
+    FAST.state = 'need-id';
+    showFastTyping(wrong);
+    return;
+  }
   if (FAST.codes.length) {
     FAST.choices = FAST.codes.slice(0, 6);
     FAST.choiceHint = 'Tap the right code, or type the order number.';
@@ -4007,8 +4835,21 @@ function fastChangeId() {
 function acceptFastOrder(value, source, code) {
   value = String(value || '').trim();
   if (!FAST.open || !value || FAST.saving || FAST.busy || FAST.recording) return;
+  if (source === 'scanner' && orderIsPrinted(FAST.platform) && !isPrintedOrderForm(value)) { // a paired scanner reads the tracking barcode
+    const tracking = trackingFromCodes([{ value: value, format: '' }]);
+    if (!tracking) return;
+    FAST.tracking = tracking;
+    fastBeep(1046, 90);
+    FAST.note = { tone: 'info', text: FAST.orderId ? 'Tracking number added: ' + tracking + '.'
+      : 'Tracking number scanned. Now ' + (FAST.photos.length ? 'tap Scan label or Type order number.' : 'take the photo with the label in view: PPMS reads the printed order number.') };
+    renderFast();
+    return;
+  }
   if (FAST.orderId && (FAST.photos.length || FAST.video)) return; // these photos already belong to an order (Change number first)
   if (value.length > 120) { FAST.note = { tone: 'bad', text: 'That code is too long to be an Order ID. Scan the order barcode.' }; renderFast(); return; }
+  if (orderIsPrinted(FAST.platform) && isPrintedOrderForm(value)) value = normalizeOrderIdClient(value); // typed in small letters
+  if (code && code.tracking) FAST.tracking = code.tracking;
+  FAST.readText = code && code.format === 'text' ? code : null;
   FAST.orderId = value;
   FAST.orderCode = source === 'photo' || source === 'camera' ? (code || null) : null; // remembered when saved
   FAST.choices = null;
@@ -4038,7 +4879,7 @@ function runFastCheck() {
     if (FAST.waitingCheck && !fastBlocked()) { FAST.waitingCheck = false; clearTimeout(FAST.waitTimer); saveFastPackage(); return; }
     renderFast();
   };
-  runPPMS('checkOrderForUpload', [FAST.platform, FAST.orderId], result => {
+  runPPMS('checkOrderForUpload', [FAST.platform, FAST.orderId, FAST.tracking], result => {
     if (seq !== FAST.checkSeq || !FAST.open) return;
     FAST.check = result && result.exists ? { status: 'exists', result: result } : { status: 'new' };
     if (FAST.check.status === 'exists') {
@@ -4118,8 +4959,16 @@ function fastPhotoProblem() {
   return last && !FAST.lastWasVideo ? last.problem || '' : '';
 }
 
+/** What to check about a Shopee order number before saving: '' when it was read clearly or doesn't apply. */
+function fastNumberProblem() {
+  if (!FAST.orderId || !orderIsPrinted(FAST.platform)) return '';
+  if (!isPrintedOrderForm(FAST.orderId)) return 'Shopee order numbers have 14 characters and start with the date (YYMMDD). Check this one.';
+  return FAST.readText ? doubtText(FAST.orderId, FAST.readText.doubt) : '';
+}
+
 function startFastCountdown() {
   stopFastCountdown();
+  if (FAST.readText || fastNumberProblem()) return; // a number read from print is compared by the packer first: Auto-save waits for Save
   if (fastPhotoProblem()) return; // Auto-save leaves a blurry or dark photo for the packer to decide
   if (!FAST.autoSave || fastBlocked() || !FAST.platform || !FAST.orderId) return;
   FAST.counting = true;
@@ -4388,6 +5237,8 @@ function resetFastOrder() {
   FAST.photos = [];
   FAST.orderId = '';
   FAST.orderCode = null;
+  FAST.tracking = '';
+  FAST.readText = null;
   FAST.codes = [];
   FAST.choices = null;
   FAST.check = null;
@@ -4427,12 +5278,12 @@ function fastShowQueue() {
   if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-function showFastTyping() {
+function showFastTyping(startWith) {
   if (FAST.saving || FAST.busy) return;
   const form = document.getElementById('fcTypeForm');
   form.classList.remove('hidden');
   const input = document.getElementById('fcTypeInput');
-  input.value = '';
+  input.value = typeof startWith === 'string' ? startWith : '';
   renderFast();
   input.focus();
 }
@@ -4492,7 +5343,7 @@ async function saveFastPackage() {
   }
   const item = {
     id: newClientUploadId(), owner: String(PPMS_USER.email || '').toLowerCase(), platform: platform, orderId: orderId,
-    videoDuration: video ? video.duration.toFixed(2) : '', photoCount: photos.length, hasVideo: !!video, createdAt: Date.now(), attempts: 0, status: 'waiting', lastError: '', nextTryAt: 0, lastTriedAt: 0
+    trackingNumber: orderIsPrinted(platform) ? FAST.tracking : '', videoDuration: video ? video.duration.toFixed(2) : '', photoCount: photos.length, hasVideo: !!video, createdAt: Date.now(), attempts: 0, status: 'waiting', lastError: '', nextTryAt: 0, lastTriedAt: 0
   };
   let kept = false;
   try { await queueAdd(item, files); kept = true; } catch (ignored) {}
@@ -4613,6 +5464,8 @@ function renderFast() {
   let detail = '';
   const videoMode = fastVideoMode();
   const recording = !!FAST.recording;
+  const printed = orderIsPrinted(FAST.platform);
+  const numberProblem = fastNumberProblem();
   if (recording) {
     tone = 'rec';
     title = 'Recording ' + fastClock((Date.now() - FAST.recording.startedAt) / 1000) + ' / ' + fastClock(FAST_VIDEO_MAX_SECONDS);
@@ -4622,14 +5475,16 @@ function renderFast() {
   } else if (FAST.saving) {
     tone = 'info'; title = 'Saving order ' + FAST.orderId + '…'; detail = 'Adding the stamp and keeping it on this phone.';
   } else if (FAST.state === 'scan') {
-    title = !FAST.platform ? 'Choose the platform first' : live && canRead ? 'Point at the order barcode' : 'Take the package photo';
+    title = !FAST.platform ? 'Choose the platform first' : live && canRead ? (printed ? 'Point at the label’s barcode' : 'Point at the order barcode') : 'Take the package photo';
     if (FAST.lastSaved) { tone = 'ok'; detail = `✓ Order ${FAST.lastSaved.orderId} saved. It uploads in the background.`; }
+    else if (printed && canRead) detail = live ? 'PPMS reads the order number printed above the barcode. You can also take the photo first.'
+      : 'Keep the shipping label flat and in view: PPMS reads the order number printed above the barcode.';
     else detail = live && canRead ? 'PPMS beeps when it reads the Order ID. You can also take the photo first: PPMS reads the label in it.'
       : canRead ? 'Keep the shipping label in the photo: PPMS reads the Order ID from it. A paired scanner works too.'
       : 'Scan the order number with a paired scanner or tap Type order number, then take the photo.';
   } else if (FAST.state === 'need-id') {
     tone = 'warn'; title = 'Which order is this?';
-    detail = live && canRead ? 'Point the camera at the order barcode, use a paired scanner, or tap Type order number.'
+    detail = live && canRead ? 'Point the camera at the ' + (printed ? 'label’s' : 'order') + ' barcode, use a paired scanner, or tap Type order number.'
       : canRead ? 'Tap Scan label for a close-up of the label, use a paired scanner, or tap Type order number.' : 'Scan it with a paired scanner, or tap Type order number.';
     if (fastPhotoProblem()) detail = photoProblemText(fastPhotoProblem()) + ' Retake it, or: ' + detail.charAt(0).toLowerCase() + detail.slice(1);
   } else if (FAST.state === 'choose') {
@@ -4639,13 +5494,15 @@ function renderFast() {
     const id = FAST.check && FAST.check.result ? FAST.check.result.packageId : '';
     if (!FAST.platform) { tone = 'warn'; detail = 'Choose the platform for this order.'; }
     else if (status === 'exists' && FAST.check.result.archived) { tone = 'bad'; detail = `This order belongs to an archived package (${id}). Ask a supervisor to restore it.`; }
+    else if (status === 'exists' && FAST.check.result.sameParcel) { tone = 'bad'; detail = `This parcel’s tracking number is already saved under order ${FAST.check.result.orderId} (${id}).`; }
     else if (status === 'exists') { tone = 'bad'; detail = `Already saved as ${id}. Start the next order.`; }
     else if (status === 'waiting') { tone = 'bad'; detail = 'This order is already waiting to upload on this phone.'; }
     else if (status === 'saved-here') { tone = 'bad'; detail = 'You saved this order a moment ago.'; }
     else if (FAST.state === 'review') {
       detail = FAST.waitingCheck ? 'Checking for duplicates, then saving…'
-        : FAST.counting ? 'Saving in a moment. Tap Retake or + Photo to wait.' : 'Check the photo, then tap Save.';
+        : FAST.counting ? 'Saving in a moment. Tap Retake or + Photo to wait.' : FAST.readText ? 'Check the number and the photo, then tap Save.' : 'Check the photo, then tap Save.';
       if (status === 'new' && !FAST.waitingCheck) { tone = 'ok'; detail = '✓ New order. ' + detail; }
+      if (numberProblem && !FAST.waitingCheck) { tone = 'warn'; detail = numberProblem + ' Tap Change number to correct it, or Save.'; }
       if (fastPhotoProblem() && !FAST.waitingCheck) { tone = 'warn'; detail = photoProblemText(fastPhotoProblem()) + ' Can you read the label? Tap Retake, or Save anyway.'; }
     } else {
       const what = videoMode
@@ -4656,11 +5513,16 @@ function renderFast() {
       else if (status === 'checking') detail = what + ' Checking for duplicates…';
       else if (status === 'unknown') detail = what + ' (Duplicates are checked when it uploads.)';
       else detail = what;
+      if (numberProblem) { tone = 'warn'; detail = numberProblem + ' ' + what; }
     }
   }
   if (FAST.note && !FAST.busy) { tone = FAST.note.tone; detail = FAST.note.text; }
   el('fcStatus').className = 'fc-status' + (tone ? ' tone-' + tone : '');
-  el('fcTitle').textContent = title;
+  const read = FAST.readText && FAST.orderId && title === 'Order ' + FAST.orderId ? FAST.readText : null;
+  if (read) el('fcTitle').innerHTML = 'Order <span class="read-number">' + markedOrderHtml(FAST.orderId, read.doubt) + '</span>';
+  else el('fcTitle').textContent = title;
+  el('fcRead').classList.toggle('hidden', !read || !read.picture);
+  if (read && read.picture && el('fcReadImage').src !== read.picture) el('fcReadImage').src = read.picture;
   el('fcDetail').textContent = detail;
   const platformName = el('fcPlatformName');
   platformName.textContent = FAST.platform || '';
@@ -4796,6 +5658,8 @@ function resetUploadFormForNext() {
   if (optionalMedia) optionalMedia.open = false;
   const nextOrder = document.getElementById('orderId');
   nextOrder.value = '';
+  document.getElementById('trackingNumber').value = ''; // hidden fields are not cleared by form.reset()
+  showOrderRead(null);
   nextOrder.focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -4911,6 +5775,7 @@ async function collectUploadFiles(form) {
 /** The text fields of one upload, for uploadPackage or (kind 'return') uploadReturn. */
 function uploadFieldsFor(item, sessionToken) {
   const fields = { sessionToken: sessionToken, clientUploadId: item.id, platform: item.platform, orderId: item.orderId, videoDuration: item.videoDuration || '' };
+  if (item.trackingNumber) fields.trackingNumber = item.trackingNumber;
   if (item.kind === 'return') Object.assign(fields, { returnCondition: item.returnCondition, returnNote: item.returnNote || '' });
   return fields;
 }
@@ -5336,6 +6201,7 @@ function repositoryCardHtml(p) {
   const when = formatShortDateTime(p.createdAt);
   return `<button type="button" class="result-card ${platformBrandClass(p.platform)}" onclick="openPackage('${escapeAttr(p.packageId)}')">
     <span class="result-card-main"><span class="result-card-label">Order ID</span><strong class="result-card-order">${escapeHtml(p.orderId)}</strong>
+      ${p.trackingNumber ? `<span class="result-card-tracking">Tracking ${escapeHtml(p.trackingNumber)}</span>` : ''}
       <span class="result-card-meta"><span class="platform-label"><i class="platform-dot ${platformBrandClass(p.platform)}" aria-hidden="true"></i>${escapeHtml(p.platform)}</span><span>${escapeHtml(when)}</span></span>
       <span class="result-card-media"><span><svg><use href="#i-photo"/></svg>${Number(p.photoCount) || 0}</span><span><svg><use href="#i-video"/></svg>${Number(p.videoCount) || 0}</span><span class="result-card-person">${escapeHtml(personLabel(p.createdByName, p.createdBy))}</span></span></span>
     <span class="result-card-side"><span class="status-pill ${statusPillClass(p.status)}">${escapeHtml(p.status)}</span><svg class="result-card-chevron"><use href="#i-chevron"/></svg></span>
@@ -5348,16 +6214,17 @@ function renderSearchMatchNote(data, query) {
   if (!note) return;
   if (data.match === 'exact' && repositoryMatchMode !== 'exact') {
     const text = document.createElement('span');
-    text.textContent = `Showing the exact match for Order ID "${query}".`;
+    const byTracking = data.items.length && data.items.every(p => p.trackingNumber && normalizeOrderIdClient(p.trackingNumber) === normalizeOrderIdClient(query) && normalizeOrderIdClient(p.orderId) !== normalizeOrderIdClient(query));
+    text.textContent = byTracking ? `Found by tracking number "${query}".` : `Showing the exact match for Order ID "${query}".`;
     const more = document.createElement('button');
     more.type = 'button';
     more.className = 'link-button';
-    more.textContent = `Show all Order IDs containing "${query}"`;
+    more.textContent = `Show all orders containing "${query}"`;
     more.addEventListener('click', () => { repositoryMatchMode = 'partial'; loadRepository(1); });
     note.replaceChildren(text, more);
     note.classList.remove('hidden');
   } else if (data.match === 'partial' && repositoryMatchMode === 'auto' && data.total > 0) {
-    note.textContent = `No exact match for "${query}". Showing Order IDs that contain it.`;
+    note.textContent = `No exact match for "${query}". Showing Order IDs and tracking numbers that contain it.`;
     note.classList.remove('hidden');
   } else {
     note.replaceChildren();
@@ -5489,7 +6356,7 @@ function renderPackageDetails(pkg) {
       <div class="panel"><div class="panel-head"><div><h3>Photos and video</h3><p>${mediaCountText(pkg)}</p></div></div><div class="media-gallery">${gallery}</div></div>
       ${returnPanels}
       <div class="panel"><div class="panel-head"><div><h3>Package information</h3></div></div>
-        <div class="detail-info"><div class="detail-packer"><span class="person-avatar" aria-hidden="true">${escapeHtml(packer.charAt(0).toUpperCase())}</span><span><small>Packed by</small><strong>${escapeHtml(packer)}</strong>${pkg.createdBy && packer !== pkg.createdBy ? `<span class="detail-email">${escapeHtml(pkg.createdBy)}</span>` : ''}</span></div><div class="detail-order"><span><small>Order ID</small><strong>${escapeHtml(pkg.orderId)}</strong></span><button type="button" class="btn btn-light btn-sm" onclick="copyText(activePackageRecord.orderId, 'Order ID copied.')">Copy</button></div><div><small>Platform</small><strong><i class="platform-dot ${platformBrandClass(pkg.platform)}" aria-hidden="true"></i>${escapeHtml(pkg.platform)}</strong></div><div><small>Packed on</small><strong>${escapeHtml(formatShortDateTime(pkg.createdAt))}</strong></div><div><small>Package ID</small><strong>${escapeHtml(pkg.packageId)}</strong></div><div><small>Drive folder</small><strong>${escapeHtml(pkg.storageYear + '/' + pkg.storageDate)}</strong></div></div>
+        <div class="detail-info"><div class="detail-packer"><span class="person-avatar" aria-hidden="true">${escapeHtml(packer.charAt(0).toUpperCase())}</span><span><small>Packed by</small><strong>${escapeHtml(packer)}</strong>${pkg.createdBy && packer !== pkg.createdBy ? `<span class="detail-email">${escapeHtml(pkg.createdBy)}</span>` : ''}</span></div><div class="detail-order"><span><small>Order ID</small><strong>${escapeHtml(pkg.orderId)}</strong></span><button type="button" class="btn btn-light btn-sm" onclick="copyText(activePackageRecord.orderId, 'Order ID copied.')">Copy</button></div>${pkg.trackingNumber ? `<div class="detail-order"><span><small>Tracking number</small><strong>${escapeHtml(pkg.trackingNumber)}</strong></span><button type="button" class="btn btn-light btn-sm" onclick="copyText(activePackageRecord.trackingNumber, 'Tracking number copied.')">Copy</button></div>` : ''}<div><small>Platform</small><strong><i class="platform-dot ${platformBrandClass(pkg.platform)}" aria-hidden="true"></i>${escapeHtml(pkg.platform)}</strong></div><div><small>Packed on</small><strong>${escapeHtml(formatShortDateTime(pkg.createdAt))}</strong></div><div><small>Package ID</small><strong>${escapeHtml(pkg.packageId)}</strong></div><div><small>Drive folder</small><strong>${escapeHtml(pkg.storageYear + '/' + pkg.storageDate)}</strong></div></div>
       </div>
     </div>
     <div>
@@ -7072,9 +7939,12 @@ function checkReturnOrder() {
   draft.check = { status: navigator.onLine === false ? 'unknown' : 'checking' };
   renderReturn();
   if (draft.check.status === 'unknown') return;
-  runPPMS('checkOrderForReturn', [draft.orderId], result => {
+  const look = (value, spare) => runPPMS('checkOrderForReturn', [value], result => {
     if (request !== returnCheckRequest) return; // another order meanwhile
     const packages = result.packages || [];
+    // The printed order number was misread, or never saved: the label's tracking number finds the package too.
+    if (!packages.length && !(result.returns || []).length && spare) return look(spare, '');
+    if (packages.length && draft.scanned && draft.scanned.format === 'text' && normalizeOrderIdClient(packages[0].orderId) !== normalizeOrderIdClient(draft.scanned.value)) draft.scanned = null; // not the number that was read
     draft.check = { status: 'done', packages: packages, returns: result.returns || [] };
     if (packages.length === 1) {
       draft.orderId = packages[0].orderId; // as it was packed: capitals, no spaces
@@ -7087,6 +7957,7 @@ function checkReturnOrder() {
     draft.check = { status: 'unknown' };
     renderReturn();
   });
+  look(draft.orderId, draft.scanned && draft.scanned.tracking);
 }
 
 function returnPackage() {
@@ -7205,14 +8076,17 @@ function returnOrderHtml() {
     text = '<p>This Order ID was packed on more than one platform. Choose the one for this parcel.</p>';
   } else {
     text = '<p>This order has no packing photos in PPMS. You can still save the return: choose its platform.</p>';
+    if (orderIsPrinted(RETURN.platform) && !isPrintedOrderForm(RETURN.orderId)) text += '<p class="return-doubt">This is not a Shopee order number: those have 14 characters and start with the date. If it is the tracking number, tap Change and type the number printed above the barcode.</p>';
   }
+  const read = !pkg && RETURN.scanned && RETURN.scanned.format === 'text' && RETURN.scanned.value === RETURN.orderId ? RETURN.scanned : null;
+  if (read && check.status !== 'checking') text = `<div class="order-read">${read.picture ? `<img src="${escapeAttr(read.picture)}" alt="The order number on the label">` : ''}</div><p>Read from the label. ${escapeHtml(doubtText(read.value, read.doubt) || 'Check that it matches.')} Tap Change to correct it.</p>` + text;
   const earlier = (check.returns || []).filter(r => !RETURN.platform || r.platform === RETURN.platform);
   const key = normalizeOrderIdClient(RETURN.orderId);
   const waiting = PPMS_QUEUE_ITEMS.some(i => i.kind === 'return' && normalizeOrderIdClient(i.orderId) === key);
   const before = waiting ? 'A return of this order is already waiting to upload on this phone.'
     : earlier.length ? `Already recorded as returned: ${formatShortDateTime(earlier[0].receivedAt)}, ${earlier[0].condition}, by ${personLabel(earlier[0].receivedByName, earlier[0].receivedBy)}.` : '';
   const notice = !before ? '' : `<div class="check-info is-warn return-before"><span>${escapeHtml(before)} Save again only if another parcel came back.</span>${waiting ? '' : `<button type="button" class="btn btn-light btn-sm" onclick="openPackage('${escapeAttr(earlier[0].returnId)}')">Open</button>`}</div>`;
-  return `<div class="return-order-head"><div><small>Order ID</small><strong>${escapeHtml(RETURN.orderId)}</strong>${platform}</div><button type="button" class="btn btn-light btn-sm" onclick="changeReturnOrder()">Change</button></div>${text}${photos}${notice}`;
+  return `<div class="return-order-head"><div><small>Order ID</small><strong>${read ? markedOrderHtml(RETURN.orderId, read.doubt) : escapeHtml(RETURN.orderId)}</strong>${platform}</div><button type="button" class="btn btn-light btn-sm" onclick="changeReturnOrder()">Change</button></div>${text}${photos}${notice}`;
 }
 
 function renderReturn() {
