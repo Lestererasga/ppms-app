@@ -1504,7 +1504,9 @@ a.btn,a.btn:hover,a.btn:focus{text-decoration:none}
           <ul id="uploadQueueList" class="upload-queue-list"></ul>
           <button type="button" class="link-button upload-queue-more hidden" id="uploadQueueMore" aria-controls="uploadQueueList" onclick="toggleUploadQueueList()"></button>
           <small id="uploadQueueOthers" class="upload-queue-note hidden"></small>
+          <small id="uploadQueueSafety" class="upload-queue-note hidden"></small>
         </div>
+        <div id="clockNotice" class="storage-alert level-warn hidden" role="status"></div>
         <div id="fastModeCard" class="fast-card hidden">
           <span class="fast-card-icon" aria-hidden="true"><svg><use href="#i-scan"/></svg></span>
           <div class="fast-card-text"><strong>Fast mode</strong><small id="fastModeText">One photo of the packed parcel with its label: PPMS reads the Order ID and saves it. Then the next order.</small></div>
@@ -1704,7 +1706,7 @@ a.btn,a.btn:hover,a.btn:focus{text-decoration:none}
     </div>
   </div>
   <div id="toastHost" class="toast-host"></div>
-  <script>window.PPMS_HOSTED = Object.freeze({"apiUrl":"https://script.google.com/macros/s/AKfycbwIgmKnEBVebh2EAv19Ai1fv5XA7WWg9X72YHg-ZvNV_1P0Bjz8v_GlZ7AnS1p8Kuo4xQ/exec","api":1,"build":"2026-12-18 04:34 UTC 6cf8e46"});</script>
+  <script>window.PPMS_HOSTED = Object.freeze({"apiUrl":"https://script.google.com/macros/s/AKfycbwIgmKnEBVebh2EAv19Ai1fv5XA7WWg9X72YHg-ZvNV_1P0Bjz8v_GlZ7AnS1p8Kuo4xQ/exec","api":1,"build":"2026-12-29 00:00 UTC d9dd817"});</script>
 <script>
 let PPMS_USER = null;
 let PPMS_PLATFORMS = [];
@@ -1724,6 +1726,8 @@ let PPMS_PHOTO_REQUEST = null;
 // Repository search: 'auto' finds the exact Order ID first; 'partial' lists every Order ID containing the text.
 let repositoryMatchMode = 'auto';
 let repositoryLastQuery = '';
+let repositoryRequest = 0; // number of the newest search; slower answers to older ones are ignored
+let reportRequest = 0;     // the same for Reports
 // Photo previews: small copies made at upload; the full photo loads when someone taps a tile.
 const PPMS_THUMBNAIL_SIDE = 480;
 const PPMS_THUMBNAIL_MAX_BYTES = 300 * 1024;
@@ -1795,13 +1799,14 @@ const PPMS_CLIENT_API = PPMS_HOSTED ? Number(PPMS_HOSTED.api) || 0 : 0;
 
 /** Run a server function; resolves with its result. options.timeoutMs (hosted page only) gives up waiting. */
 function callPPMS(method, args, options) {
-  if (PPMS_HOSTED) return fetchPPMS(method, args || [], options || {});
-  return new Promise((resolve, reject) => {
+  const sentAt = Date.now();
+  const call = PPMS_HOSTED ? fetchPPMS(method, args || [], options || {}) : new Promise((resolve, reject) => {
     try {
       const runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
       runner[method](...(args || []));
     } catch (err) { reject(err); }
   });
+  return call.then(result => { noteServerTime(result, sentAt, Date.now()); return result; });
 }
 function gsPromise(method, args) { return callPPMS(method, args); }
 
@@ -1952,6 +1957,8 @@ async function loadAuthenticatedWorkspace(sessionToken, preloaded) {
     updateCameraScannerAvailability();
     updateFastModeAvailability();
     renderHostedAppNotice();
+    renderClockNotice();
+    if (PPMS_UPLOAD_ROLES.includes(data.user.role)) protectWaitingUploads(); // not awaited
     // The bootstrap call already returned dashboard stats, so don't fetch them twice.
     if (data.user.role === 'Packing Staff') navigate('upload');
     else navigate('dashboard', { skipLoad: true });
@@ -2973,6 +2980,43 @@ function renderPhotoJpeg(source, sourceWidth, sourceHeight, name, stamp) {
   });
 }
 
+/* ---------- Phone clock ----------
+ * The photo stamp's time comes from the phone, so a wrong clock would put a wrong time on the proof. Some
+ * answers carry PPMS's own time (serverTime). With a correct clock it lies between sending the request and
+ * getting the answer, however slow the connection; if it is off by more than 2 minutes, stamps are
+ * corrected by the difference and the Upload page asks staff to fix the clock.
+ */
+const PPMS_CLOCK_LIMIT_MS = 2 * 60 * 1000;
+const PPMS_CLOCK_MAX_WAIT_MS = 60 * 1000;
+let PPMS_CLOCK_OFFSET = 0; // add this to the phone's time to get the real time (0 = the clock is fine)
+function clockOffset(serverTime, sentAt, receivedAt) {
+  const early = sentAt - serverTime;     // > 0: the phone is ahead
+  const late = serverTime - receivedAt;  // > 0: the phone is behind
+  return Math.max(early, late) > PPMS_CLOCK_LIMIT_MS ? serverTime - receivedAt : 0;
+}
+function noteServerTime(result, sentAt, receivedAt) {
+  const serverTime = result && typeof result === 'object' ? Number(result.serverTime || (result.bootstrap && result.bootstrap.serverTime)) : 0;
+  // After a long wait (or a phone that slept meanwhile) the difference can't be worked out well: skip it.
+  if (!(serverTime > 0) || receivedAt < sentAt || receivedAt - sentAt > PPMS_CLOCK_MAX_WAIT_MS) return;
+  PPMS_CLOCK_OFFSET = clockOffset(serverTime, sentAt, receivedAt);
+  renderClockNotice();
+}
+function clockNoticeText(offset) {
+  if (!offset) return '';
+  const minutes = Math.round(Math.abs(offset) / 60000);
+  const amount = minutes < 90 ? minutes + ' minutes' : minutes < 36 * 60 ? Math.round(minutes / 60) + ' hours' : Math.round(minutes / 1440) + ' days';
+  return `It is about ${amount} ${offset > 0 ? 'behind' : 'ahead'}. PPMS puts the correct time on photos. To fix the phone, turn on automatic date and time in its settings.`;
+}
+function renderClockNotice() {
+  const box = document.getElementById('clockNotice');
+  if (!box) return;
+  const text = clockNoticeText(PPMS_CLOCK_OFFSET);
+  box.classList.toggle('hidden', !text);
+  if (box.dataset.text === text) return;
+  box.dataset.text = text;
+  box.innerHTML = text ? `<div><strong>This phone's clock is wrong</strong><span>${escapeHtml(text)}</span></div>` : '';
+}
+
 /* ---------- Photo stamp ---------- */
 function photoTakenAt(file) {
   // The phone's file time is when the photo was taken (camera) or saved; ignore impossible values.
@@ -3003,7 +3047,7 @@ function photoStampFor(orderId, platform) {
 function layoutPhotoStamp(ctx, width, stamp) {
   const lines = [
     { text: 'Order ' + stamp.orderId + (stamp.platform ? '  ·  ' + stamp.platform : ''), weight: 800 },
-    { text: formatStampTime(stamp.takenAt || Date.now()) + (stamp.by ? '  ·  Packed by ' + stamp.by : ''), weight: 500 }
+    { text: formatStampTime((stamp.takenAt || Date.now()) + PPMS_CLOCK_OFFSET) + (stamp.by ? '  ·  Packed by ' + stamp.by : ''), weight: 500 }
   ];
   let size = Math.round(Math.max(14, Math.min(46, width * 0.036)));
   const pad = Math.round(size * 0.75);
@@ -3152,6 +3196,7 @@ async function submitPackage(event) {
   };
   let kept = false;
   try { await queueAdd(item, files); kept = true; } catch (ignored) {} // no storage on this device: upload directly, as before
+  if (kept) protectWaitingUploads(); // not awaited: some browsers ask the user first
   if (kept) await loadUploadQueue();
   if (kept && navigator.onLine === false) {
     restoreSubmitPackageButton(button);
@@ -3168,7 +3213,8 @@ async function submitPackage(event) {
     try { await queueRemove(item.id); } catch (ignored) {}
   }
   if (kept) await loadUploadQueue();
-  if (outcome.kind === 'saved') return showUploadSaved(response);
+  // Not kept on this device: nothing can be sent again later, so show what was and wasn't saved.
+  if (outcome.kind === 'saved' || (outcome.partial && !kept)) return showUploadSaved(response);
   if (outcome.kind === 'duplicate') return showUploadDuplicate(response, platform);
   if (outcome.kind === 'auth') {
     if (kept) resetUploadFormForNext(); // it's in the queue and continues after sign-in
@@ -4089,6 +4135,7 @@ async function saveFastPackage() {
   let kept = false;
   try { await queueAdd(item, files); kept = true; } catch (ignored) {}
   if (kept) {
+    protectWaitingUploads(); // not awaited: some browsers ask the user first
     finishFastSave(orderId, platform, '', orderCode);
     await loadUploadQueue();
     processUploadQueue();
@@ -4099,7 +4146,10 @@ async function saveFastPackage() {
   renderFast();
   const { outcome, response, error } = await attemptUpload(item, files, false);
   FAST.saving = false;
-  if (outcome.kind === 'saved') return finishFastSave(orderId, platform, response && response.packageId, orderCode);
+  if (outcome.kind === 'saved' || outcome.partial) {
+    if (outcome.partial) showToast(outcome.message + ' Open the package to add it.', 'error');
+    return finishFastSave(orderId, platform, response && response.packageId, orderCode);
+  }
   if (!FAST.open) return;
   if (outcome.kind === 'duplicate') {
     FAST.note = null;
@@ -4444,6 +4494,35 @@ function queuePatch(id, changes) {
   });
 }
 
+/*
+ * Browsers may delete a site's saved data when the phone runs out of space, unless the site asks them
+ * to keep it. PPMS asks, because waiting uploads can hold the only copy of a photo. The browser decides
+ * (it says yes more readily once PPMS is on the home screen); if it says no, the queue panel tells staff.
+ */
+const PPMS_LOW_SPACE_BYTES = 300 * 1024 * 1024;
+let PPMS_DEVICE_STORAGE = { kept: null, low: false }; // kept: true / false = the browser's answer, null = it can't say
+async function protectWaitingUploads() {
+  const storage = navigator.storage;
+  if (!storage) return;
+  let kept = null;
+  let low = false;
+  try {
+    if (storage.persisted) kept = await storage.persisted();
+    if (kept === false && storage.persist) kept = await storage.persist();
+  } catch (ignored) {}
+  try {
+    const space = storage.estimate ? await storage.estimate() : null;
+    low = !!space && space.quota > 0 && space.quota - (space.usage || 0) < PPMS_LOW_SPACE_BYTES;
+  } catch (ignored) {}
+  PPMS_DEVICE_STORAGE = { kept: kept, low: low };
+  renderUploadQueue();
+}
+function uploadSafetyText(storage) {
+  if (storage.low) return 'This phone is almost out of space. Free some space, and keep PPMS open until these uploads finish.';
+  if (storage.kept === false) return 'Keep PPMS open until these uploads finish. If the phone runs out of space, the browser may delete them.';
+  return '';
+}
+
 function newClientUploadId() {
   if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
   const b = crypto.getRandomValues(new Uint8Array(16));
@@ -4518,7 +4597,11 @@ async function sendPackageUpload(item, files, sessionToken) {
 }
 
 const PPMS_AUTH_ERROR = /PASSWORD_CHANGE_REQUIRED|session has expired|session has ended|session is invalid|session has been revoked|account is inactive/i;
-const PPMS_TEMPORARY_ERROR = /network|connection|failed to fetch|offline|timed? ?out|did not answer|try again|server error|too many|rate limit|quota|unavailable|internal|lock|busy|HTTP \d{3}|exceeded maximum execution|service invoked/i;
+const PPMS_TEMPORARY_ERROR = /network|connection|failed to fetch|offline|timed? ?out|did not answer|try again|server error|too many|rate limit|quota|unavailable|internal|lock|busy|HTTP \d{3}|exceeded maximum execution|service invoked|service error|failed while accessing|unexpected error while|empty response/i;
+// The server's own reasons for refusing a photo or video (PackageService.gs, validateBlob_ and
+// validateVideoDuration_): sending the same file again can't help.
+const PPMS_REFUSED_FILE = /must be |exceeds the |could not be verified/i;
+const PPMS_PARTIAL_TRIES = 12; // about 40 minutes; after that someone has to look at it
 
 /** saved | duplicate | retry (worth trying again) | auth (sign in again, then retry) | rejected (won't work as is). */
 function classifyUploadResult(response, error) {
@@ -4529,7 +4612,16 @@ function classifyUploadResult(response, error) {
     return { kind: 'rejected', message: message };
   }
   if (!response) return { kind: 'retry', message: 'PPMS sent an empty answer.' };
-  if (response.ok) return { kind: 'saved', message: response.message };
+  if (response.ok) {
+    // The package is saved, but a photo or the video isn't. Keep this phone's copy and send it again:
+    // the server skips the files it already has. Only files it refused for good are let go.
+    const missing = (response.warnings || []).filter(w => !PPMS_REFUSED_FILE.test(w))
+      .map(w => String(w).replace(/^ADDITIONAL_0?(\d+)/, 'photo $1').replace(/^PRODUCT_VIDEO/, 'video'));
+    if (missing.length) {
+      return { kind: 'retry', partial: true, message: `${missing.length === 1 ? 'One photo or video has' : missing.length + ' photos or videos have'} not been saved yet (${missing.join('; ')}).` };
+    }
+    return { kind: 'saved', message: response.message };
+  }
   if (response.duplicate) return { kind: 'duplicate', message: response.message };
   if (response.retryLater) return { kind: 'retry', message: response.message, delay: 45000 };
   if (response.primaryFailed) return { kind: 'retry', message: 'The primary photo did not save' + (response.error ? ': ' + response.error : '.') };
@@ -4555,7 +4647,8 @@ async function attemptUpload(item, files, kept) {
     response = await sendPackageUpload(item, files, token);
   } catch (err) { error = err; }
   PPMS_QUEUE_SENDING.delete(item.id);
-  const outcome = classifyUploadResult(response, error);
+  let outcome = classifyUploadResult(response, error);
+  if (kept && outcome.partial && attempts >= PPMS_PARTIAL_TRIES) outcome = { kind: 'rejected', message: outcome.message };
   if (kept) {
     try {
       if (outcome.kind === 'saved') await queueRemove(item.id);
@@ -4609,6 +4702,8 @@ async function processUploadQueue(options) {
       const { outcome, response, error } = await attemptUpload(next, stored.files, true);
       if (outcome.kind === 'saved') {
         sent.push(next.orderId + (response && response.packageId ? ' (' + response.packageId + ')' : ''));
+        const refused = (response && response.warnings) || [];
+        if (refused.length) showToast(`Order ${next.orderId} was saved, but PPMS refused a file. ${refused.join(' ')}`, 'error');
       } else if (outcome.kind === 'auth') {
         handleAuthFailure(error || new Error(outcome.message));
         break;
@@ -4745,6 +4840,11 @@ function renderUploadQueue() {
   const note = document.getElementById('uploadQueueOthers');
   note.classList.toggle('hidden', !others);
   note.textContent = others ? `${others === 1 ? 'One upload' : others + ' uploads'} saved by another account ${others === 1 ? 'is' : 'are'} also waiting on this device. ${others === 1 ? 'It uploads' : 'They upload'} when that employee signs in here.` : '';
+  const safety = document.getElementById('uploadQueueSafety');
+  if (safety) {
+    safety.textContent = mine.length || others ? uploadSafetyText(PPMS_DEVICE_STORAGE) : '';
+    safety.classList.toggle('hidden', !safety.textContent);
+  }
 }
 
 window.addEventListener('online', () => { updateConnectionIndicator(); renderUploadQueue(); processUploadQueue({ force: true }); });
@@ -4786,7 +4886,9 @@ function loadRepository(page) {
   clearCsvExport(); // a file made for the previous filters would be misleading
   document.getElementById('repositoryRows').innerHTML = '<tr><td colspan="7" class="empty-cell">Searching…</td></tr>';
   setRepositoryCards('<div class="empty-cell">Searching…</div>');
+  const request = ++repositoryRequest;
   runPPMS('searchPackages', [Object.assign(currentRepositoryFilters(), { match: repositoryMatchMode })], data => {
+    if (request !== repositoryRequest) return; // a newer search has started: its answer is the one to show
     renderSearchMatchNote(data, query);
     renderRepositoryRangeNote(data);
     repositoryPages = data.pages || 1;
@@ -4796,6 +4898,11 @@ function loadRepository(page) {
     document.getElementById('nextPage').disabled = data.page >= data.pages;
     document.getElementById('repositoryRows').innerHTML = data.items.length ? data.items.map(p => `<tr><td data-label="Package"><button class="package-link" onclick="openPackage('${escapeAttr(p.packageId)}')">${escapeHtml(p.packageId)}</button></td><td data-label="Platform"><span class="platform-label"><i class="platform-dot ${platformBrandClass(p.platform)}" aria-hidden="true"></i>${escapeHtml(p.platform)}</span></td><td data-label="Order ID"><strong>${escapeHtml(p.orderId)}</strong></td><td data-label="Uploaded">${escapeHtml(formatDate(p.createdAt))}</td><td data-label="Media">${p.photoCount} photo(s) · ${p.videoCount} video(s)</td><td data-label="Status"><span class="status-pill ${statusPillClass(p.status)}">${escapeHtml(p.status)}</span></td><td data-label="Action"><button class="btn btn-light btn-sm" onclick="openPackage('${escapeAttr(p.packageId)}')">View package</button></td></tr>`).join('') : '<tr><td colspan="7" class="empty-cell">No matching packages found.</td></tr>';
     setRepositoryCards(data.items.length ? data.items.map(repositoryCardHtml).join('') : '<div class="empty-cell">No matching packages found.</div>');
+  }, error => {
+    if (request !== repositoryRequest) return;
+    document.getElementById('repositoryRows').innerHTML = '<tr><td colspan="7" class="empty-cell">Packages could not be loaded. Search again to retry.</td></tr>';
+    setRepositoryCards('<div class="empty-cell">Packages could not be loaded. Search again to retry.</div>');
+    showToastError(error); // runPPMS has already handled an expired session
   });
 }
 
@@ -5346,7 +5453,9 @@ function loadReports() {
   if (!document.getElementById('reportPlatforms').children.length) {
     document.getElementById('reportPlatforms').innerHTML = '<div class="empty-cell">Loading…</div>';
   }
+  const request = ++reportRequest;
   runPPMS('getReports', [readDateFilter('report')], data => {
+    if (request !== reportRequest) return; // the dates were changed since: wait for that answer
     if (button) button.disabled = false;
     const range = data.dateRange || {};
     const ranged = !!(range.from || range.to);
@@ -5375,6 +5484,7 @@ function loadReports() {
     PPMS_LAST_REPORT = data;
     renderStorage();
   }, error => {
+    if (request !== reportRequest) return;
     if (button) button.disabled = false;
     if (note) note.textContent = 'The report could not be loaded.';
     showToastError(error); // runPPMS has already handled an expired session
@@ -5712,7 +5822,8 @@ function formatBytes(bytes) {
   if (n < 1024) return n + ' B';
   if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
   if (n < 1073741824) return (n / 1048576).toFixed(1) + ' MB';
-  return (n / 1073741824).toFixed(2) + ' GB';
+  if (n < 1099511627776) return (n / 1073741824).toFixed(2) + ' GB';
+  return (n / 1099511627776).toFixed(2) + ' TB'; // a pooled Google Workspace limit such as 10 TB
 }
 /** "Dec 16, 9:00 AM" (the year is added when it isn't this year). */
 function formatShortDateTime(value) {
