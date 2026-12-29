@@ -1478,6 +1478,13 @@ button.recent-item:focus-visible{outline:2px solid var(--primary);outline-offset
   .detail-info strong{font-size:14.5px}
   .detail-packer strong{font-size:16.5px}
 }
+/* A photo that looks blurry or too dark, under its preview on the Upload form */
+.photo-warning{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding:10px 12px;border:1px solid #f5d08a;border-radius:12px;background:#fffaeb;color:#7a4100;font-size:13.5px;line-height:1.4}
+.photo-warning strong{display:block}
+.photo-warning .btn{flex:none;min-height:44px}
+.photo-warning-hint{display:block}
+/* Messages on the Upload form appear above the Save button, not on top of it */
+@media(max-width:700px){body:not(.fast-capture-open):has(#page-upload.active) .toast-host{bottom:calc(162px + env(safe-area-inset-bottom))}}
 </style>
 
 </head>
@@ -1817,12 +1824,13 @@ button.recent-item:focus-visible{outline:2px solid var(--primary);outline-offset
     </div>
   </div>
   <div id="toastHost" class="toast-host"></div>
-  <script>window.PPMS_HOSTED = Object.freeze({"apiUrl":"https://script.google.com/macros/s/AKfycbwIgmKnEBVebh2EAv19Ai1fv5XA7WWg9X72YHg-ZvNV_1P0Bjz8v_GlZ7AnS1p8Kuo4xQ/exec","api":1,"build":"2026-12-29 00:58 UTC 189040d"});</script>
+  <script>window.PPMS_HOSTED = Object.freeze({"apiUrl":"https://script.google.com/macros/s/AKfycbwIgmKnEBVebh2EAv19Ai1fv5XA7WWg9X72YHg-ZvNV_1P0Bjz8v_GlZ7AnS1p8Kuo4xQ/exec","api":1,"build":"2026-12-29 01:33 UTC 04f313e"});</script>
 <script>
 let PPMS_USER = null;
 let PPMS_PLATFORMS = [];
 let PPMS_TIME_ZONE = '';        // PPMS's time zone (Config.gs), used for the photo stamp
 let PPMS_STAMP_PHOTOS = true;   // Config.gs STAMP_PHOTOS
+let PPMS_CHECK_PHOTOS = true;   // Config.gs CHECK_PHOTOS
 let PPMS_HOSTED_APP_URL = '';   // Config.gs HOSTED_APP_URL: the hosted page, linked from Google's page
 let PPMS_SESSION_TOKEN = '';
 let PPMS_MEDIA_OBJECT_URLS = [];
@@ -2051,6 +2059,7 @@ async function loadAuthenticatedWorkspace(sessionToken, preloaded) {
     renderStorageAlert(); // hide a warning left from the previous account on this device
     setTimeout(loadStorage, 1500); // after the workspace has drawn; cached on the server for 30 minutes
     PPMS_STAMP_PHOTOS = data.stampPhotos !== false;
+    PPMS_CHECK_PHOTOS = data.checkPhotos !== false;
     PPMS_HOSTED_APP_URL = data.hostedAppUrl || '';
     document.getElementById('authScreen').classList.add('hidden');
     document.getElementById('appLoading').classList.add('hidden');
@@ -2383,6 +2392,78 @@ function photoToCanvas(photo, max) {
   canvas.getContext('2d').drawImage(photo.image, 0, 0, canvas.width, canvas.height);
   return canvas;
 }
+
+/* ---------- Blurry and dark photos ----------
+ * Checked on the phone at the size PPMS saves (1600 px), before the photo is saved. In a sharp photo the change
+ * from light to dark at an edge takes 2 to 3 pixels; out of focus or with a moving phone it takes more. Two
+ * measures have to agree, for the edges along the rows or down the columns (a moving phone blurs one direction):
+ *   width: how many pixels the sharpest tenth of the clear edges take
+ *   range: the photo's whole light-to-dark range compared with its steepest edges
+ * The limits were set on drawn parcels with known blur: they warn when the order number on the label becomes
+ * hard to read. A photo without clear edges (a plain box) gives no warning. */
+// A phone moved along a barcode smears its bars into each other: width stays moderate, range gets very large.
+const PPMS_BLUR = { limits: [{ width: 3.8, range: 6 }, { width: 3.2, range: 7.5 }], minEdges: 40, darkLevel: 70 };
+
+/** 'blurry', 'dark' or '' for a photo given as brightness values (0-255), row by row. */
+function photoProblem(gray, width, height) {
+  const histogram = new Uint32Array(256);
+  let counted = 0;
+  for (let i = 0; i < gray.length; i += 7) { histogram[gray[i]]++; counted++; }
+  const level = share => { let n = 0; for (let v = 0; v < 256; v++) { n += histogram[v]; if (n >= counted * share) return v; } return 255; };
+  const bright = level(0.98);
+  const range = bright - level(0.02);
+  if (bright < PPMS_BLUR.darkLevel) return 'dark';
+  const minContrast = Math.max(24, range * 0.3);
+  const REACH = 8; // pixels looked at on each side of an edge
+  const BAND = 4;  // lines averaged, against the camera's noise
+  const blurred = (length, lines, along, across) => {
+    const line = new Float32Array(length);
+    const widths = [];
+    const steps = [];
+    for (let first = 0; first + BAND <= lines; first += BAND * 3) {
+      for (let i = 0; i < length; i++) {
+        let sum = 0;
+        for (let k = 0; k < BAND; k++) sum += gray[(first + k) * across + i * along];
+        line[i] = sum / BAND;
+      }
+      for (let i = REACH + 1; i < length - REACH - 1; i++) {
+        const step = Math.abs(line[i + 1] - line[i - 1]) / 2;
+        if (step < 2 || step < Math.abs(line[i + 2] - line[i]) / 2 || step <= Math.abs(line[i] - line[i - 2]) / 2) continue; // only the steepest point of an edge
+        let low = 255, high = 0;
+        for (let k = i - REACH; k <= i + REACH; k++) { if (line[k] < low) low = line[k]; if (line[k] > high) high = line[k]; }
+        if (high - low >= minContrast) { widths.push((high - low) / step); steps.push(step); }
+      }
+    }
+    if (widths.length < PPMS_BLUR.minEdges) return false; // too little to go by
+    widths.sort((a, b) => a - b);
+    steps.sort((a, b) => b - a);
+    const edgeWidth = widths[Math.floor(widths.length * 0.1)];
+    const edgeRange = range / steps[Math.floor(steps.length * 0.02)];
+    return PPMS_BLUR.limits.some(limit => edgeWidth >= limit.width && edgeRange >= limit.range);
+  };
+  return blurred(width, height, 1, width) || blurred(height, width, width, 1) ? 'blurry' : '';
+}
+
+/** The same for a canvas. A check that fails never stops a photo. */
+function canvasPhotoProblem(canvas) {
+  if (!PPMS_CHECK_PHOTOS) return '';
+  try {
+    const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+    const gray = new Uint8Array(canvas.width * canvas.height);
+    for (let i = 0, p = 0; i < gray.length; i++, p += 4) gray[i] = (pixels[p] * 77 + pixels[p + 1] * 150 + pixels[p + 2] * 29) >> 8;
+    return photoProblem(gray, canvas.width, canvas.height);
+  } catch (ignored) { return ''; }
+}
+
+async function filePhotoProblem(file) {
+  if (!PPMS_CHECK_PHOTOS || !file || !/^image\//.test(file.type)) return '';
+  try {
+    const photo = await decodePhotoFile(file);
+    try { return canvasPhotoProblem(photoToCanvas(photo, 1600)); } finally { photo.close(); }
+  } catch (ignored) { return ''; }
+}
+
+function photoProblemText(problem) { return problem === 'dark' ? 'This photo looks too dark.' : 'This photo looks blurry.'; }
 
 /** Every barcode found in the first image that has any, largest first: [{ value, format }]. null if this browser can't read barcodes. */
 async function detectBarcodes(sources) {
@@ -2985,20 +3066,52 @@ function resetPreviews() {
     revokePreviewUrl(id);
     document.getElementById(id).innerHTML = '';
   });
+  PPMS_PHOTO_CHECKS = {};
   // Hidden inputs are not cleared by form.reset(), so clear the stale video duration here.
   const duration = document.getElementById('videoDuration');
   if (duration) duration.value = '';
 }
 
+let PPMS_PHOTO_CHECKS = {}; // the check of each photo on the Upload form: input id -> { problem, done, seen }
+
+/** Check a photo just chosen on the Upload form, and say so under its preview if it looks blurry or dark. */
+function checkChosenPhoto(input, targetId) {
+  const check = PPMS_PHOTO_CHECKS[input.id] = { problem: '', seen: false };
+  check.done = filePhotoProblem(input.files[0]).then(problem => {
+    if (!problem || PPMS_PHOTO_CHECKS[input.id] !== check) return; // fine, or replaced meanwhile
+    check.problem = problem;
+    document.getElementById(targetId).insertAdjacentHTML('beforeend', `<div class="photo-warning" role="alert"><span><strong>${photoProblemText(problem)}</strong> <span class="photo-warning-hint">Can you read the label?</span></span><button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('${input.id}').click()">Retake</button></div>`);
+  });
+}
+
+/** Before saving: the first Save shows the blurry or dark photos, the next one keeps them. true = stop this time. */
+async function stopForPhotoWarning() {
+  await Promise.all(Object.values(PPMS_PHOTO_CHECKS).map(check => check.done));
+  const ids = PPMS_PHOTO_FIELDS.filter(id => PPMS_PHOTO_CHECKS[id] && PPMS_PHOTO_CHECKS[id].problem && !PPMS_PHOTO_CHECKS[id].seen);
+  if (!ids.length) return false;
+  ids.forEach(id => {
+    PPMS_PHOTO_CHECKS[id].seen = true;
+    const hint = document.getElementById(id === 'primaryPhoto' ? 'primaryPreview' : id + 'Preview').querySelector('.photo-warning-hint');
+    if (hint) hint.textContent = 'Retake it, or tap Save again to keep it.'; // stays after the message at the bottom is gone
+  });
+  if (ids.some(id => id !== 'primaryPhoto')) document.getElementById('optionalMedia').open = true; // the warnings are inside
+  document.getElementById(ids[0] === 'primaryPhoto' ? 'primaryPreview' : ids[0] + 'Preview').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  showToast((ids.length > 1 ? `${ids.length} photos look blurry or too dark.` : photoProblemText(PPMS_PHOTO_CHECKS[ids[0]].problem)) + ' Retake, or tap Save again to keep.', 'error');
+  if (navigator.vibrate) navigator.vibrate([70, 50, 70]);
+  return true;
+}
+
 function previewFile(input, targetId) {
   const target = document.getElementById(targetId);
   target.innerHTML = '';
+  delete PPMS_PHOTO_CHECKS[input.id];
   revokePreviewUrl(targetId);
   if (!input.files || !input.files[0]) return;
   const file = input.files[0];
   const url = URL.createObjectURL(file);
   setPreviewUrl(targetId, url);
   target.innerHTML = `<div class="preview-item"><img src="${url}" alt="Photo preview"><span>${escapeHtml(file.name)}<br>${formatBytes(file.size)}</span><button type="button" onclick="clearFile('${input.id}','${targetId}')">Remove</button></div>`;
+  checkChosenPhoto(input, targetId);
 }
 
 function previewVideo(input, targetId) {
@@ -3035,6 +3148,7 @@ function previewVideo(input, targetId) {
 
 function clearFile(inputId, targetId) {
   document.getElementById(inputId).value = '';
+  delete PPMS_PHOTO_CHECKS[inputId];
   revokePreviewUrl(targetId);
   document.getElementById(targetId).innerHTML = '';
 }
@@ -3282,6 +3396,10 @@ async function submitPackage(event) {
   }
   const button = document.getElementById('submitPackageBtn');
   const result = document.getElementById('uploadResult');
+  button.disabled = true;
+  const stop = await stopForPhotoWarning();
+  button.disabled = false;
+  if (stop) return;
   // Remember the original icon + label so it can be restored after the upload.
   if (!button.dataset.idleHtml) button.dataset.idleHtml = button.innerHTML;
   button.disabled = true;
@@ -3683,9 +3801,14 @@ async function onFastCameraFile(input) {
 /** A package photo is in (camera app or live camera): keep it, then the Order ID or the review. */
 function addFastPhotoCanvas(canvas, takenAt, codes, flash) {
   if (FAST.photos.length >= FAST_MAX_PHOTOS) { renderFast(); return; }
-  FAST.photos.push({ canvas: canvas, takenAt: takenAt, thumb: fastThumbUrl(canvas) });
+  const problem = canvasPhotoProblem(canvas);
+  FAST.photos.push({ canvas: canvas, takenAt: takenAt, thumb: fastThumbUrl(canvas), problem: problem });
   FAST.lastWasVideo = false;
   if (flash) fastFlash();
+  if (problem) {
+    fastBeep(330, 200, 0.12);
+    if (navigator.vibrate) navigator.vibrate([70, 50, 70]);
+  }
   if (FAST.orderId) {
     FAST.state = 'review';
     startFastCountdown();
@@ -3718,6 +3841,7 @@ function useFastCodes(codes, from) {
   if (!codes.length) {
     FAST.note = { tone: 'warn', text: from === 'label'
       ? 'No barcode found. Take the photo closer to the label, with good light, or tap Type order number.'
+      : fastPhotoProblem() ? photoProblemText(fastPhotoProblem()) + ' No barcode could be read. Tap Retake, Scan label or Type order number.'
       : 'No barcode found in this photo. Tap Scan label for a close-up of the label, or Type order number.' };
     fastBeep(330, 200);
     renderFast();
@@ -3879,8 +4003,15 @@ function fastSaveWhenChecked() {
   saveFastPackage();
 }
 
+/** What is wrong with the photo on the review screen: 'blurry', 'dark' or ''. */
+function fastPhotoProblem() {
+  const last = FAST.photos[FAST.photos.length - 1];
+  return last && !FAST.lastWasVideo ? last.problem || '' : '';
+}
+
 function startFastCountdown() {
   stopFastCountdown();
+  if (fastPhotoProblem()) return; // Auto-save leaves a blurry or dark photo for the packer to decide
   if (!FAST.autoSave || fastBlocked() || !FAST.platform || !FAST.orderId) return;
   FAST.counting = true;
   FAST.countdown = setTimeout(() => {
@@ -4391,6 +4522,7 @@ function renderFast() {
     tone = 'warn'; title = 'Which order is this?';
     detail = live && canRead ? 'Point the camera at the order barcode, use a paired scanner, or tap Type order number.'
       : canRead ? 'Tap Scan label for a close-up of the label, use a paired scanner, or tap Type order number.' : 'Scan it with a paired scanner, or tap Type order number.';
+    if (fastPhotoProblem()) detail = photoProblemText(fastPhotoProblem()) + ' Retake it, or: ' + detail.charAt(0).toLowerCase() + detail.slice(1);
   } else if (FAST.state === 'choose') {
     title = 'Which code is the Order ID?'; detail = FAST.choiceHint || 'Tap the Order ID.';
   } else {
@@ -4405,6 +4537,7 @@ function renderFast() {
       detail = FAST.waitingCheck ? 'Checking for duplicates, then saving…'
         : FAST.counting ? 'Saving in a moment. Tap Retake or + Photo to wait.' : 'Check the photo, then tap Save.';
       if (status === 'new' && !FAST.waitingCheck) { tone = 'ok'; detail = '✓ New order. ' + detail; }
+      if (fastPhotoProblem() && !FAST.waitingCheck) { tone = 'warn'; detail = photoProblemText(fastPhotoProblem()) + ' Can you read the label? Tap Retake, or Save anyway.'; }
     } else {
       const what = videoMode
         ? (fastRecordsInPage() ? 'Tap the red button to record a video of up to 0:30.' : 'Tap the red button: the camera opens for a video. Keep it short, about 10 seconds (20 MB limit).')
@@ -4495,7 +4628,7 @@ function renderFast() {
   el('fcRetakeBtn').textContent = FAST.video && FAST.lastWasVideo ? 'Redo video' : 'Retake';
   const save = el('fcSaveBtn');
   save.disabled = busy;
-  el('fcSaveLabel').textContent = FAST.saving ? 'Saving…' : FAST.waitingCheck ? 'Checking…' : 'Save';
+  el('fcSaveLabel').textContent = FAST.saving ? 'Saving…' : FAST.waitingCheck ? 'Checking…' : fastPhotoProblem() ? 'Save anyway' : 'Save';
   if (!FAST.counting) save.classList.remove('counting');
   const auto = el('fcAutoSave');
   auto.textContent = 'Auto-save: ' + (FAST.autoSave ? 'On' : 'Off');
@@ -5574,7 +5707,14 @@ function onAdditionalFileChosen(input) {
   const role = document.getElementById('additionalRole');
   document.getElementById('additionalMediaName').textContent = file ? file.name : 'Choose a photo or video';
   document.getElementById('addMediaBtn').disabled = !file;
+  const note = document.getElementById('additionalResult');
+  note.className = 'inline-result hidden';
   if (!file) return;
+  filePhotoProblem(file).then(problem => {
+    if (!problem || !input.files || input.files[0] !== file) return;
+    note.className = 'inline-result result-warning';
+    note.textContent = photoProblemText(problem) + ' Choose another one, or tap Upload to keep it.';
+  });
   const isVideo = /^video\//.test(file.type);
   if (isVideo === (role.value === 'PRODUCT_VIDEO')) return;
   const slot = Array.from(role.options).find(o => (o.value === 'PRODUCT_VIDEO') === isVideo);
