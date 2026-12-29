@@ -1383,6 +1383,49 @@ a.btn,a.btn:hover,a.btn:focus{text-decoration:none}
 .hosted-notice span{font-size:13px;line-height:1.45;color:var(--ink-soft)}
 .hosted-notice .hosted-notice-warn{color:#9a3412;font-weight:650}
 .hosted-notice .btn{flex:none;min-height:40px;font-size:13px}
+/* ---------- Missing-photo check ---------- */
+.check-panel{display:grid;gap:14px;max-width:720px}
+.check-panel .field{margin:0}
+.check-panel .check-note{margin:0}
+.field textarea{width:100%;border:1px solid #dce3ed;border-radius:11px;background:#fff;padding:11px 13px;color:#344054;font:inherit;font-size:14px;line-height:1.5;min-height:88px;resize:vertical}
+.field textarea:focus{outline:0;border-color:#91a8ee;box-shadow:0 0 0 3px rgba(71,103,211,.1)}
+.check-file{position:relative}
+.check-file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.check-file label{display:flex;align-items:center;gap:13px;padding:15px 16px;border:1.5px dashed #b9c6e8;border-radius:14px;background:#f7f9ff;color:#26344a}
+.check-file svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--primary);stroke-width:1.8}
+.check-file strong{display:block;font-size:15px}
+.check-file small{display:block;margin-top:3px;font-size:12.5px;color:#56637a}
+.check-file input:hover + label{border-color:var(--primary)}
+.check-file input:focus-visible + label{outline:2px solid var(--primary);outline-offset:2px}
+.check-info{padding:10px 13px;border-radius:11px;font-size:13.5px;line-height:1.5;background:#f2f4f7;color:#344054;overflow-wrap:anywhere}
+.check-info.is-ok{background:#ecfdf3;color:#05603a}
+.check-info.is-warn{background:#fffaeb;color:#7a4100}
+.check-info.is-error{background:#fef3f2;color:#b42318}
+.check-note{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:#56637a}
+.check-note.is-warn{padding:10px 13px;border-radius:11px;background:#fffaeb;color:#7a4100;font-size:13.5px}
+.check-result{max-width:720px;margin-top:16px;scroll-margin-top:90px;border-top:4px solid #12b76a}
+.check-result.is-missing{border-top-color:#d92d20}
+.check-result.is-look{border-top-color:#f79009}
+.check-head h3{margin:0;font-size:20px;line-height:1.3;color:#162033;letter-spacing:-.01em;outline:0}
+.check-head p{margin:4px 0 0;font-size:13px;color:#56637a}
+.check-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.check-counts div{padding:12px 14px;border:1px solid #e6eaf1;border-radius:13px;background:#fbfcfe}
+.check-counts strong{display:block;font-size:24px;line-height:1.1;color:#05603a;font-variant-numeric:tabular-nums}
+.check-counts .is-missing strong{color:#b42318}
+.check-counts .is-look strong{color:#93500a}
+.check-counts span{display:block;margin-top:5px;font-size:12.5px;color:#56637a}
+.check-actions{display:flex;flex-wrap:wrap;gap:9px}
+.check-actions .btn{text-decoration:none;min-height:42px}
+.check-result h4{margin:20px 0 8px;font-size:14px;color:#26344a}
+.check-result h4 span{margin-left:4px;color:#667085;font-weight:600}
+.check-list{list-style:none;margin:0;padding:0;border:1px solid #e6eaf1;border-radius:13px;overflow:hidden}
+.check-row-item{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:9px 13px}
+.check-row-item + .check-row-item{border-top:1px solid #eef1f6}
+.check-row-item > div{min-width:0}
+.check-row-item strong{display:block;font-size:16px;color:#162033;overflow-wrap:anywhere;user-select:all}
+.check-row-item small{display:block;margin-top:2px;font-size:12.5px;color:#56637a}
+.check-row-item .btn{flex:none}
+@media(max-width:700px){.field textarea{font-size:16px}.check-panel > .btn{min-height:52px;font-size:15px}.check-actions .btn{flex:1 1 auto}}
 </style>
 
 </head>
@@ -1461,6 +1504,7 @@ a.btn,a.btn:hover,a.btn:focus{text-decoration:none}
         <button class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')"><svg class="nav-icon"><use href="#i-grid"/></svg><span class="nav-text">Dashboard</span></button>
         <button class="nav-item" data-page="upload" data-role="Administrator,Warehouse Supervisor,Packing Staff" onclick="navigate('upload')"><svg class="nav-icon"><use href="#i-upload"/></svg><span class="nav-text">Upload Package</span><span class="nav-badge hidden" data-queue-badge></span><span class="nav-shortcut">NEW</span></button>
         <button class="nav-item" data-page="repository" onclick="navigate('repository')"><svg class="nav-icon"><use href="#i-archive"/></svg><span class="nav-text">Package Repository</span></button>
+        <button class="nav-item" data-page="ordercheck" data-role="Administrator,Warehouse Supervisor" onclick="navigate('ordercheck')"><svg class="nav-icon"><use href="#i-photo"/></svg><span class="nav-text">Missing Photos</span></button>
         <button class="nav-item" data-page="reports" data-role="Administrator,Warehouse Supervisor" onclick="navigate('reports')"><svg class="nav-icon"><use href="#i-chart"/></svg><span class="nav-text">Reports</span></button>
         <div class="nav-separator" data-role="Administrator,Warehouse Supervisor"></div>
         <div class="sidebar-label sidebar-label-secondary" data-role="Administrator,Warehouse Supervisor">ADMINISTRATION</div>
@@ -1587,8 +1631,23 @@ a.btn,a.btn:hover,a.btn:focus{text-decoration:none}
       </section>
 
       <section class="page" id="page-details">
-        <div class="page-intro details-intro"><button class="btn btn-secondary btn-sm" onclick="navigate('repository')">← Back to repository</button><div><div class="eyebrow">PACKAGE RECORD</div><h2 id="detailHeading">Package details</h2><p id="detailSubheading"></p></div></div>
+        <div class="page-intro details-intro"><button class="btn btn-secondary btn-sm" id="detailsBack" onclick="navigate(detailsBackPage)">← Back to repository</button><div><div class="eyebrow">PACKAGE RECORD</div><h2 id="detailHeading">Package details</h2><p id="detailSubheading"></p></div></div>
         <div id="packageDetailContent"></div>
+      </section>
+
+      <section class="page" id="page-ordercheck">
+        <div class="page-intro"><div class="eyebrow">DAILY CHECK</div><h2>Missing-photo check</h2><p>Compare the day's order list with PPMS and see which orders have no photos.</p></div>
+        <div class="panel check-panel">
+          <div class="field"><label for="checkPlatform">Platform</label><select id="checkPlatform" onchange="clearOrderResult();renderOrderList()"><option value="All">All platforms</option><option>Shopee</option><option>Lazada</option><option>TikTok Shop</option><option>Website</option></select></div>
+          <div class="check-file"><input type="file" id="checkFile" accept=".xlsx,.csv,.tsv,.txt,text/csv,text/comma-separated-values,text/plain,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onchange="onOrderFile(this)"><label for="checkFile"><svg><use href="#i-upload"/></svg><span><strong>Choose the order file</strong><small>Excel (.xlsx) or CSV, downloaded from the platform</small></span></label></div>
+          <div class="field"><label for="checkPaste">Or paste order numbers</label><textarea id="checkPaste" rows="3" placeholder="One order number per line" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="onOrderPaste()"></textarea></div>
+          <div id="checkInfo" class="check-info hidden" role="status"></div>
+          <div class="field hidden" id="checkColumnField"><label for="checkColumn">Order number column</label><select id="checkColumn" onchange="onOrderColumn(this.value)"></select></div>
+          <label class="check-row hidden" id="checkCancelledField"><input type="checkbox" id="checkCancelled" onchange="onOrderCancelled(this.checked)" checked><span id="checkCancelledLabel"></span></label>
+          <button type="button" class="btn btn-primary" id="checkRun" onclick="runOrderCheck()" disabled>Check orders</button>
+          <p class="check-note">The file stays on this device. Only the order numbers are sent to PPMS, not buyers' names or addresses.</p>
+        </div>
+        <div id="checkResult" class="panel check-result hidden"></div>
       </section>
 
       <section class="page" id="page-reports">
@@ -1706,7 +1765,7 @@ a.btn,a.btn:hover,a.btn:focus{text-decoration:none}
     </div>
   </div>
   <div id="toastHost" class="toast-host"></div>
-  <script>window.PPMS_HOSTED = Object.freeze({"apiUrl":"https://script.google.com/macros/s/AKfycbwIgmKnEBVebh2EAv19Ai1fv5XA7WWg9X72YHg-ZvNV_1P0Bjz8v_GlZ7AnS1p8Kuo4xQ/exec","api":1,"build":"2026-12-29 00:00 UTC d9dd817"});</script>
+  <script>window.PPMS_HOSTED = Object.freeze({"apiUrl":"https://script.google.com/macros/s/AKfycbwIgmKnEBVebh2EAv19Ai1fv5XA7WWg9X72YHg-ZvNV_1P0Bjz8v_GlZ7AnS1p8Kuo4xQ/exec","api":1,"build":"2026-12-29 00:17 UTC 69c2fa1"});</script>
 <script>
 let PPMS_USER = null;
 let PPMS_PLATFORMS = [];
@@ -1977,6 +2036,7 @@ function clearLocalSession() {
   PPMS_QUEUE_ITEMS = [];
   PPMS_QUEUE_OTHERS = 0;
   renderUploadQueue();
+  resetOrderCheck();
 }
 
 function showAuthScreen(mode, message, messageType) {
@@ -2123,6 +2183,7 @@ function navigate(page, options) {
   if (page === 'upload' && !PPMS_UPLOAD_ROLES.includes(PPMS_USER.role)) return;
   if (page === 'reports' && !['Administrator','Warehouse Supervisor'].includes(PPMS_USER.role)) return;
   if (page === 'logs' && !['Administrator','Warehouse Supervisor'].includes(PPMS_USER.role)) return;
+  if (page === 'ordercheck' && !PPMS_CHECK_ROLES.includes(PPMS_USER.role)) return;
   if (page === 'users' && PPMS_USER.role !== 'Administrator') return;
   currentPage = page;
   closePhotoViewer();
@@ -2137,6 +2198,7 @@ function navigate(page, options) {
     repository:['Package Repository','Find packages using Order ID.'],
     details:['Package Details','View package media and upload history.'],
     reports:['Reports','Monitor package and media totals.'],
+    ordercheck:['Missing-Photo Check','Find orders without photos.'],
     users:['User Management','Manage approved employees and roles.'],
     logs:['Activity Logs','Review recent system activity.']
   };
@@ -4964,7 +5026,11 @@ function statusPillClass(status) {
   return 'status-pending';
 }
 
-function openPackage(packageId) {
+let detailsBackPage = 'repository';
+function openPackage(packageId, from) {
+  // A package opened from the missing-photo check goes back there; reloading the same package keeps its way back.
+  if (from || packageId !== activePackageId || currentPage !== 'details') detailsBackPage = from || 'repository';
+  document.getElementById('detailsBack').textContent = detailsBackPage === 'ordercheck' ? '← Back to the check' : '← Back to repository';
   releaseMediaObjectUrls();
   activePackageId = packageId;
   navigate('details');
@@ -5641,7 +5707,7 @@ const PPMS_LOGS_PAGE = 100;
 let PPMS_LOGS = { items: [], selected: new Set(), total: 0, hasMore: false, canDelete: false, loading: false };
 const PPMS_LOG_ACTIONS = {
   CREATE: 'Package uploaded', UPLOAD: 'Media added', UPLOAD_RETRY: 'Upload finished on retry', UPLOAD_FAILED: 'Upload failed',
-  ARCHIVE: 'Package archived', RESTORE: 'Package restored', DEACTIVATE_MEDIA: 'Media removed', VIEW_MEDIA: 'Photos viewed', DOWNLOAD_PROOF: 'Proof downloaded', EXPORT_CSV: 'CSV exported',
+  ARCHIVE: 'Package archived', RESTORE: 'Package restored', DEACTIVATE_MEDIA: 'Media removed', VIEW_MEDIA: 'Photos viewed', DOWNLOAD_PROOF: 'Proof downloaded', EXPORT_CSV: 'CSV exported', CHECK_ORDERS: 'Order list checked',
   LOGIN: 'Signed in', LOGOUT: 'Signed out', PASSWORD_CHANGED: 'Password changed', CREATE_USER: 'Employee added',
   UPDATE_USER: 'Employee updated', VIEW_USERS: 'Employee list viewed', BOOTSTRAP_ADMIN: 'First administrator created',
   BACKUP: 'Database backup', LOGS_DELETED: 'Activity logs deleted'
@@ -6033,6 +6099,419 @@ function csvCellClient(value) {
   let text = value === null || value === undefined ? '' : String(value);
   if (typeof value !== 'number' && /^[=+\-@\t\r]/.test(text)) text = "'" + text;
   return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+}
+
+/* ---------- Missing-photo check ----------
+ * A supervisor picks the day's order file (Shopee, Lazada, TikTok Shop, website) or pastes order numbers;
+ * PPMS shows which orders have no photos. The file is read here, on the device: it holds buyers' names
+ * and addresses, and only the order numbers are sent to PPMS (checkOrderList).
+ */
+const PPMS_CHECK_ROLES = ['Administrator', 'Warehouse Supervisor'];
+const PPMS_CHECK_MAX = 10000;                    // same limit as the server
+const PPMS_CHECK_MAX_FILE = 25 * 1024 * 1024;
+const PPMS_CHECK_SHOWN = 200;                    // orders listed on screen per group; the CSV has all of them
+const newOrderCheck = () => ({ table: null, name: '', header: -1, column: -1, statusColumn: -1, skipCancelled: true, orders: [], result: null });
+let ORDER_CHECK = newOrderCheck();
+let orderFileRequest = 0;  // the newest file; a slower, older one is ignored
+let orderCheckRequest = 0; // the newest check; the same
+let PPMS_CHECK_CSV_URL = '';
+
+/** CSV or tab-separated text → rows of cells. The separator (comma, semicolon or tab) is found from the first lines. */
+function parseDelimited(text) {
+  text = String(text || '').replace(/^\uFEFF/, '');
+  const hint = /^sep=(.)\r?\n/i.exec(text); // a line Excel understands: which separator is used
+  if (hint) text = text.slice(hint[0].length);
+  const sample = text.slice(0, 5000).replace(/"[^"]*"/g, '');
+  const count = c => sample.split(c).length;
+  const separator = hint ? hint[1] : ['\t', ';', ','].reduce((best, c) => count(c) > count(best) ? c : best, ',');
+  const rows = [];
+  let row = [], cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c !== '"') cell += c;
+      else if (text[i + 1] === '"') { cell += '"'; i++; }
+      else quoted = false;
+    } else if (c === '"' && !cell.trim()) { quoted = true; cell = ''; }
+    else if (c === separator) { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell); rows.push(row); row = []; cell = '';
+    } else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(v => v.trim()));
+}
+
+/** The files inside an .xlsx (a ZIP) that `wanted` accepts: name → text. */
+async function readZipTexts(buffer, wanted) {
+  const view = new DataView(buffer);
+  let end = buffer.byteLength - 22;
+  while (end >= 0 && view.getUint32(end, true) !== 0x06054b50) end--;
+  if (end < 0) throw new Error('incomplete file');
+  const files = {};
+  let at = view.getUint32(end + 16, true);
+  let total = 0;
+  for (let n = view.getUint16(end + 10, true); n > 0; n--) {
+    if (view.getUint32(at, true) !== 0x02014b50) throw new Error('damaged file');
+    const method = view.getUint16(at + 10, true);
+    const packed = view.getUint32(at + 20, true);
+    const nameLength = view.getUint16(at + 28, true);
+    const name = new TextDecoder().decode(new Uint8Array(buffer, at + 46, nameLength));
+    if (wanted(name)) {
+      total += view.getUint32(at + 24, true);
+      if (total > 300 * 1024 * 1024) throw new Error('too large');
+      const local = view.getUint32(at + 42, true);
+      const data = new Uint8Array(buffer, local + 30 + view.getUint16(local + 26, true) + view.getUint16(local + 28, true), packed);
+      if (method === 0) files[name] = new TextDecoder().decode(data);
+      else if (method === 8) files[name] = await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+      else throw new Error('unknown compression');
+    }
+    at += 46 + nameLength + view.getUint16(at + 30, true) + view.getUint16(at + 32, true);
+  }
+  return files;
+}
+
+function xmlText(value) {
+  return String(value || '').replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (all, code) => {
+    if (code[0] !== '#') return { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" }[code.toLowerCase()];
+    const n = /^#x/i.test(code) ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10);
+    return n > 0 && n <= 0x10FFFF ? String.fromCodePoint(n) : '';
+  });
+}
+
+/** Numbers as people see them. Excel keeps only 15 digits, so a longer one is written the way Excel shows it (5.76461E+17). */
+function sheetNumberText(raw) {
+  const n = Number(raw);
+  if (String(raw).trim() === '' || !isFinite(n)) return String(raw || '');
+  return Number.isInteger(n) && !Number.isSafeInteger(n) ? n.toExponential(5).replace('e', 'E') : String(n);
+}
+
+/** Every worksheet of an .xlsx file, in the workbook's order, as rows of cell texts. */
+async function readXlsxSheets(buffer) {
+  if (typeof DecompressionStream === 'undefined') throw new Error("This browser can't read Excel files. Save the file as CSV, or paste the order numbers.");
+  let files;
+  try {
+    files = await readZipTexts(buffer, name => /^xl\/(workbook\.xml|_rels\/workbook\.xml\.rels|sharedStrings\.xml|worksheets\/[^/]+\.xml)$/i.test(name));
+  } catch (err) { throw new Error('This Excel file could not be read (' + err.message + '). Save it as CSV, or paste the order numbers.'); }
+  const attribute = (tag, name) => { const m = new RegExp('(?:^|\\s)' + name + '="([^"]*)"').exec(tag); return m ? xmlText(m[1]) : ''; };
+  const each = (xml, tag, fn) => { // every <tag …>…</tag> or <tag …/>, with or without a namespace prefix
+    const find = new RegExp('<(?:\\w+:)?' + tag + '(?=[\\s/>])([^>]*?)(?:/>|>([\\s\\S]*?)</(?:\\w+:)?' + tag + '>)', 'g');
+    for (let m; (m = find.exec(xml));) fn(m[1], m[2] || '');
+  };
+  const textOf = xml => { let out = ''; each(xml.replace(/<(?:\w+:)?rPh[\s>][\s\S]*?<\/(?:\w+:)?rPh>/g, ''), 't', (a, body) => { out += xmlText(body); }); return out; };
+  const shared = [];
+  each(files['xl/sharedStrings.xml'] || '', 'si', (a, body) => shared.push(textOf(body)));
+  const targets = {};
+  each(files['xl/_rels/workbook.xml.rels'] || '', 'Relationship', a => { targets[attribute(a, 'Id')] = attribute(a, 'Target').replace(/^\/?(xl\/)?/, 'xl/'); });
+  let names = [];
+  each(files['xl/workbook.xml'] || '', 'sheet', a => names.push(targets[attribute(a, '\\w+:id')]));
+  names = names.filter(name => files[name]);
+  if (!names.length) names = Object.keys(files).filter(name => /worksheets\//.test(name)).sort();
+  return names.map(name => {
+    const rows = [];
+    each(files[name], 'row', (a, body) => {
+      const row = [];
+      let next = 0;
+      each(body, 'c', (cell, inner) => {
+        const letters = /^[A-Z]+/.exec(attribute(cell, 'r'));
+        const column = letters ? letters[0].split('').reduce((n, l) => n * 26 + l.charCodeAt(0) - 64, 0) - 1 : next;
+        next = column + 1;
+        const type = attribute(cell, 't');
+        let value = '';
+        if (type === 'inlineStr') value = textOf(inner);
+        else each(inner, 'v', (b, v) => { value = v === '' ? '' : type === 's' ? shared[Number(v)] || '' : type === '' || type === 'n' ? sheetNumberText(v) : xmlText(v); });
+        if (column < 1000) row[column] = value;
+      });
+      const full = Array.from(row, v => v || '');
+      if (full.some(v => v.trim())) rows.push(full);
+    });
+    return rows;
+  });
+}
+
+/** An order file → its sheets as rows. The kind of file is read from its first bytes, not from its name. */
+async function readOrderFile(file) {
+  if (file.size > PPMS_CHECK_MAX_FILE) throw new Error('This file is larger than 25 MB. Export one day or one platform at a time.');
+  const buffer = await file.arrayBuffer();
+  const bytes = new Uint8Array(buffer);
+  const starts = (...b) => b.every((v, i) => bytes[i] === v);
+  if (starts(0x50, 0x4B, 3, 4)) return readXlsxSheets(buffer);
+  if (starts(0xD0, 0xCF, 0x11, 0xE0)) throw new Error('This is an old .xls file, or it is locked with a password. Open it in Excel, save it as CSV without a password, and choose that file.');
+  if (starts(0x25, 0x50, 0x44, 0x46)) throw new Error('This is a PDF. Choose the order list as Excel or CSV, or paste the order numbers.');
+  let text;
+  if (starts(0xFF, 0xFE) || starts(0xFE, 0xFF)) text = new TextDecoder(bytes[0] === 0xFF ? 'utf-16le' : 'utf-16be').decode(buffer);
+  else {
+    try { text = new TextDecoder('utf-8', { fatal: true }).decode(buffer); } catch (err) { text = new TextDecoder('windows-1252').decode(buffer); }
+  }
+  if (/^\s*</.test(text) || text.indexOf('\u0000') !== -1) throw new Error("PPMS can't read this kind of file. Save it as Excel (.xlsx) or CSV, or paste the order numbers.");
+  return [parseDelimited(text)];
+}
+
+/** Which row has the column names, and which column has the order numbers (-1 = not found) and the order status. */
+function findOrderColumns(rows) {
+  const names = row => Array.from(row, v => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, ''));
+  const score = (name, all) => name === 'orderid' ? 1 : name === 'ordernumber' ? 2
+    : /^(\w{0,12})order(id|number|num|no|sn|ref)(?!te)/.test(name) ? 3 : name === 'order' ? 4
+    : name === 'name' && all.includes('financialstatus') ? 5 : 0; // Shopify calls it "Name"
+  for (let i = 0; i < Math.min(rows.length, 20); i++) {
+    const all = names(rows[i]);
+    let column = -1;
+    let best = 9;
+    all.forEach((name, c) => { const s = score(name, all); if (s && s < best) { best = s; column = c; } });
+    if (column !== -1) {
+      const statusColumn = ['orderstatus', 'status', 'orderstate', 'cancelledat', 'canceledat'].map(n => all.indexOf(n)).find(c => c !== -1);
+      return { header: i, column: column, statusColumn: statusColumn === undefined ? -1 : statusColumn };
+    }
+  }
+  const single = rows.length > 0 && rows.every(row => row.slice(1).every(v => !String(v).trim()));
+  return { header: -1, column: single ? 0 : -1, statusColumn: -1 };
+}
+
+/** One cell → { id, damaged }. No id: not an order number (a title, a note, an empty cell). */
+function readOrderNumber(value) {
+  let text = String(value === null || value === undefined ? '' : value).trim();
+  const formula = /^="([^"]*)"$/.exec(text); // how PPMS and others keep long numbers whole in a CSV
+  if (formula) text = formula[1];
+  text = text.replace(/^'/, '').trim();
+  if (/^\d([.,]\d+)?E\+\d+$/i.test(text)) return { id: '', damaged: true }; // Excel threw the last digits away
+  return { id: /\d/.test(text) && text.length <= 120 ? text : '', damaged: false };
+}
+
+/** The order numbers of the chosen column, each once. Cancelled orders are counted, and left out if asked. */
+function collectOrders(rows, choice) {
+  const found = new Map();
+  let damaged = 0;
+  const byDate = choice.statusColumn !== -1 && choice.header !== -1 && /cancell?ed/i.test(rows[choice.header][choice.statusColumn]);
+  rows.slice(choice.header + 1).forEach(row => {
+    const order = readOrderNumber(row[choice.column]);
+    if (order.damaged) { damaged++; return; }
+    if (!order.id) return;
+    const status = choice.statusColumn === -1 ? '' : String(row[choice.statusColumn] || '').trim();
+    const cancelled = byDate ? !!status : /cancel/i.test(status) && !/request|pending|in[ _]cancel/i.test(status);
+    const key = order.id.replace(/\s+/g, '').toUpperCase();
+    const known = found.get(key);
+    if (!known) found.set(key, { id: order.id, cancelled: cancelled });
+    else if (!cancelled) known.cancelled = false; // several lines (products) per order: one live line keeps it
+  });
+  let list = Array.from(found.values());
+  // 18-digit numbers that Excel rounded and then saved in full end in 000. One or two can be real; most can't.
+  const long = list.filter(o => /^\d{18,}$/.test(o.id));
+  const rounded = long.filter(o => /000$/.test(o.id));
+  if (rounded.length > 1 && rounded.length * 2 > long.length) {
+    damaged += rounded.length;
+    list = list.filter(o => !rounded.includes(o));
+  }
+  const cancelled = list.filter(o => o.cancelled).length;
+  return { orders: list.filter(o => !(choice.skipCancelled && o.cancelled)).map(o => o.id), cancelled: cancelled, damaged: damaged };
+}
+
+/** Pasted text: cells copied from a sheet with column names, or just order numbers on separate lines or with commas. */
+function pastedRows(text) {
+  const rows = parseDelimited(text);
+  // Copied cells (tabs between them) stay a table, so the right column can be chosen.
+  if (findOrderColumns(rows).header !== -1 || (String(text).includes('\t') && rows.some(r => r.length > 1))) return rows;
+  const pieces = [];
+  String(text || '').split(/[\r\n\t,;]+/).forEach(line => {
+    const words = line.trim().split(/\s+/);
+    if (words.length > 1 && words.every(w => w.length >= 6 && /\d/.test(w))) pieces.push(...words); // "250617AB12 250617CD34"
+    else pieces.push(line);
+  });
+  return pieces.filter(p => p.trim()).map(p => [p]);
+}
+
+async function onOrderFile(input) {
+  const file = input.files && input.files[0];
+  input.value = ''; // so choosing the same file again works
+  if (!file) return;
+  const request = ++orderFileRequest;
+  document.getElementById('checkPaste').value = '';
+  clearOrderResult();
+  ORDER_CHECK = Object.assign(newOrderCheck(), { name: file.name });
+  setOrderListInfo('Reading ' + file.name + '…');
+  try {
+    const sheets = await readOrderFile(file);
+    if (request !== orderFileRequest) return;
+    const filled = sheets.filter(rows => rows.length);
+    if (!filled.length) throw new Error('This file is empty.');
+    useOrderTable(filled.find(rows => findOrderColumns(rows).header !== -1) || filled[0]);
+  } catch (error) {
+    if (request !== orderFileRequest) return;
+    ORDER_CHECK = newOrderCheck();
+    renderOrderList();
+    setOrderListInfo(error && error.message ? error.message : String(error), 'error');
+  }
+}
+
+function onOrderPaste() {
+  orderFileRequest++; // typing replaces a file that is still being read
+  clearOrderResult();
+  ORDER_CHECK = newOrderCheck();
+  const text = document.getElementById('checkPaste').value;
+  if (text.trim()) useOrderTable(pastedRows(text)); else renderOrderList();
+}
+
+function useOrderTable(rows) {
+  Object.assign(ORDER_CHECK, { table: rows }, findOrderColumns(rows));
+  renderOrderList();
+}
+
+function onOrderColumn(value) {
+  ORDER_CHECK.column = Number(value);
+  clearOrderResult();
+  renderOrderList();
+}
+
+function onOrderCancelled(checked) {
+  ORDER_CHECK.skipCancelled = checked;
+  clearOrderResult();
+  renderOrderList();
+}
+
+function setOrderListInfo(text, type) {
+  const info = document.getElementById('checkInfo');
+  info.className = 'check-info' + (type ? ' is-' + type : '') + (text ? '' : ' hidden');
+  info.textContent = text || '';
+}
+
+/** What was found in the list, the column choice (files with several columns) and the cancelled-orders choice. */
+function renderOrderList() {
+  const state = ORDER_CHECK;
+  const run = document.getElementById('checkRun');
+  const columnField = document.getElementById('checkColumnField');
+  const cancelledField = document.getElementById('checkCancelledField');
+  const rows = state.table || [];
+  const width = rows.slice(0, 200).reduce((n, row) => Math.max(n, row.length), 0);
+  columnField.classList.toggle('hidden', width < 2);
+  if (width > 1) {
+    const options = [];
+    for (let c = 0; c < width; c++) {
+      const title = state.header === -1 ? '' : String(rows[state.header][c] || '').trim();
+      const sample = (rows.slice(state.header + 1, state.header + 30).find(row => /\d/.test(row[c] || '')) || [])[c] || '';
+      if (title || sample) options.push(`<option value="${c}"${c === state.column ? ' selected' : ''}>${escapeHtml(((title || 'Column ' + (c + 1)) + (sample ? ' – ' + String(sample).trim() : '')).slice(0, 70))}</option>`);
+    }
+    document.getElementById('checkColumn').innerHTML = (state.column === -1 ? '<option value="-1" selected>Choose…</option>' : '') + options.join('');
+  }
+  const found = state.table && state.column !== -1 ? collectOrders(rows, state) : { orders: [], cancelled: 0, damaged: 0 };
+  state.orders = found.orders;
+  cancelledField.classList.toggle('hidden', !found.cancelled);
+  document.getElementById('checkCancelledLabel').textContent = `Leave out ${orderCount(found.cancelled, 'cancelled ')}`;
+  document.getElementById('checkCancelled').checked = state.skipCancelled;
+  const total = state.orders.length;
+  run.disabled = !total || total > PPMS_CHECK_MAX;
+  run.textContent = total ? 'Check ' + orderCount(total) : 'Check orders';
+  if (!state.table) return setOrderListInfo('');
+  const source = state.name ? state.name + ': ' : '';
+  if (state.column === -1) return setOrderListInfo(source + 'choose the column that has the order numbers.', 'warn');
+  const damaged = found.damaged ? `${orderCount(found.damaged)} can't be checked: Excel replaced the last digits (for example 5.76461E+17). Use the original file from the marketplace, without saving it in Excel first.` : '';
+  if (!total) return setOrderListInfo(source + (damaged || (found.cancelled ? 'every order in this list is cancelled.' : 'no order numbers found in this column.')), 'warn');
+  if (total > PPMS_CHECK_MAX) return setOrderListInfo(`${source}${orderCount(total)}. Check at most ${PPMS_CHECK_MAX.toLocaleString()} at a time.`, 'error');
+  setOrderListInfo(source + orderCount(total) + ' found.' + (damaged ? ' ' + damaged : ''), damaged ? 'warn' : 'ok');
+}
+
+function orderCount(n, kind) { return `${Number(n).toLocaleString()} ${kind || ''}order${Number(n) === 1 ? '' : 's'}`; }
+
+function clearOrderResult() {
+  orderCheckRequest++; // an answer still on its way belongs to the old list
+  ORDER_CHECK.result = null;
+  if (PPMS_CHECK_CSV_URL) URL.revokeObjectURL(PPMS_CHECK_CSV_URL);
+  PPMS_CHECK_CSV_URL = '';
+  const box = document.getElementById('checkResult');
+  box.classList.add('hidden');
+  box.innerHTML = '';
+}
+
+/** Signing out: the next person on this device must not find the list. */
+function resetOrderCheck() {
+  orderFileRequest++;
+  clearOrderResult();
+  ORDER_CHECK = newOrderCheck();
+  document.getElementById('checkPaste').value = '';
+  document.getElementById('checkPlatform').value = 'All';
+  renderOrderList();
+}
+
+function runOrderCheck() {
+  if (!ORDER_CHECK.orders.length) return;
+  clearOrderResult();
+  const request = orderCheckRequest;
+  const run = document.getElementById('checkRun');
+  run.disabled = true;
+  run.textContent = 'Checking…';
+  runPPMS('checkOrderList', [{ platform: document.getElementById('checkPlatform').value, orders: ORDER_CHECK.orders }], data => {
+    if (request !== orderCheckRequest) return;
+    renderOrderList();
+    ORDER_CHECK.result = data;
+    renderOrderResult(data);
+  }, error => {
+    if (request !== orderCheckRequest) return;
+    renderOrderList();
+    showToastError(error);
+  });
+}
+
+function orderResultText(item, platform) {
+  if (item.result === 'nophotos') return 'Package saved without a photo';
+  if (item.result === 'archived') return 'Archived package';
+  if (item.result === 'other') return `Saved under ${item.platform}, not ${platform}`;
+  return 'Not in PPMS';
+}
+
+function renderOrderResult(data) {
+  const box = document.getElementById('checkResult');
+  const without = data.items.filter(i => i.result === 'missing' || i.result === 'nophotos');
+  const look = data.items.filter(i => i.result === 'archived' || i.result === 'other');
+  const ok = Number(data.counts.ok) || 0;
+  const title = without.length ? `${without.length.toLocaleString()} of ${orderCount(data.checked)} ${without.length === 1 ? 'has' : 'have'} no photos`
+    : look.length ? 'No order is missing, but some need a look' : data.checked === 1 ? 'This order has photos' : `All ${orderCount(data.checked)} have photos`;
+  const time = new Date(data.checkedAt);
+  const checked = `${data.platform === 'All' ? 'All platforms' : data.platform} · checked ${isNaN(time) ? 'just now' : 'at ' + time.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+  const row = item => `<li class="check-row-item ${item.platform ? platformBrandClass(item.platform) : ''}"><div><strong>${escapeHtml(item.orderId)}</strong><small>${escapeHtml(orderResultText(item, data.platform))}</small></div>${
+    item.packageId ? `<button type="button" class="btn btn-light btn-sm" onclick="openPackage('${escapeAttr(item.packageId)}', 'ordercheck')">Open</button>` : ''}</li>`;
+  const group = (name, items) => !items.length ? '' : `<h4>${escapeHtml(name)} <span>${items.length.toLocaleString()}</span></h4><ul class="check-list">${items.slice(0, PPMS_CHECK_SHOWN).map(row).join('')}</ul>${
+    items.length > PPMS_CHECK_SHOWN ? `<p class="check-note">Showing the first ${PPMS_CHECK_SHOWN}. Download the CSV for all of them.</p>` : ''}`;
+  const wrongList = !ok && !look.length && data.checked >= 5
+    ? '<p class="check-note is-warn">None of these orders are in PPMS. Check that you chose the right file and column.</p>' : '';
+  box.className = 'panel check-result ' + (without.length ? 'is-missing' : look.length ? 'is-look' : 'is-ok');
+  box.innerHTML = `<div class="check-head"><h3 id="checkResultTitle" tabindex="-1">${escapeHtml(title)}</h3><p>${escapeHtml(checked)}</p></div>
+    <div class="check-counts"><div><strong>${ok.toLocaleString()}</strong><span>With photos</span></div><div class="is-missing"><strong>${without.length.toLocaleString()}</strong><span>No photos</span></div><div class="is-look"><strong>${look.length.toLocaleString()}</strong><span>To look at</span></div></div>
+    ${data.items.length ? `<div class="check-actions">${without.length ? '<button type="button" class="btn btn-secondary btn-sm" onclick="copyMissingOrders()">Copy order numbers</button>' : ''}<a class="btn btn-light btn-sm" id="checkCsv"><svg class="btn-icon"><use href="#i-download"/></svg> Download CSV</a></div>` : ''}
+    ${wrongList}${group('No photos', without)}${group('To look at', look)}
+    ${without.length ? '<p class="check-note">Uploads still waiting on a packer\'s phone count as missing until they are sent. Check again later before retaking photos.</p>' : ''}`;
+  if (data.items.length) {
+    PPMS_CHECK_CSV_URL = URL.createObjectURL(new Blob([orderResultCsv(data)], { type: 'text/csv;charset=utf-8' }));
+    const link = document.getElementById('checkCsv');
+    link.href = PPMS_CHECK_CSV_URL;
+    link.download = 'PPMS-missing-photos-' + (data.platform === 'All' ? '' : data.platform.replace(/[^A-Za-z0-9]+/g, '') + '-') + localDayString() + '.csv';
+  }
+  box.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  document.getElementById('checkResultTitle').focus({ preventScroll: true });
+}
+
+function orderResultCsv(data) {
+  // Long or zero-led numbers as ="…", so Excel keeps every digit (the same as the Repository's CSV).
+  const orderCell = id => /^\d+$/.test(id) && (id.length >= 12 || id[0] === '0') ? '"=""' + id + '"""' : csvCellClient(id);
+  const lines = [['Order ID', 'Result', 'Package ID', 'Saved under'].join(',')];
+  data.items.forEach(i => lines.push([orderCell(String(i.orderId)), csvCellClient(orderResultText(i, data.platform)), csvCellClient(i.packageId), csvCellClient(i.platform)].join(',')));
+  return '\uFEFF' + lines.join('\r\n') + '\r\n';
+}
+
+async function copyMissingOrders() {
+  const items = ORDER_CHECK.result ? ORDER_CHECK.result.items.filter(i => i.result === 'missing' || i.result === 'nophotos') : [];
+  const text = items.map(i => i.orderId).join('\n');
+  if (!text) return;
+  // The older way first: inside Google's page the browser blocks the newer one.
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+  document.body.appendChild(area);
+  area.select();
+  let copied = false;
+  try { copied = document.execCommand('copy'); } catch (ignored) {}
+  area.remove();
+  if (!copied) { try { await navigator.clipboard.writeText(text); copied = true; } catch (ignored) {} }
+  showToast(copied ? `Copied ${orderCount(items.length)}.` : 'Copying is blocked here. Use Download CSV instead.', copied ? 'success' : 'error');
 }
 </script>
 
