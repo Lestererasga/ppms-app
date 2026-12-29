@@ -1199,6 +1199,9 @@ body.fast-capture-open .toast-host{top:calc(70px + env(safe-area-inset-top));bot
 .fc-round svg{width:20px;height:20px;fill:#fff}
 .fc-round[aria-pressed="true"]{background:#fbbf24}
 .fc-round[aria-pressed="true"] svg{fill:#111}
+.scan-zoom{position:absolute;right:12px;bottom:12px;z-index:2;font-size:15px;font-weight:700}
+.fc-stage .scan-zoom{bottom:30px}
+.scan-zoom[aria-pressed="true"]{color:#111}
 .fc-session{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fc-session:disabled{opacity:1}
 .fc-session.has-attention{background:#b42318}
@@ -1557,6 +1560,22 @@ button.recent-item:focus-visible{outline:2px solid var(--primary);outline-offset
 .fc-read.hidden{display:none}
 .fc-read small{flex:none;color:#aeb8cc;font-size:12px}
 .fc-read img{display:block;min-width:0;max-width:min(100%,300px);max-height:34px;border-radius:6px;background:#fff}
+/* Correct a wrong Order ID */
+.detail-info .detail-order-actions{flex:none;display:flex;gap:8px}
+.detail-info .detail-note{display:block;margin-top:5px;color:#667085;font-size:12.5px;font-weight:400;line-height:1.4}
+.detail-info .detail-note.is-warning{color:#93370d}
+.order-fix{display:grid;gap:12px;max-height:calc(100dvh - 28px);overflow-y:auto}
+.order-fix .barcode-scan-head{margin-bottom:0}
+.order-fix .barcode-scan-head small{overflow-wrap:anywhere;font-size:13px}
+.order-fix-photo{position:relative;display:block;width:100%;height:min(30vh,240px);padding:0;border:1px solid #d5dcea;border-radius:14px;overflow:hidden;background:#eef1f6}
+.order-fix-photo.hidden{display:none}
+.order-fix-photo img{display:block;width:100%;height:100%;object-fit:contain}
+.order-fix-photo span{position:absolute;right:8px;bottom:8px;padding:4px 9px;border-radius:99px;background:rgba(9,18,34,.72);color:#fff;font-size:12px}
+.order-fix label{margin-bottom:-6px;font-size:14px;font-weight:650;color:#344054}
+.order-fix input{width:100%;min-height:50px;padding:0 14px;border:1px solid #c9d3e6;border-radius:12px;font-size:18px;font-weight:650;letter-spacing:.02em}
+.order-fix .btn{width:100%;min-height:48px}
+.order-fix .order-read-note{margin-top:0}
+.order-read-note.is-warning{border-color:#f5cf8e;background:#fff8ea;color:#7a2e00}
 </style>
 
 </head>
@@ -1752,7 +1771,7 @@ button.recent-item:focus-visible{outline:2px solid var(--primary);outline-offset
       <section class="page" id="page-repository">
         <div class="page-intro"><div class="eyebrow">PACKAGE LIBRARY</div><h2>Package repository</h2><p>Search and retrieve package media using an Order ID or Order Number.</p></div>
         <div class="panel repository-panel" id="repositoryPanel">
-          <div class="repository-toolbar"><div class="search-box"><svg><use href="#i-search"/></svg><input id="searchQuery" type="text" placeholder="Order ID or tracking number" onkeydown="if(event.key==='Enter'){event.preventDefault();loadRepository(1)}"><button onclick="clearSearch()" aria-label="Clear search">×</button></div><select id="filterPlatform" onchange="loadRepository(1)"><option value="All">All platforms</option><option>Shopee</option><option>Lazada</option><option>TikTok Shop</option><option>Website</option></select><select id="filterStatus" data-role="Administrator,Warehouse Supervisor" onchange="loadRepository(1)" aria-label="Package status"><option value="ACTIVE">Active only</option><option value="ARCHIVED">Archived only</option><option value="ALL">All statuses</option></select><select id="repoRange" onchange="onRepositoryDateChange()" aria-label="Upload date"><option value="any">Any date</option><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="7d">Last 7 days</option><option value="30d">Last 30 days</option><option value="month">This month</option><option value="lastmonth">Last month</option><option value="custom">Custom dates…</option></select><button class="btn btn-primary" onclick="loadRepository(1)"><svg class="btn-icon"><use href="#i-search"/></svg> Search</button></div>
+          <div class="repository-toolbar"><div class="search-box"><svg><use href="#i-search"/></svg><input id="searchQuery" type="text" placeholder="Order ID or tracking number" onkeydown="if(event.key==='Enter'){event.preventDefault();loadRepository(1)}"><button onclick="clearSearch()" aria-label="Clear search">×</button></div><select id="filterPlatform" onchange="loadRepository(1)"><option value="All">All platforms</option><option>Shopee</option><option>Lazada</option><option>TikTok Shop</option><option>Website</option></select><select id="filterStatus" data-role="Administrator,Warehouse Supervisor" onchange="loadRepository(1)" aria-label="Package status"><option value="ACTIVE">Active only</option><option value="ARCHIVED">Archived only</option><option value="ALL">All statuses</option><option value="CHECK">Order ID to check</option></select><select id="repoRange" onchange="onRepositoryDateChange()" aria-label="Upload date"><option value="any">Any date</option><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="7d">Last 7 days</option><option value="30d">Last 30 days</option><option value="month">This month</option><option value="lastmonth">Last month</option><option value="custom">Custom dates…</option></select><button class="btn btn-primary" onclick="loadRepository(1)"><svg class="btn-icon"><use href="#i-search"/></svg> Search</button></div>
           <div id="repoCustomDates" class="date-range-row hidden"><label>From<input type="date" id="repoDateFrom" onchange="loadRepository(1)"></label><label>To<input type="date" id="repoDateTo" onchange="loadRepository(1)"></label></div>
           <div class="repository-resultbar"><div id="repositoryRangeNote" class="range-note" role="status"></div><button type="button" class="btn btn-light btn-sm export-csv-btn" id="exportCsvBtn" data-role="Administrator,Warehouse Supervisor" onclick="exportRepositoryCsv()"><svg class="btn-icon"><use href="#i-download"/></svg><span>Export CSV</span></button></div>
           <div id="exportCsvResult" class="export-result hidden" role="status"></div>
@@ -1877,10 +1896,21 @@ button.recent-item:focus-visible{outline:2px solid var(--primary);outline-offset
   <div id="barcodeScannerModal" class="barcode-modal hidden" role="dialog" aria-modal="true" aria-labelledby="barcodeScannerTitle">
     <div class="barcode-scan-sheet">
       <div class="barcode-scan-head"><div><strong id="barcodeScannerTitle">Which code is the Order ID?</strong><small id="barcodeScanMessage">Tap the Order ID.</small></div><button type="button" onclick="stopMobileBarcodeScan()" aria-label="Close">×</button></div>
-      <div id="barcodeLive" class="barcode-live hidden"><video id="barcodeScanVideo" autoplay muted playsinline></video><div class="fc-guide" aria-hidden="true"><span></span></div></div>
+      <div id="barcodeLive" class="barcode-live hidden"><video id="barcodeScanVideo" autoplay muted playsinline></video><div class="fc-guide" aria-hidden="true"><span></span></div><button type="button" id="barcodeZoom" class="fc-round scan-zoom hidden" onclick="toggleCameraZoom('barcodeZoom')" aria-label="Zoom in 2 times" aria-pressed="false">2×</button></div>
       <div id="barcodeChoices" class="barcode-choices"></div>
       <button type="button" class="btn btn-secondary barcode-cancel" onclick="stopMobileBarcodeScan()">Cancel</button>
     </div>
+  </div>
+  <div id="orderFixModal" class="barcode-modal hidden" role="dialog" aria-modal="true" aria-labelledby="orderFixTitle" onclick="if(event.target===this)closeOrderFix()">
+    <form class="barcode-scan-sheet order-fix" onsubmit="submitOrderFix(event)">
+      <div class="barcode-scan-head"><div><strong id="orderFixTitle">Correct the Order ID</strong><small id="orderFixNow"></small></div><button type="button" id="orderFixClose" onclick="closeOrderFix()" aria-label="Close">×</button></div>
+      <button type="button" id="orderFixPhoto" class="order-fix-photo hidden" onclick="openPhotoViewer(activePackageRecord.photos[0].mediaId)" aria-label="Open the photo full size"><img id="orderFixImage" alt="The packing photo"><span>Tap to enlarge</span></button>
+      <button type="button" id="orderFixRead" class="btn btn-secondary" onclick="readOrderFixPhotos()">Read it from the photo</button>
+      <div id="orderFixNote" class="order-read-note hidden" role="status"></div>
+      <label for="orderFixInput">Correct Order ID</label>
+      <input id="orderFixInput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="120" oninput="onOrderFixInput()">
+      <button type="submit" id="orderFixSave" class="btn btn-primary">Save Order ID</button>
+    </form>
   </div>
   <div id="fastCapture" class="fast-capture hidden" role="dialog" aria-modal="true" aria-labelledby="fcTitle" style="--fc-autosave:2500ms">
     <input type="file" id="fcCameraInput" class="hidden" accept="image/jpeg,image/png" capture="environment" tabindex="-1" aria-hidden="true" onchange="onFastCameraFile(this)">
@@ -1891,6 +1921,7 @@ button.recent-item:focus-visible{outline:2px solid var(--primary);outline-offset
       <button type="button" id="fcHint" class="fc-hint" onclick="fastShutter()"><span class="fc-hint-icon" aria-hidden="true"><svg><use href="#i-camera"/></svg></span><strong id="fcHintTitle">Tap to take the photo</strong><small id="fcHintText"></small></button>
       <div id="fcFreeze" class="fc-freeze hidden"></div>
       <div id="fcFlash" class="fc-flash" aria-hidden="true"></div>
+      <button type="button" id="fcZoom" class="fc-round scan-zoom hidden" onclick="toggleCameraZoom('fcZoom')" aria-label="Zoom in 2 times" aria-pressed="false">2×</button>
       <div class="fc-top">
         <button type="button" class="fc-round" onclick="closeFastCapture()" aria-label="Close fast mode">×</button>
         <button type="button" id="fcAutoSave" class="fc-auto" onclick="toggleFastAutoSave()" aria-pressed="false">Auto-save: Off</button>
@@ -2539,7 +2570,7 @@ function orderTextNet() {
 }
 </script>
 
-  <script>window.PPMS_HOSTED = Object.freeze({"apiUrl":"https://script.google.com/macros/s/AKfycbwIgmKnEBVebh2EAv19Ai1fv5XA7WWg9X72YHg-ZvNV_1P0Bjz8v_GlZ7AnS1p8Kuo4xQ/exec","api":1,"build":"2026-12-29 07:20 UTC 1fe1ae5"});</script>
+  <script>window.PPMS_HOSTED = Object.freeze({"apiUrl":"https://script.google.com/macros/s/AKfycbwIgmKnEBVebh2EAv19Ai1fv5XA7WWg9X72YHg-ZvNV_1P0Bjz8v_GlZ7AnS1p8Kuo4xQ/exec","api":1,"build":"2026-12-29 08:08 UTC fff22b2"});</script>
 <script>
 let PPMS_USER = null;
 let PPMS_PLATFORMS = [];
@@ -2553,7 +2584,7 @@ let currentPage = 'dashboard';
 let repositoryPage = 1;
 let repositoryPages = 1;
 let activePackageId = '';
-let activePackageRecord = null; // { orderId, platform } of the open package, for the photo stamp
+let activePackageRecord = null; // the open package: { packageId, orderId, platform, trackingNumber, photos }
 let rememberedPlatform = '';
 // Photo previews for the package being opened; requested together with its details.
 let PPMS_PHOTO_REQUEST = null;
@@ -2595,7 +2626,7 @@ const FAST = { open: false, state: 'scan', detector: null, platform: '', orderId
   choiceHint: '', orderCode: null, busy: '', captureFor: '', altHtml: '', countdown: null, waitTimer: null, counting: false, waitingCheck: false,
   saving: false, saved: 0, savedKeys: new Set(), lastSaved: null, wakeLock: null, audio: null, keys: '', keyAt: 0, note: null, autoSave: false,
   // Live camera (hosted page only): live = this session uses it; stream/track = the camera while it runs.
-  live: false, stream: null, track: null, torch: false, imageCapture: null, startingCamera: null, shooting: false, detectTimer: null,
+  live: false, stream: null, track: null, torch: false, zoom: false, imageCapture: null, startingCamera: null, shooting: false, detectTimer: null,
   picker: null, quietUntil: 0, ignoreKey: '', ignoreUntil: 0,
   tracking: '', readText: null, // the parcel's tracking number, and how the printed order number was read (Shopee)
   // Video (optional, one per package): mode = the Photo | Video switch; video = the recorded clip; recording = while it records.
@@ -3067,24 +3098,44 @@ function renderDashboard(stats) {
  */
 let PPMS_DETECTOR = null; // Promise of a BarcodeDetector, or null where the browser can't read barcodes
 // What the live scanner is doing, for the scanner check (?scancheck).
-const PPMS_SCAN_STATS = { reader: '', camera: '', video: '', tries: 0, reads: 0, errors: 0, lastError: '', lastMs: 0, lastCodes: '', waiting: '' };
+const PPMS_SCAN_STATS = { reader: '', camera: '', video: '', tries: 0, reads: 0, errors: 0, lastError: '', lastMs: 0, lastCodes: '', waiting: '', bars: 0 };
 function getBarcodeDetector() {
   if (!PPMS_DETECTOR) PPMS_DETECTOR = makeBarcodeDetector();
   return PPMS_DETECTOR;
 }
 async function makeBarcodeDetector() {
+  const own = builtinBarcodeReader(); // iPhones and some Android browsers: PPMS reads Code 128 itself
+  let phone = null;
   if (window.BarcodeDetector) {
     try {
       const available = typeof BarcodeDetector.getSupportedFormats === 'function' ? await BarcodeDetector.getSupportedFormats() : null;
       if (!available || available.length) { // an empty list: the browser has the API but reads nothing
         const formats = available ? PPMS_BARCODE_FORMATS.filter(format => available.includes(format)) : [];
         PPMS_SCAN_STATS.reader = 'phone · types: ' + (available ? available.join(' ') : 'not listed');
-        return formats.length ? new BarcodeDetector({ formats }) : new BarcodeDetector();
+        phone = formats.length ? new BarcodeDetector({ formats }) : new BarcodeDetector();
       }
     } catch (ignored) {}
   }
-  PPMS_SCAN_STATS.reader = 'built into PPMS · Code 128 only (this browser has no barcode reader)';
-  return builtinBarcodeReader(); // iPhones and some Android browsers: PPMS reads Code 128 itself
+  if (!phone) {
+    PPMS_SCAN_STATS.reader = 'built into PPMS · Code 128 only (this browser has no barcode reader)';
+    return own;
+  }
+  let failures = 0;
+  return {
+    /** The phone's own reader first. Where it finds no barcode, or fails, PPMS's reader tries too (unless `quick`). */
+    async detect(source, options) {
+      let found = [];
+      if (failures < 3) {
+        try { found = await phone.detect(source); failures = 0; } catch (err) {
+          PPMS_SCAN_STATS.errors++;
+          PPMS_SCAN_STATS.lastError = String(err && (err.name + ': ' + err.message) || err);
+          if (++failures === 3) PPMS_SCAN_STATS.reader = 'built into PPMS · Code 128 only (the phone’s reader stopped working)';
+        }
+      }
+      if (found.some(result => result.format !== 'qr_code') || (options && options.quick && failures < 3)) return found;
+      return (await own.detect(source, options)).concat(found);
+    }
+  };
 }
 
 /** Open a photo file: { image, width, height, close() }. */
@@ -3316,9 +3367,10 @@ function codesFromResults(results) {
 
 /* ---------- Built-in barcode reader (Code 128) ----------
  * iPhones, and some Android browsers, have no BarcodeDetector. The barcodes on Shopee, Lazada and TikTok Shop
- * labels are Code 128 barcodes, so on those phones PPMS reads Code 128 itself: it looks along many lines across
- * the picture (rows, and columns for a label turned sideways), turns each line into bar and space widths, and
- * accepts a code only when its start, stop and check symbols are all right. QR codes need the phone's reader.
+ * labels are Code 128 barcodes, so on those phones PPMS reads Code 128 itself: it finds the bars at any angle,
+ * reads along several lines across them, and accepts a code only when its start, stop and check symbols are all
+ * right and two lines agree. It is also the second try where the phone's own reader finds nothing. QR codes need
+ * the phone's reader.
  * BEGIN PPMS_CODE128 (tests/tests.js runs this block on its own)
  */
 const CODE128_PATTERNS = ('212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 ' +
@@ -3461,44 +3513,366 @@ function code128ReadLine(line, n) {
   }
   return null;
 }
-/** Every Code 128 barcode in RGBA pixels, as BarcodeDetector would report them, largest first. */
-function code128Scan(data, width, height) {
-  const found = new Map();
-  const line = new Float32Array(Math.max(width, height));
-  const note = (text, x0, x1, y0, y1) => {
-    const box = found.get(text);
-    if (!box) found.set(text, { x0: x0, x1: x1, y0: y0, y1: y1 });
-    else { box.x0 = Math.min(box.x0, x0); box.x1 = Math.max(box.x1, x1); box.y0 = Math.min(box.y0, y0); box.y1 = Math.max(box.y1, y1); }
+/* Blurred or far-away barcodes: thin bars run together, so their widths can't be measured. Instead each symbol is
+   compared with what every symbol would look like with that much blur. */
+const CODE128_SOFT = { blurs: [0.35, 0.6, 0.85, 1.1], shapes: {} };
+const CODE128_STEPS = 4; // samples per module
+/** How dark each sample of `modules` modules would be with these bars ([from, to] in modules), blurred. */
+function code128Shape(bars, modules, blur) {
+  const step = x => 1 / (1 + Math.exp(-1.7 * x / blur)); // close to a Gaussian's edge
+  const shape = new Float32Array(modules * CODE128_STEPS);
+  for (let k = 0; k < shape.length; k++) {
+    const t = (k + 0.5) / CODE128_STEPS;
+    for (const [from, to] of bars) shape[k] += step(t - from) - step(t - to);
+  }
+  return shape;
+}
+function code128Bars(pattern, at) {
+  const bars = [];
+  pattern.forEach((width, k) => { if (k % 2 === 0) bars.push([at, at + width]); at += width; });
+  return bars;
+}
+function code128Shapes(blur) {
+  if (!CODE128_SOFT.shapes[blur]) {
+    const before = pattern => code128Shape(code128Bars(pattern, -11), 11, blur); // what the symbol before adds
+    CODE128_SOFT.shapes[blur] = {
+      symbols: CODE128_PATTERNS.slice(0, 106).map(pattern => code128Shape(code128Bars(pattern, 0), 11, blur)),
+      before: CODE128_PATTERNS.slice(0, 106).map(before),
+      next: code128Shape([[11, 13]], 11, blur), // the symbol after starts with a bar
+      start: [103, 104, 105].map(code => code128Shape(code128Bars(CODE128_PATTERNS[code], 0).concat([[11, 13]]), 11, blur)),
+      stop: code128Shape(code128Bars([2, 3, 3, 1, 1, 1, 2], 0), 13, blur)
+    };
+  }
+  return CODE128_SOFT.shapes[blur];
+}
+/** How alike two rows of samples are, whatever the light: 1 = the same shape. */
+function code128Alike(seen, shape, n) {
+  let sx = 0, sy = 0, xx = 0, yy = 0, xy = 0;
+  for (let k = 0; k < n; k++) { const x = seen[k], y = shape[k]; sx += x; sy += y; xx += x * x; yy += y * y; xy += x * y; }
+  const vx = xx - sx * sx / n, vy = yy - sy * sy / n;
+  return vx > 0 && vy > 0 ? (xy - sx * sy / n) / Math.sqrt(vx * vy) : 0;
+}
+function code128Samples(line, n, at, unit, modules, into) {
+  for (let k = 0; k < modules * CODE128_STEPS; k++) {
+    const x = Math.max(0, Math.min(n - 1.001, at + (k + 0.5) / CODE128_STEPS * unit - 0.5));
+    const i = Math.floor(x);
+    into[k] = -(line[i] + (line[i + 1] - line[i]) * (x - i));
+  }
+  return into;
+}
+/** Read a blurred barcode along one line: { text, from, to, score } or null. */
+function code128ReadSoft(line, n, until) {
+  let min = 255, max = 0;
+  for (let x = 0; x < n; x++) { if (line[x] < min) min = line[x]; if (line[x] > max) max = line[x]; }
+  if (max - min < 24) return null;
+  const sums = new Float64Array(n + 1);
+  for (let x = 0; x < n; x++) sums[x + 1] = sums[x] + line[x];
+  const half = Math.max(6, Math.round(n / 24));
+  const runs = code128Runs(line, n, x => { const a = Math.max(0, x - half), b = Math.min(n, x + half + 1); return (sums[b] - sums[a]) / (b - a); }, Math.max(2, (max - min) * 0.05));
+  const edges = [0];
+  runs.forEach(width => edges.push(edges[edges.length - 1] + width));
+  // Where it may start and end: a bar with a light margin next to it.
+  const starts = [], ends = [];
+  for (let k = 0; k + 1 < runs.length; k += 2) if (edges[k + 1] < n * 0.4 && runs[k] > n * 0.018) starts.push(edges[k + 1]);
+  for (let k = 2; k < runs.length; k += 2) if (edges[k] > n * 0.6 && runs[k] > n * 0.018) ends.push(edges[k]);
+  if (runs.length % 2 === 0) ends.push(n);
+  const back = line.slice(0, n).reverse();
+  const seen = new Float32Array(13 * CODE128_STEPS);
+  // The start and stop symbols say where the barcode is, how many symbols it has, and which way it reads.
+  const fit = (source, at, unit, modules, side, shape) => {
+    let best = { score: 0, unit: unit };
+    for (const stretch of [1, 0.94, 1.06]) for (const shift of [0, -0.4, 0.4]) {
+      const u = unit * stretch, from = (side ? at - modules * u : at) + shift * unit;
+      const score = code128Alike(code128Samples(source, n, from, u, modules, seen), shape, modules * CODE128_STEPS);
+      if (score > best.score) best = { score: score, unit: u, at: from };
+    }
+    return best;
   };
-  const lum = i => data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
-  const rows = Math.max(1, Math.min(96, Math.floor(height / 5)));
-  for (let r = 0; r < rows; r++) {
-    const y = Math.min(height - 1, Math.round((r + 0.5) * height / rows));
-    const y0 = Math.max(0, y - 1), y1 = Math.min(height - 1, y + 1);
-    for (let x = 0; x < width; x++) {
-      let sum = 0;
-      for (let yy = y0; yy <= y1; yy++) sum += lum((yy * width + x) * 4);
-      line[x] = sum / (y1 - y0 + 1);
+  const tries = [];
+  starts.slice(0, 4).forEach(from => ends.slice(-4).forEach(to => {
+    if (Date.now() > until) return;
+    for (let symbols = 4; symbols <= 40; symbols++) {
+      const unit = (to - from) / (symbols * 11 + 13);
+      if (unit < 1.05) break;
+      if (unit > 12) continue;
+      for (const reversed of [false, true]) {
+        const source = reversed ? back : line, first = reversed ? n - to : from, last = reversed ? n - from : to;
+        const middle = code128Shapes(0.6); // a quick look first: most guesses are far off
+        if (code128Alike(code128Samples(source, n, last - 13 * unit, unit, 13, seen), middle.stop, 13 * CODE128_STEPS) < 0.25) continue;
+        code128Samples(source, n, first, unit, 11, seen);
+        if (middle.start.every(shape => code128Alike(seen, shape, 11 * CODE128_STEPS) < 0.25)) continue;
+        for (const blur of CODE128_SOFT.blurs) {
+          const shapes = code128Shapes(blur);
+          const stop = fit(source, last, unit, 13, true, shapes.stop);
+          if (stop.score < 0.88) continue;
+          for (let code = 0; code < 3; code++) {
+            const start = fit(source, first, unit, 11, false, shapes.start[code]);
+            if (start.score > 0.88) tries.push({ at: start.at, unit: start.unit, reversed: reversed, blur: blur, score: start.score + stop.score });
+          }
+        }
+      }
     }
-    const hit = code128ReadLine(line, width);
-    if (hit) note(hit.text, hit.from, hit.to, y, y);
+  }));
+  tries.sort((p, q) => q.score - p.score);
+  let best = null;
+  for (const one of tries.slice(0, 8)) {
+    if (Date.now() > until) break;
+    const hit = code128FollowSoft(one.reversed ? back : line, n, one);
+    if (!hit || best && hit.score <= best.score) continue;
+    best = { text: hit.text, score: hit.score, from: one.reversed ? n - hit.to : hit.from, to: one.reversed ? n - hit.from : hit.to };
   }
-  const columns = Math.max(1, Math.min(48, Math.floor(width / 10)));
-  for (let c = 0; c < columns; c++) {
-    const x = Math.min(width - 1, Math.round((c + 0.5) * width / columns));
-    const x0 = Math.max(0, x - 1), x1 = Math.min(width - 1, x + 1);
-    for (let y = 0; y < height; y++) {
-      let sum = 0;
-      for (let xx = x0; xx <= x1; xx++) sum += lum((y * width + xx) * 4);
-      line[y] = sum / (x1 - x0 + 1);
+  return best;
+}
+const CODE128_LEAST = { alike: 0.9, mean: 0.95, lead: 0.004 };
+function code128FollowSoft(line, n, one) {
+  const shapes = code128Shapes(one.blur);
+  const size = 11 * CODE128_STEPS;
+  const seen = new Float32Array(13 * CODE128_STEPS), shape = new Float32Array(size), long = new Float32Array(13 * CODE128_STEPS);
+  const codes = [];
+  let at = one.at, unit = one.unit, total = 0;
+  let stopped = false;
+  for (let k = 0; k < 45 && at + 11 * unit < n + 4; k++) {
+    let best = { score: 0 }, second = 0, stop = 0;
+    const from = k ? 0 : 103, to = k ? 102 : 105;
+    const before = k ? shapes.before[codes[k - 1]] : null;
+    const scores = new Float32Array(106);
+    for (const shift of [0, -0.25, 0.25, -0.5, 0.5]) {
+      code128Samples(line, n, at + shift * unit, unit, 11, seen);
+      for (let code = from; code <= to; code++) {
+        const own = shapes.symbols[code];
+        for (let j = 0; j < size; j++) shape[j] = own[j] + shapes.next[j] + (before ? before[j] : 0);
+        const score = code128Alike(seen, shape, size) - Math.abs(shift) * 0.01;
+        if (score > scores[code]) scores[code] = score;
+        if (score > best.score) best = { score: score, code: code, shift: shift };
+      }
+      if (k > 2) {
+        for (let j = 0; j < size + 2 * CODE128_STEPS; j++) long[j] = shapes.stop[j] + (j < size ? before[j] : 0);
+        stop = Math.max(stop, code128Alike(code128Samples(line, n, at + shift * unit, unit, 13, seen), long, 13 * CODE128_STEPS));
+      }
     }
-    const hit = code128ReadLine(line, height);
-    if (hit) note(hit.text, x, x, hit.from, hit.to);
+    if (stop > 0.9 && stop > best.score) { stopped = true; break; }
+    for (let code = from; code <= to; code++) if (code !== best.code && scores[code] > second) second = scores[code];
+    if (best.score < CODE128_LEAST.alike || best.score - second < CODE128_LEAST.lead) return null;
+    codes.push(best.code);
+    total += best.score;
+    at += (11 + best.shift * 0.6) * unit; // follow the bars: a label at an angle or bent is wider at one end
+    unit *= 1 + best.shift * 0.02;
   }
-  return Array.from(found.entries()).map(([text, box]) => ({
-    rawValue: text, format: 'code_128',
-    boundingBox: { x: box.x0, y: box.y0, width: Math.max(1, box.x1 - box.x0), height: Math.max(1, box.y1 - box.y0) }
-  })).sort((a, b) => b.boundingBox.width * b.boundingBox.height - a.boundingBox.width * a.boundingBox.height);
+  if (!stopped || total / codes.length < CODE128_LEAST.mean) return null;
+  const mean = total / codes.length;
+  const check = codes.pop();
+  let sum = codes[0];
+  for (let k = 1; k < codes.length; k++) sum += codes[k] * k;
+  if (codes.length < 2 || sum % 103 !== check) return null;
+  const text = code128Text(codes);
+  return text ? { text: text, score: mean, from: one.at, to: at + 13 * unit } : null;
+}
+/* A label on a soft parcel is seldom straight in the picture. PPMS first looks for places with many edges that all run
+   the same way, then reads across the bars there, turning and bending with them. */
+const CODE128_FAINT = 0.35; // a square with fewer edges than this, next to the barcode's own, isn't part of it
+const CODE128_WEAK = 120;   // fewer edges than this anywhere: nothing printed
+/** Places that look like a barcode: many edges, all in one direction. [{ x, y, length, height, … }], strongest first. */
+function code128Areas(gray, width, height, size) {
+  const cols = Math.floor(width / size), rows = Math.floor(height / size);
+  const count = cols * rows;
+  const raw = [new Float32Array(count), new Float32Array(count), new Float32Array(count)];
+  for (let y = 1; y < Math.min(height - 1, rows * size); y += 2) {
+    const row = Math.floor(y / size) * cols;
+    for (let x = 1 + (y >> 1 & 1), end = Math.min(width - 1, cols * size); x < end; x += 2) {
+      const i = y * width + x;
+      const gx = gray[i + 1] - gray[i - 1], gy = gray[i + width] - gray[i - width];
+      const k = row + Math.floor(x / size);
+      raw[0][k] += gx * gx - gy * gy;
+      raw[1][k] += 2 * gx * gy;
+      raw[2][k] += gx * gx + gy * gy;
+    }
+  }
+  const [a, b, e] = raw.map(from => { // with the squares around: a wide bar can fill a whole square
+    const to = new Float32Array(count);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      let sum = 0;
+      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+        if (r + dr >= 0 && r + dr < rows && c + dc >= 0 && c + dc < cols) sum += from[(r + dr) * cols + c + dc] * (dr || dc ? 1 : 2);
+      }
+      to[r * cols + c] = sum;
+    }
+    return to;
+  });
+  const strong = Float32Array.from(e).sort()[Math.floor(count * 0.98)];
+  const least = Math.max(size * size / 4 * 10 * CODE128_WEAK, strong * 0.06);
+  const area = new Int16Array(count); // 0: not bars, -1: bars, else the number of its area
+  for (let k = 0; k < count; k++) if (e[k] > least && Math.hypot(a[k], b[k]) > e[k] * 0.6) area[k] = -1;
+  /** The middle, direction and size of these squares together. */
+  const measure = cells => {
+    let sa = 0, sb = 0, sx = 0, sy = 0, power = 0;
+    cells.forEach(k => { sa += a[k]; sb += b[k]; power += e[k]; sx += e[k] * (k % cols + 0.5) * size; sy += e[k] * (Math.floor(k / cols) + 0.5) * size; });
+    const angle = Math.atan2(sb, sa) / 2, cos = Math.cos(angle), sin = Math.sin(angle), x = sx / power, y = sy / power;
+    const along = k => ((k % cols + 0.5) * size - x) * cos + ((Math.floor(k / cols) + 0.5) * size - y) * sin;
+    const across = k => ((Math.floor(k / cols) + 0.5) * size - y) * cos - ((k % cols + 0.5) * size - x) * sin;
+    const box = { x: x, y: y, cos: cos, sin: sin, power: power, across: across, u0: 1e9, u1: -1e9, v0: 1e9, v1: -1e9 };
+    cells.forEach(k => {
+      box.u0 = Math.min(box.u0, along(k)); box.u1 = Math.max(box.u1, along(k));
+      box.v0 = Math.min(box.v0, across(k)); box.v1 = Math.max(box.v1, across(k));
+    });
+    return box;
+  };
+  const areas = [];
+  for (let first = 0; first < count; first++) {
+    if (area[first] !== -1) continue;
+    const cells = [first];
+    area[first] = areas.length + 1;
+    for (let q = 0; q < cells.length; q++) {
+      const k = cells[q], r = Math.floor(k / cols), c = k % cols;
+      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+        const j = k + dr * cols + dc;
+        if (r + dr < 0 || r + dr >= rows || c + dc < 0 || c + dc >= cols || area[j] !== -1) continue;
+        if (a[k] * a[j] + b[k] * b[j] < Math.hypot(a[k], b[k]) * Math.hypot(a[j], b[j]) * 0.85) continue; // turns too sharply
+        area[j] = area[first];
+        cells.push(j);
+      }
+    }
+    // Label edges and small print next to the bars are fainter, or cover only part of their length: leave them out.
+    const usual = Float32Array.from(cells, k => e[k]).sort()[Math.floor(cells.length * 0.8)];
+    let bars = cells.filter(k => e[k] >= usual * CODE128_FAINT);
+    let box = null;
+    for (let pass = 0; pass < 3 && bars.length >= 8; pass++) {
+      if (pass) {
+        const rowsOf = new Map();
+        const key = k => Math.round(box.across(k) / size);
+        bars.forEach(k => rowsOf.set(key(k), (rowsOf.get(key(k)) || 0) + 1));
+        const full = Math.max(...rowsOf.values());
+        bars = bars.filter(k => rowsOf.get(key(k)) >= full * 0.5);
+      }
+      box = measure(bars);
+    }
+    cells.forEach(k => { area[k] = 0; });
+    if (bars.length < 8 || box.u1 - box.u0 < size * 4) { areas.push(null); continue; }
+    bars.forEach(k => { area[k] = areas.length + 1; });
+    areas.push(Object.assign(box, { id: areas.length + 1 }));
+  }
+  /** Which way the bars are crossed at a point of this area: a unit vector, or null outside it. */
+  const direction = (id, x, y) => {
+    const cx = x / size - 0.5, cy = y / size - 0.5, c0 = Math.floor(cx), r0 = Math.floor(cy);
+    let sa = 0, sb = 0;
+    for (let r = r0; r <= r0 + 1; r++) for (let c = c0; c <= c0 + 1; c++) {
+      if (r < 0 || r >= rows || c < 0 || c >= cols || area[r * cols + c] !== id) continue;
+      const weight = (1 - Math.abs(cx - c)) * (1 - Math.abs(cy - r));
+      sa += a[r * cols + c] * weight;
+      sb += b[r * cols + c] * weight;
+    }
+    if (!sa && !sb) return null;
+    const angle = Math.atan2(sb, sa) / 2;
+    return [Math.cos(angle), Math.sin(angle)];
+  };
+  return areas.filter(Boolean).sort((p, q) => q.power - p.power).slice(0, 8).map(one => Object.assign(one, { size: size, direction: direction }));
+}
+
+/** The way across an area, bar by bar, bending with the label: points { x, y, dx, dy } one pixel apart. */
+function code128Path(area) {
+  const half = sign => {
+    const points = [];
+    let x = area.x, y = area.y, dx = area.cos * sign, dy = area.sin * sign;
+    const length = (sign > 0 ? area.u1 : -area.u0) + area.size * 1.5 + (area.u1 - area.u0) * 0.08;
+    for (let k = 0; k < length; k++) {
+      points.push({ x: x, y: y, dx: dx * sign, dy: dy * sign });
+      if (k % 4 === 0) {
+        const to = area.direction(area.id, x, y);
+        if (to) {
+          const same = to[0] * dx + to[1] * dy;
+          if (Math.abs(same) > 0.9) {
+            const f = same < 0 ? -0.2 : 0.2;
+            dx = dx * 0.8 + to[0] * f; dy = dy * 0.8 + to[1] * f;
+            const n = Math.hypot(dx, dy); dx /= n; dy /= n;
+          }
+        }
+      }
+      x += dx; y += dy;
+    }
+    return points;
+  };
+  return half(-1).reverse().concat(half(1).slice(1));
+}
+
+/** Brightness along a path moved v pixels sideways, averaged over `reach` lines on each side. */
+function code128PathLine(gray, width, height, path, v, reach, line) {
+  for (let k = 0; k < path.length; k++) {
+    const p = path[k];
+    let sum = 0, used = 0;
+    for (let s = -reach; s <= reach; s++) {
+      const x = p.x - p.dy * (v + s), y = p.y + p.dx * (v + s);
+      const x0 = Math.floor(x), y0 = Math.floor(y);
+      if (x0 < 0 || y0 < 0 || x0 >= width - 1 || y0 >= height - 1) continue;
+      const fx = x - x0, fy = y - y0, i = y0 * width + x0;
+      sum += (gray[i] * (1 - fx) + gray[i + 1] * fx) * (1 - fy) + (gray[i + width] * (1 - fx) + gray[i + width + 1] * fx) * fy;
+      used++;
+    }
+    line[k] = used ? sum / used : k ? line[k - 1] : 255;
+  }
+}
+/** Read the barcode in one area: { text, corners } or null. The same text has to be read along two lines. */
+function code128ReadArea(gray, width, height, area, soft, until) {
+  const path = area.path || (area.path = code128Path(area));
+  const n = path.length;
+  if (n < 60) return null;
+  const tall = area.v1 - area.v0 + area.size;
+  const line = new Float32Array(n);
+  const seen = new Map();
+  const offsets = soft ? [0, 0.14, -0.14, 0.28, -0.28, 0.07, -0.07, 0.21, -0.21]
+    : [0, 0.12, -0.12, 0.24, -0.24, 0.34, -0.34, 0.06, -0.06, 0.18, -0.18, 0.29, -0.29, 0.42, -0.42];
+  const reach = Math.max(1, soft ? Math.min(8, Math.round(tall / 16)) : Math.min(4, Math.round(tall / 40)));
+  for (const offset of offsets) {
+    if (Date.now() > until) return null;
+    code128PathLine(gray, width, height, path, (area.v0 + area.v1) / 2 + offset * tall, reach, line);
+    const hit = soft ? code128ReadSoft(line, n, until) : code128ReadLine(line, n);
+    if (!hit) continue;
+    const one = seen.get(hit.text) || { times: 0, from: hit.from, to: hit.to };
+    one.times++;
+    seen.set(hit.text, one);
+    if (one.times < 2) continue;
+    const point = at => path[Math.max(0, Math.min(n - 1, Math.round(at)))];
+    const corner = (p, side) => ({ x: p.x - p.dy * side, y: p.y + p.dx * side });
+    const from = point(one.from), to = point(one.to);
+    const top = area.v0 - area.size / 2, bottom = area.v1 + area.size / 2;
+    return { text: hit.text, corners: [corner(from, top), corner(to, top), corner(to, bottom), corner(from, bottom)] };
+  }
+  return null;
+}
+/** Every Code 128 barcode in RGBA pixels, as BarcodeDetector would report them, largest first.
+ *  It stops looking after `limit` milliseconds. */
+function code128Scan(data, width, height, limit) {
+  const gray = new Uint8Array(width * height);
+  for (let i = 0, p = 0; i < gray.length; i++, p += 4) gray[i] = (data[p] * 77 + data[p + 1] * 150 + data[p + 2] * 29) >> 8;
+  const found = new Map();
+  const size = Math.max(10, Math.round(Math.max(width, height) / 100)); // the picture is looked at in squares this wide
+  const until = Date.now() + (limit || 3000);
+  const read = (areas, soft) => areas.forEach(area => {
+    const hit = code128ReadArea(gray, width, height, area, soft, until);
+    if (hit && !found.has(hit.text)) found.set(hit.text, hit);
+  });
+  const near = code128Areas(gray, width, height, size);
+  read(near);
+  if (!found.size) { // blurred or large bars: look at the picture at half its size
+    const w = width >> 1, h = height >> 1;
+    const small = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++) for (let x = 0, i = 2 * y * width; x < w; x++, i += 2) small[y * w + x] = (gray[i] + gray[i + 1] + gray[i + width] + gray[i + width + 1]) >> 2;
+    const wide = code128Areas(small, w, h, size).map(code128Larger);
+    read(wide);
+    if (!found.size) read(wide.slice(0, 4), true);
+    if (!found.size) read(near.slice(0, 4), true);
+  }
+  const results = Array.from(found.values()).map(hit => {
+    const xs = hit.corners.map(p => p.x), ys = hit.corners.map(p => p.y);
+    const x = Math.min(...xs), y = Math.min(...ys);
+    return { rawValue: hit.text, format: 'code_128', cornerPoints: hit.corners, boundingBox: { x: x, y: y, width: Math.max(1, Math.max(...xs) - x), height: Math.max(1, Math.max(...ys) - y) } };
+  }).sort((a, b) => b.boundingBox.width * b.boundingBox.height - a.boundingBox.width * a.boundingBox.height);
+  results.bars = near.some(area => area.u1 - area.u0 > 100 && area.v1 - area.v0 > size); // something here looks like a barcode
+  return results;
+}
+/** An area found in a picture of half the size. */
+function code128Larger(area) {
+  const twice = Object.assign({}, area, { size: area.size * 2, direction: (id, x, y) => area.direction(id, x / 2, y / 2) });
+  ['x', 'y', 'u0', 'u1', 'v0', 'v1'].forEach(key => { twice[key] = area[key] * 2; });
+  return twice;
 }
 /* END PPMS_CODE128 */
 
@@ -3507,7 +3881,7 @@ function builtinBarcodeReader() {
   const work = document.createElement('canvas');
   return {
     builtin: true,
-    async detect(source) {
+    async detect(source, options) {
       let canvas = source;
       if (!(source instanceof HTMLCanvasElement)) {
         const w = source.videoWidth || source.naturalWidth || source.width, h = source.videoHeight || source.naturalHeight || source.height;
@@ -3519,7 +3893,11 @@ function builtinBarcodeReader() {
         canvas = work;
       }
       const pixels = canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, canvas.width, canvas.height);
-      return code128Scan(pixels.data, pixels.width, pixels.height);
+      const found = code128Scan(pixels.data, pixels.width, pixels.height, options && options.limit);
+      // Counts up while a barcode is in view but unread. Down by one, not to 0, when a picture misses it: the
+      // whole picture and its middle take turns, and a far barcode may show in only one of them.
+      PPMS_SCAN_STATS.bars = found.length ? 0 : found.bars ? Math.min(12, PPMS_SCAN_STATS.bars + 1) : Math.max(0, PPMS_SCAN_STATS.bars - 1);
+      return found;
     }
   };
 }
@@ -3600,6 +3978,43 @@ async function openRearCamera(video) {
       (caps.zoom ? ` · zoom ${caps.zoom.min}–${caps.zoom.max}` : '') + (caps.torch ? ' · light' : '');
   } catch (err) { PPMS_SCAN_STATS.camera = 'settings unknown: ' + (err && err.name || err); }
   return { stream: stream, track: track };
+}
+
+/** What zooms this camera to 2×, or 0 where it can't. Some phones count in hundredths (100 = 1×). */
+function cameraZoom(track, times) {
+  try {
+    const zoom = track && track.getCapabilities ? track.getCapabilities().zoom : null;
+    if (!zoom) return 0;
+    const unit = zoom.min >= 50 ? 100 : 1;
+    return zoom.max >= 2 * unit ? (times || 2) * unit : 0;
+  } catch (ignored) { return 0; }
+}
+/** Show or hide a 2× button for this camera, switched off. */
+function resetZoomButton(id, track) {
+  const button = document.getElementById(id);
+  if (!button) return;
+  button.classList.toggle('hidden', !cameraZoom(track));
+  button.setAttribute('aria-pressed', 'false');
+}
+/** 2× lets the packer hold the phone farther away, where its camera can focus, with the bars still large. */
+function setCameraZoom(id, track, on) {
+  const button = document.getElementById(id);
+  const value = cameraZoom(track, on ? 2 : 1);
+  if (!button || !value || (button.getAttribute('aria-pressed') === 'true') === on) return;
+  button.setAttribute('aria-pressed', on ? 'true' : 'false');
+  track.applyConstraints({ advanced: [{ zoom: value }] }).catch(() => { button.setAttribute('aria-pressed', on ? 'false' : 'true'); });
+}
+function toggleCameraZoom(id) {
+  const on = document.getElementById(id).getAttribute('aria-pressed') !== 'true';
+  if (id === 'fcZoom') FAST.zoom = on; // used again for the next order's label
+  setCameraZoom(id, id === 'fcZoom' ? FAST.track : FORM_SCAN.track, on);
+}
+/** Help for a barcode that is in view but can't be read; '' otherwise. */
+function unreadBarcodeTip(zoomId) {
+  if (PPMS_SCAN_STATS.bars < 6) return '';
+  const button = document.getElementById(zoomId);
+  const zoom = button && !button.classList.contains('hidden') && button.getAttribute('aria-pressed') !== 'true';
+  return 'PPMS sees a barcode but can’t read it yet. Hold the label flat and the phone still, about a hand’s length away' + (zoom ? ', or tap 2× and move back a little.' : '.');
 }
 
 function stopCameraStream(stream, video) {
@@ -3698,7 +4113,8 @@ async function detectLiveFrame(detector, video, platform) {
   PPMS_SCAN_STATS.tries++;
   try {
     canvas.getContext('2d', { willReadFrequently: true }).drawImage(video, Math.round((w - cw) / 2), Math.round((h - ch) / 2), cw, ch, 0, 0, cw, ch);
-    const results = await detector.detect(canvas);
+    // PPMS's own reader takes longer: on phones that have a reader, every second try.
+    const results = await detector.detect(canvas, { limit: 400, quick: PPMS_SCAN_TICK % 2 === 1 });
     const codes = codesFromResults(results);
     if (codes.length && (orderIsPrinted(platform) || platform === PPMS_ANY_PLATFORM)) {
       const order = readPrintedOrder(canvas, results);
@@ -3742,7 +4158,7 @@ if (PPMS_SCAN_CHECK) {
       'Scanner check · ' + (window.PPMS_HOSTED ? 'build ' + window.PPMS_HOSTED.build : 'Google page'),
       'Reader: ' + (st.reader || '…'),
       'Camera: ' + (st.camera || '…') + ' · frames ' + (st.video || '…'),
-      `Tries ${st.tries} · reads ${st.reads} · last try ${st.lastMs} ms · errors ${st.errors}${st.lastError ? ' (' + st.lastError + ')' : ''}`,
+      `Tries ${st.tries} · reads ${st.reads} · barcodes seen but not read ${st.bars} · last try ${st.lastMs} ms · errors ${st.errors}${st.lastError ? ' (' + st.lastError + ')' : ''}`,
       'Waiting for: ' + (st.waiting || '—'),
       'Last read: ' + (st.lastCodes || '—')
     ].join('\n');
@@ -3753,7 +4169,7 @@ if (PPMS_SCAN_CHECK) {
  * On the hosted page it opens a live scanner: point the camera at the label, it beeps. Inside Google's
  * page, or when the camera can't start, it opens the camera app and reads the barcode from the photo. */
 let PPMS_FORM_CODE_CHOICES = [];
-const FORM_SCAN = { stream: null, timer: null, picker: null, audio: null, useCameraApp: false, forReturn: false };
+const FORM_SCAN = { stream: null, track: null, timer: null, picker: null, audio: null, useCameraApp: false, forReturn: false };
 function scanPlatform() { return FORM_SCAN.forReturn ? PPMS_ANY_PLATFORM : document.getElementById('platform').value; }
 function updateCameraScannerAvailability() {
   getBarcodeDetector().then(detector => {
@@ -3801,6 +4217,10 @@ async function startLiveFormScan() {
   }
   if (modal.classList.contains('hidden')) { stopCameraStream(camera.stream, video); return; } // closed while starting
   FORM_SCAN.stream = camera.stream;
+  FORM_SCAN.track = camera.track;
+  resetZoomButton('barcodeZoom', camera.track);
+  PPMS_SCAN_STATS.bars = 0;
+  const firstMessage = document.getElementById('barcodeScanMessage').textContent;
   FORM_SCAN.picker = makeLivePicker(scanPlatform());
   const detector = await getBarcodeDetector();
   const stream = camera.stream;
@@ -3814,6 +4234,7 @@ async function startLiveFormScan() {
         if (pick.tracking) document.getElementById('trackingNumber').value = pick.tracking;
         document.getElementById('barcodeScanMessage').textContent = 'The barcode is read, but not the order number printed above it. Hold the label flat and closer, or close this and type the number.';
       } else if (pick) { onLiveFormPick(pick); return; }
+      else if (!codes.length && !document.getElementById('trackingNumber').value) document.getElementById('barcodeScanMessage').textContent = unreadBarcodeTip('barcodeZoom') || firstMessage;
     }
     FORM_SCAN.timer = setTimeout(loop, 150);
   };
@@ -3846,6 +4267,7 @@ function stopLiveFormCamera() {
   FORM_SCAN.timer = null;
   stopCameraStream(FORM_SCAN.stream, document.getElementById('barcodeScanVideo'));
   FORM_SCAN.stream = null;
+  FORM_SCAN.track = null;
   FORM_SCAN.picker = null;
   const live = document.getElementById('barcodeLive');
   if (live) live.classList.add('hidden');
@@ -4530,6 +4952,9 @@ async function startFastCameraNow() {
   const torchButton = document.getElementById('fcTorch');
   torchButton.classList.toggle('hidden', !torch);
   torchButton.setAttribute('aria-pressed', 'false');
+  resetZoomButton('fcZoom', camera.track);
+  if (FAST.zoom && !FAST.orderId) setCameraZoom('fcZoom', camera.track, true);
+  PPMS_SCAN_STATS.bars = 0;
   renderFast();
   return true;
 }
@@ -4541,6 +4966,7 @@ function stopFastCamera() {
   FAST.track = null;
   FAST.imageCapture = null;
   FAST.torch = false;
+  resetZoomButton('fcZoom', null);
   const torchButton = document.getElementById('fcTorch');
   if (torchButton) { torchButton.classList.add('hidden'); torchButton.setAttribute('aria-pressed', 'false'); }
 }
@@ -4574,6 +5000,8 @@ function onFastLiveCodes(codes) {
   // The label just saved (or just rejected) is often still in front of the camera: skip it for a moment.
   codes = codes.filter(code => !(now < FAST.ignoreUntil && normalizeOrderIdClient(code.value) === FAST.ignoreKey));
   const pick = FAST.picker(codes);
+  const tip = codes.length ? '' : unreadBarcodeTip('fcZoom');
+  if (tip ? !FAST.note : FAST.note && FAST.note.tip && !PPMS_SCAN_STATS.bars) { FAST.note = tip ? { tone: 'info', text: tip, tip: true } : null; renderFast(); }
   if (!pick) return;
   if (!pick.code && !pick.choices) { noteFastTracking(pick.tracking); return; } // keep aiming: the order number is still to be read
   FAST.picker = null; // the next aim starts afresh
@@ -4856,6 +5284,7 @@ function acceptFastOrder(value, source, code) {
   FAST.note = null;
   FAST.lastSaved = null;
   hideFastTyping();
+  setCameraZoom('fcZoom', FAST.track, false); // the photo of the parcel needs the whole view
   fastBeep(1046, 90);
   if (navigator.vibrate) navigator.vibrate(25);
   FAST.state = FAST.photos.length ? 'review' : 'photo';
@@ -5236,6 +5665,7 @@ function resetFastOrder() {
   FAST.lastWasVideo = false;
   FAST.photos = [];
   FAST.orderId = '';
+  if (FAST.zoom) setCameraZoom('fcZoom', FAST.track, true);
   FAST.orderCode = null;
   FAST.tracking = '';
   FAST.readText = null;
@@ -6212,7 +6642,10 @@ function repositoryCardHtml(p) {
 function renderSearchMatchNote(data, query) {
   const note = document.getElementById('searchMatchNote');
   if (!note) return;
-  if (data.match === 'exact' && repositoryMatchMode !== 'exact') {
+  if (data.status === 'CHECK') {
+    note.textContent = data.total ? 'Shopee packages whose Order ID isn’t a Shopee order number, usually the tracking number. Open one and tap Correct.' : 'No Shopee packages with an unusual Order ID.';
+    note.classList.remove('hidden');
+  } else if (data.match === 'exact' && repositoryMatchMode !== 'exact') {
     const text = document.createElement('span');
     const byTracking = data.items.length && data.items.every(p => p.trackingNumber && normalizeOrderIdClient(p.trackingNumber) === normalizeOrderIdClient(query) && normalizeOrderIdClient(p.orderId) !== normalizeOrderIdClient(query));
     text.textContent = byTracking ? `Found by tracking number "${query}".` : `Showing the exact match for Order ID "${query}".`;
@@ -6307,7 +6740,7 @@ function renderPackageDetails(pkg) {
     document.getElementById('packageDetailContent').innerHTML = '<div class="panel">Package details could not be loaded. Please go back and try again.</div>';
     return;
   }
-  activePackageRecord = { orderId: pkg.orderId, platform: pkg.platform };
+  activePackageRecord = { packageId: pkg.packageId, orderId: pkg.orderId, platform: pkg.platform, trackingNumber: pkg.trackingNumber || '', photos: (pkg.media || []).filter(m => m.mediaType === 'PHOTO') };
   clearProofDownload();
   renderDetailHeading(pkg);
   const media = pkg.media || [];
@@ -6356,7 +6789,7 @@ function renderPackageDetails(pkg) {
       <div class="panel"><div class="panel-head"><div><h3>Photos and video</h3><p>${mediaCountText(pkg)}</p></div></div><div class="media-gallery">${gallery}</div></div>
       ${returnPanels}
       <div class="panel"><div class="panel-head"><div><h3>Package information</h3></div></div>
-        <div class="detail-info"><div class="detail-packer"><span class="person-avatar" aria-hidden="true">${escapeHtml(packer.charAt(0).toUpperCase())}</span><span><small>Packed by</small><strong>${escapeHtml(packer)}</strong>${pkg.createdBy && packer !== pkg.createdBy ? `<span class="detail-email">${escapeHtml(pkg.createdBy)}</span>` : ''}</span></div><div class="detail-order"><span><small>Order ID</small><strong>${escapeHtml(pkg.orderId)}</strong></span><button type="button" class="btn btn-light btn-sm" onclick="copyText(activePackageRecord.orderId, 'Order ID copied.')">Copy</button></div>${pkg.trackingNumber ? `<div class="detail-order"><span><small>Tracking number</small><strong>${escapeHtml(pkg.trackingNumber)}</strong></span><button type="button" class="btn btn-light btn-sm" onclick="copyText(activePackageRecord.trackingNumber, 'Tracking number copied.')">Copy</button></div>` : ''}<div><small>Platform</small><strong><i class="platform-dot ${platformBrandClass(pkg.platform)}" aria-hidden="true"></i>${escapeHtml(pkg.platform)}</strong></div><div><small>Packed on</small><strong>${escapeHtml(formatShortDateTime(pkg.createdAt))}</strong></div><div><small>Package ID</small><strong>${escapeHtml(pkg.packageId)}</strong></div><div><small>Drive folder</small><strong>${escapeHtml(pkg.storageYear + '/' + pkg.storageDate)}</strong></div></div>
+        <div class="detail-info"><div class="detail-packer"><span class="person-avatar" aria-hidden="true">${escapeHtml(packer.charAt(0).toUpperCase())}</span><span><small>Packed by</small><strong>${escapeHtml(packer)}</strong>${pkg.createdBy && packer !== pkg.createdBy ? `<span class="detail-email">${escapeHtml(pkg.createdBy)}</span>` : ''}</span></div><div class="detail-order"><span><small>Order ID</small><strong>${escapeHtml(pkg.orderId)}</strong>${orderIdNoteHtml(pkg, canManage)}</span><span class="detail-order-actions">${canManage && !isArchived ? '<button type="button" class="btn btn-light btn-sm" onclick="openOrderFix()">Correct</button>' : ''}<button type="button" class="btn btn-light btn-sm" onclick="copyText(activePackageRecord.orderId, 'Order ID copied.')">Copy</button></span></div>${pkg.trackingNumber ? `<div class="detail-order"><span><small>Tracking number</small><strong>${escapeHtml(pkg.trackingNumber)}</strong></span><button type="button" class="btn btn-light btn-sm" onclick="copyText(activePackageRecord.trackingNumber, 'Tracking number copied.')">Copy</button></div>` : ''}<div><small>Platform</small><strong><i class="platform-dot ${platformBrandClass(pkg.platform)}" aria-hidden="true"></i>${escapeHtml(pkg.platform)}</strong></div><div><small>Packed on</small><strong>${escapeHtml(formatShortDateTime(pkg.createdAt))}</strong></div><div><small>Package ID</small><strong>${escapeHtml(pkg.packageId)}</strong></div><div><small>Drive folder</small><strong>${escapeHtml(pkg.storageYear + '/' + pkg.storageDate)}</strong></div></div>
       </div>
     </div>
     <div>
@@ -6670,7 +7103,7 @@ function closePhotoViewer() {
   if (back && document.contains(back) && back.focus) back.focus({ preventScroll: true });
 }
 
-document.addEventListener('keydown', event => { if (event.key === 'Escape') { closePhotoViewer(); closeSidebar(); } });
+document.addEventListener('keydown', event => { if (event.key !== 'Escape') return; if (document.getElementById('photoViewer').classList.contains('hidden')) closeOrderFix(); closePhotoViewer(); closeSidebar(); });
 
 function setPackageImageStatus(media, text) {
   const status = document.getElementById('private-image-status-' + media.mediaId);
@@ -6814,6 +7247,140 @@ function restoreCurrentPackage(packageId) {
   }, error => {
     if (button) { button.disabled = false; button.textContent = 'Restore package'; }
     showToastError(error);
+  });
+}
+
+/* ---------- Correct a wrong Order ID (Administrators and Warehouse Supervisors) ---------- */
+const ORDER_FIX = { packageId: '', reading: 0, choices: [], asked: '', saving: false };
+
+/** Under the Order ID on the package page: that it was corrected, or that it looks wrong. */
+function orderIdNoteHtml(pkg, canManage) {
+  if (orderIsPrinted(pkg.platform) && !isPrintedOrderForm(pkg.orderId)) {
+    return `<span class="detail-note is-warning">This doesn’t look like a ${escapeHtml(pkg.platform)} order number. It may be the tracking number.${canManage ? '' : ' Ask a supervisor to correct it.'}</span>`;
+  }
+  return pkg.savedOrderId ? `<span class="detail-note">First saved as ${escapeHtml(pkg.savedOrderId)}, which the stamp on the photos shows.</span>` : '';
+}
+
+function openOrderFix() {
+  const pkg = activePackageRecord;
+  if (!pkg || !pkg.packageId || !canManageArchive()) return;
+  Object.assign(ORDER_FIX, { packageId: pkg.packageId, reading: ORDER_FIX.reading + 1, choices: [], asked: '', saving: false });
+  document.getElementById('orderFixNow').textContent = `Now: ${pkg.orderId} · ${pkg.platform}`;
+  const input = document.getElementById('orderFixInput');
+  input.value = '';
+  input.placeholder = orderIsPrinted(pkg.platform) ? 'Printed above the barcode' : 'Order ID or order number';
+  const photo = pkg.photos[0];
+  const known = photo && PPMS_PHOTO_VIEW[photo.mediaId];
+  const picture = document.getElementById('orderFixPhoto');
+  picture.classList.toggle('hidden', !known);
+  if (known) document.getElementById('orderFixImage').src = known.url;
+  document.getElementById('orderFixRead').classList.toggle('hidden', !pkg.photos.length);
+  setOrderFixReading(false);
+  setOrderFixNote('');
+  setOrderFixSaving(false);
+  document.getElementById('orderFixModal').classList.remove('hidden');
+  document.getElementById('orderFixClose').focus({ preventScroll: true }); // not the box: the phone's keyboard would cover the photo
+}
+function closeOrderFix() {
+  if (ORDER_FIX.saving) return;
+  ORDER_FIX.reading++; // a photo still being read is ignored
+  document.getElementById('orderFixModal').classList.add('hidden');
+  document.getElementById('orderFixImage').removeAttribute('src');
+}
+/** The note above the box: plain text, a warning, or (html) the number read from the photo. */
+function setOrderFixNote(text, tone, html) {
+  const note = document.getElementById('orderFixNote');
+  note.className = 'order-read-note' + (text || html ? '' : ' hidden') + (tone ? ' is-' + tone : '');
+  if (html) note.innerHTML = html; else note.textContent = text || '';
+}
+function setOrderFixReading(on) {
+  const button = document.getElementById('orderFixRead');
+  button.disabled = on;
+  button.textContent = on ? 'Reading the photo…' : 'Read it from the photo';
+}
+function setOrderFixSaving(on) {
+  ORDER_FIX.saving = on;
+  const button = document.getElementById('orderFixSave');
+  button.disabled = on;
+  button.textContent = on ? 'Saving…' : 'Save Order ID';
+}
+/** Look for the order number in the package's own photos, one after the other. */
+async function readOrderFixPhotos() {
+  const pkg = activePackageRecord;
+  const turn = ++ORDER_FIX.reading;
+  const still = () => turn === ORDER_FIX.reading && !document.getElementById('orderFixModal').classList.contains('hidden');
+  let pick = null;
+  let same = false;
+  setOrderFixReading(true);
+  setOrderFixNote('');
+  try {
+    for (const media of pkg.photos) {
+      const photo = await decodePhotoFile(await fetchPrivateMediaBlob(media.mediaId));
+      let codes = null;
+      try {
+        const small = photoToCanvas(photo, 1600);
+        codes = await detectBarcodes([small, small.width < photo.width ? photo.image : null], pkg.platform);
+      } finally { photo.close(); }
+      if (!still()) return;
+      const found = (codes || []).filter(code => normalizeOrderIdClient(code.value) !== normalizeOrderIdClient(pkg.orderId));
+      if (codes && codes.length > found.length) same = true;
+      if (!found.length) continue;
+      const one = pickOrderCode(found, pkg.platform);
+      if (one.code || one.choices) { pick = one; break; }
+    }
+  } catch (error) {
+    if (!still()) return;
+    setOrderFixReading(false);
+    if (handleAuthFailure(error)) { closeOrderFix(); return; }
+    setOrderFixNote((error && error.message) || 'The photo could not be opened. Try again, or type the number.', 'warning');
+    return;
+  }
+  setOrderFixReading(false);
+  if (pick && pick.code) { useOrderFixCode(pick.code); return; }
+  if (pick) {
+    ORDER_FIX.choices = pick.choices;
+    setOrderFixNote('', '', `<span>Tap the Order ID:</span><div class="barcode-choices">${codeChoiceButtons(pick.choices, 'chooseOrderFixCode')}</div>`);
+    return;
+  }
+  setOrderFixNote(same && !orderIsPrinted(pkg.platform) ? 'The barcode in the photo is the Order ID PPMS already has. Tap the photo to look at the label, then type the number.'
+    : 'The order number could not be read from the photo. Tap the photo to look at the label, then type the number.', 'warning');
+}
+function chooseOrderFixCode(index) { if (ORDER_FIX.choices[index]) useOrderFixCode(ORDER_FIX.choices[index]); }
+function useOrderFixCode(code) {
+  document.getElementById('orderFixInput').value = code.value;
+  ORDER_FIX.asked = '';
+  const picture = code.picture ? `<img src="${escapeAttr(code.picture)}" alt="The order number on the label">` : '';
+  setOrderFixNote('', '', `<div class="order-read">${picture}<strong class="read-number">${markedOrderHtml(code.value, code.doubt)}</strong></div><span>${escapeHtml(doubtText(code.value, code.doubt) || 'Read from the photo. Check that it matches.')}</span>`);
+}
+function onOrderFixInput() { ORDER_FIX.asked = ''; setOrderFixNote(''); }
+
+function submitOrderFix(event) {
+  event.preventDefault();
+  if (ORDER_FIX.saving) return;
+  const pkg = activePackageRecord;
+  const input = document.getElementById('orderFixInput');
+  const value = orderIsPrinted(pkg.platform) ? normalizeOrderIdClient(input.value) : input.value.trim();
+  if (!value) { setOrderFixNote('Enter the correct Order ID.', 'warning'); input.focus(); return; }
+  if (normalizeOrderIdClient(value) === normalizeOrderIdClient(pkg.orderId)) { setOrderFixNote('That is the Order ID PPMS already has.', 'warning'); return; }
+  if (orderIsPrinted(pkg.platform) && !isPrintedOrderForm(value) && ORDER_FIX.asked !== value) {
+    ORDER_FIX.asked = value;
+    setOrderFixNote(`${pkg.platform} order numbers have 14 characters and start with the date (YYMMDD). Check this one, or tap Save again to keep it.`, 'warning');
+    return;
+  }
+  ORDER_FIX.reading++;
+  setOrderFixReading(false);
+  setOrderFixSaving(true);
+  runPPMS('correctOrderId', [ORDER_FIX.packageId, value], result => {
+    setOrderFixSaving(false);
+    closeOrderFix();
+    repositoryStale = true;
+    if (knownPackages[result.packageId]) Object.assign(knownPackages[result.packageId], { orderId: result.orderId, trackingNumber: result.trackingNumber });
+    showToast(`Order ID corrected to ${result.orderId}.` + (result.trackingKept ? ' The old number is kept as the tracking number.' : '') +
+      (result.filesNotRenamed ? ' Some files in Google Drive keep their old name.' : ''), 'success');
+    if (activePackageId === result.packageId) openPackage(result.packageId);
+  }, error => {
+    setOrderFixSaving(false);
+    setOrderFixNote((error && error.message) || 'The Order ID could not be saved. Try again.', 'warning');
   });
 }
 
@@ -7023,7 +7590,7 @@ const PPMS_LOGS_PAGE = 100;
 let PPMS_LOGS = { items: [], selected: new Set(), total: 0, hasMore: false, canDelete: false, loading: false };
 const PPMS_LOG_ACTIONS = {
   CREATE: 'Package uploaded', CREATE_RETURN: 'Return saved', REMOVE_RETURN: 'Return removed', UPLOAD: 'Media added', UPLOAD_RETRY: 'Upload finished on retry', UPLOAD_FAILED: 'Upload failed',
-  ARCHIVE: 'Package archived', RESTORE: 'Package restored', DEACTIVATE_MEDIA: 'Media removed', VIEW_MEDIA: 'Photos viewed', DOWNLOAD_PROOF: 'Proof downloaded', EXPORT_CSV: 'CSV exported', CHECK_ORDERS: 'Order list checked',
+  ARCHIVE: 'Package archived', RESTORE: 'Package restored', CORRECT_ORDER: 'Order ID corrected', DEACTIVATE_MEDIA: 'Media removed', VIEW_MEDIA: 'Photos viewed', DOWNLOAD_PROOF: 'Proof downloaded', EXPORT_CSV: 'CSV exported', CHECK_ORDERS: 'Order list checked',
   LOGIN: 'Signed in', LOGOUT: 'Signed out', PASSWORD_CHANGED: 'Password changed', CREATE_USER: 'Employee added',
   UPDATE_USER: 'Employee updated', VIEW_USERS: 'Employee list viewed', BOOTSTRAP_ADMIN: 'First administrator created',
   BACKUP: 'Database backup', LOGS_DELETED: 'Activity logs deleted'
