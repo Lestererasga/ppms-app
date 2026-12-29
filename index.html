@@ -290,7 +290,7 @@ tbody tr:hover td{background:#fbfcfe}
 .optional-media[open]>summary{border-bottom:1px solid #e9edf4;background:#f7f9ff}
 .optional-media[open] .optional-summary-action{background:#e7f5ed;color:#16734a}
 .optional-media-grid{padding:13px}
-.optional-media-grid .video-card{grid-column:1/-1} /* photos 2-5 fill two rows; the video gets its own */
+.optional-media-grid .video-card{grid-column:auto} /* photos 2-5 fill two rows; the two videos the third */
 .mobile-entry-hint{display:none}
 
 @media(max-width:700px){
@@ -1710,7 +1710,7 @@ button.recent-item:focus-visible{outline:2px solid var(--primary);outline-offset
         </div>
         <div id="hostedAppNotice" class="hosted-notice hidden" role="note"></div>
         <div class="panel form-panel">
-          <form id="uploadForm" onsubmit="submitPackage(event)"><input type="hidden" name="sessionToken" id="uploadSessionToken" value=""><input type="hidden" name="videoDuration" id="videoDuration" value=""><input type="hidden" name="trackingNumber" id="trackingNumber" value=""><input type="file" class="hidden" name="primaryPhotoThumb" id="primaryPhotoThumb" tabindex="-1" aria-hidden="true"><input type="file" class="hidden" name="photo2Thumb" id="photo2Thumb" tabindex="-1" aria-hidden="true"><input type="file" class="hidden" name="photo3Thumb" id="photo3Thumb" tabindex="-1" aria-hidden="true"><input type="file" class="hidden" name="photo4Thumb" id="photo4Thumb" tabindex="-1" aria-hidden="true"><input type="file" class="hidden" name="photo5Thumb" id="photo5Thumb" tabindex="-1" aria-hidden="true">
+          <form id="uploadForm" onsubmit="submitPackage(event)"><input type="hidden" name="sessionToken" id="uploadSessionToken" value=""><input type="hidden" name="videoDuration" id="videoDuration" value=""><input type="hidden" name="videoDuration2" id="videoDuration2" value=""><input type="hidden" name="trackingNumber" id="trackingNumber" value=""><input type="file" class="hidden" name="primaryPhotoThumb" id="primaryPhotoThumb" tabindex="-1" aria-hidden="true"><input type="file" class="hidden" name="photo2Thumb" id="photo2Thumb" tabindex="-1" aria-hidden="true"><input type="file" class="hidden" name="photo3Thumb" id="photo3Thumb" tabindex="-1" aria-hidden="true"><input type="file" class="hidden" name="photo4Thumb" id="photo4Thumb" tabindex="-1" aria-hidden="true"><input type="file" class="hidden" name="photo5Thumb" id="photo5Thumb" tabindex="-1" aria-hidden="true">
             <div class="form-section-heading"><div class="form-section-number">01</div><div><h3>Order information</h3><p>Select the sales channel and identify the order.</p></div></div>
             <div class="form-grid">
               <div class="field field-platform"><label id="platformLabel">E-commerce platform <em>*</em></label><select id="platform" name="platform" aria-hidden="true" tabindex="-1"><option value="">Select platform</option><option>Shopee</option><option>Lazada</option><option>TikTok Shop</option><option>Website</option></select><div class="platform-quick-picks" role="group" aria-labelledby="platformLabel"><button type="button" class="platform-pick brand-shopee" data-platform="Shopee" aria-pressed="false" onclick="setPlatform('Shopee')">Shopee</button><button type="button" class="platform-pick brand-lazada" data-platform="Lazada" aria-pressed="false" onclick="setPlatform('Lazada')">Lazada</button><button type="button" class="platform-pick brand-tiktok" data-platform="TikTok Shop" aria-pressed="false" onclick="setPlatform('TikTok Shop')">TikTok Shop</button><button type="button" class="platform-pick brand-website" data-platform="Website" aria-pressed="false" onclick="setPlatform('Website')">Website</button></div></div>
@@ -1727,7 +1727,7 @@ button.recent-item:focus-visible{outline:2px solid var(--primary);outline-offset
               </div>
             </div>
             <details class="optional-media" id="optionalMedia">
-              <summary><span class="optional-summary-icon"><svg><use href="#i-photo"/></svg></span><span><strong>Add optional media</strong><small>Extra photos or a short product video</small></span><span class="optional-summary-action">Add</span></summary>
+              <summary><span class="optional-summary-icon"><svg><use href="#i-photo"/></svg></span><span><strong>Add optional media</strong><small>Extra photos or up to 2 short videos</small></span><span class="optional-summary-action">Add</span></summary>
               <div class="media-grid optional-media-grid">
               <div class="media-card">
                 <div class="media-card-top"><div><strong><span class="media-index">02</span> Additional photo</strong><small>Optional supporting angle</small></div><span class="tag">Optional</span></div>
@@ -1755,13 +1755,19 @@ button.recent-item:focus-visible{outline:2px solid var(--primary);outline-offset
               </div>
               <div class="media-card video-card">
                 <div class="media-card-top"><div><strong><span class="media-index">06</span> Product video</strong><small>Optional product documentation</small></div><span class="tag">Optional</span></div>
-                <label class="file-drop" for="productVideo"><span class="file-icon"><svg><use href="#i-video"/></svg></span><b>Choose a short video</b><small>MP4 or MOV · Up to 30 seconds · Max 20 MB</small></label>
+                <label class="file-drop" for="productVideo"><span class="file-icon"><svg><use href="#i-video"/></svg></span><b>Choose a short video</b><small>MP4 or MOV · Up to 60 seconds · Max 20 MB</small></label>
                 <input class="file-input" type="file" id="productVideo" name="productVideo" accept="video/mp4,video/quicktime" onchange="previewVideo(this,'videoPreview')">
                 <div class="preview-box" id="videoPreview"></div>
               </div>
+              <div class="media-card video-card">
+                <div class="media-card-top"><div><strong><span class="media-index">07</span> Second video</strong><small>Optional product documentation</small></div><span class="tag">Optional</span></div>
+                <label class="file-drop" for="productVideo2"><span class="file-icon"><svg><use href="#i-video"/></svg></span><b>Choose another video</b><small>MP4 or MOV · Up to 60 seconds · Max 20 MB</small></label>
+                <input class="file-input" type="file" id="productVideo2" name="productVideo2" accept="video/mp4,video/quicktime" onchange="previewVideo(this,'video2Preview')">
+                <div class="preview-box" id="video2Preview"></div>
+              </div>
               </div>
             </details>
-            <div class="upload-note"><span class="note-icon">i</span><div><strong>Primary photo is the only required media.</strong><p>Additional photos and product video are optional. You can add supporting media to an existing package later.</p></div></div>
+            <div class="upload-note"><span class="note-icon">i</span><div><strong>Primary photo is the only required media.</strong><p>Additional photos and videos are optional. You can add supporting media to an existing package later.</p></div></div>
             <div class="form-actions"><button type="reset" class="btn btn-secondary" onclick="resetPreviews()">Clear form</button><button type="submit" class="btn btn-primary" id="submitPackageBtn"><svg class="btn-icon"><use href="#i-upload"/></svg><span>Save package &amp; next order</span></button></div>
             <div id="uploadResult" class="inline-result hidden"></div>
           </form>
@@ -1801,7 +1807,7 @@ button.recent-item:focus-visible{outline:2px solid var(--primary);outline-offset
             <div class="field return-new"><span class="field-title">Photos of what came back <em>*</em></span>
               <input class="return-input" type="file" id="returnCamera" accept="image/jpeg,image/png" capture="environment" onchange="onReturnPhotos(this)" aria-label="Take a photo of the returned parcel">
               <input class="return-input" type="file" id="returnGallery" accept="image/jpeg,image/png" multiple onchange="onReturnPhotos(this)" aria-label="Choose saved photos">
-              <input class="return-input" type="file" id="returnVideoInput" accept="video/mp4,video/quicktime,video/webm" onchange="onReturnVideo(this)" aria-label="Add a video of up to 30 seconds">
+              <input class="return-input" type="file" id="returnVideoInput" accept="video/mp4,video/quicktime,video/webm" onchange="onReturnVideo(this)" aria-label="Add a video of up to 60 seconds">
               <div id="returnPhotos" class="return-strip"></div>
               <div id="returnPhotoWarning"></div>
               <div id="returnMore" class="return-more"></div>
@@ -2570,7 +2576,7 @@ function orderTextNet() {
 }
 </script>
 
-  <script>window.PPMS_HOSTED = Object.freeze({"apiUrl":"https://script.google.com/macros/s/AKfycbwIgmKnEBVebh2EAv19Ai1fv5XA7WWg9X72YHg-ZvNV_1P0Bjz8v_GlZ7AnS1p8Kuo4xQ/exec","api":1,"build":"2026-12-29 08:08 UTC fff22b2"});</script>
+  <script>window.PPMS_HOSTED = Object.freeze({"apiUrl":"https://script.google.com/macros/s/AKfycbwIgmKnEBVebh2EAv19Ai1fv5XA7WWg9X72YHg-ZvNV_1P0Bjz8v_GlZ7AnS1p8Kuo4xQ/exec","api":1,"build":"2026-12-29 08:33 UTC 67972da"});</script>
 <script>
 let PPMS_USER = null;
 let PPMS_PLATFORMS = [];
@@ -2606,10 +2612,14 @@ let PPMS_VIEWER_RETURN_FOCUS = null;
 // Upload queue (see "Upload queue" below): uploads wait on this device until PPMS confirms them.
 const PPMS_QUEUE_DB_NAME = 'ppms-upload-queue';
 const PPMS_UPLOAD_FILE_FIELDS = ['primaryPhoto', 'primaryPhotoThumb', 'photo2', 'photo2Thumb', 'photo3', 'photo3Thumb',
-  'photo4', 'photo4Thumb', 'photo5', 'photo5Thumb', 'productVideo'];
+  'photo4', 'photo4Thumb', 'photo5', 'photo5Thumb', 'productVideo', 'productVideo2'];
 // The photo fields, in slot order: up to 5 photos per package (PPMS_CONFIG.MAX_PHOTOS on the server).
 const PPMS_PHOTO_FIELDS = ['primaryPhoto', 'photo2', 'photo3', 'photo4', 'photo5'];
-const PPMS_UPLOAD_WATCHDOG_MS = 4 * 60 * 1000; // no answer by then: retry later (a retry can't duplicate)
+// Videos: up to 2 per package (1 per return), 60 seconds and 20 MB each (PPMS_CONFIG.MAX_VIDEOS, MAX_VIDEO_SECONDS, MAX_VIDEO_BYTES).
+const PPMS_MAX_VIDEOS = 2;
+const PPMS_VIDEO_MAX_SECONDS = 60;
+const PPMS_VIDEO_MAX_BYTES = 20 * 1024 * 1024;
+const PPMS_UPLOAD_WATCHDOG_MS = 4 * 60 * 1000; // no answer by then: retry later (a retry can't duplicate). Longer for big files: uploadWaitMs()
 const PPMS_STALE_SENDING_MS = PPMS_UPLOAD_WATCHDOG_MS + 30 * 1000;
 let PPMS_QUEUE_DB = null;
 let PPMS_QUEUE_ITEMS = [];   // this employee's waiting uploads (details only, no files)
@@ -2629,8 +2639,8 @@ const FAST = { open: false, state: 'scan', detector: null, platform: '', orderId
   live: false, stream: null, track: null, torch: false, zoom: false, imageCapture: null, startingCamera: null, shooting: false, detectTimer: null,
   picker: null, quietUntil: 0, ignoreKey: '', ignoreUntil: 0,
   tracking: '', readText: null, // the parcel's tracking number, and how the printed order number was read (Shopee)
-  // Video (optional, one per package): mode = the Photo | Video switch; video = the recorded clip; recording = while it records.
-  mode: 'photo', video: null, recording: null, lastWasVideo: false };
+  // Videos (optional): mode = the Photo | Video switch; videos = the recorded clips; recording = while one records.
+  mode: 'photo', videos: [], recording: null, lastWasVideo: false };
 const PPMS_BARCODE_FORMATS = ['code_128','code_39','ean_13','ean_8','upc_a','upc_e','itf','qr_code','codabar'];
 // Brand colours per sales channel (classes in Styles.html).
 const PPMS_PLATFORM_BRANDS = { 'Shopee': 'shopee', 'Lazada': 'lazada', 'TikTok Shop': 'tiktok', 'Website': 'website' };
@@ -4395,14 +4405,13 @@ function clearOrderId() {
   document.getElementById('orderId').focus();
 }
 function resetPreviews() {
-  ['primaryPreview','photo2Preview','photo3Preview','photo4Preview','photo5Preview','videoPreview'].forEach(id => {
+  ['primaryPreview','photo2Preview','photo3Preview','photo4Preview','photo5Preview','videoPreview','video2Preview'].forEach(id => {
     revokePreviewUrl(id);
     document.getElementById(id).innerHTML = '';
   });
   PPMS_PHOTO_CHECKS = {};
-  // Hidden inputs are not cleared by form.reset(), so clear the stale video duration here.
-  const duration = document.getElementById('videoDuration');
-  if (duration) duration.value = '';
+  // Hidden inputs are not cleared by form.reset(), so clear the stale video lengths here.
+  ['videoDuration', 'videoDuration2'].forEach(id => { document.getElementById(id).value = ''; });
 }
 
 let PPMS_PHOTO_CHECKS = {}; // the check of each photo on the Upload form: input id -> { problem, done, seen }
@@ -4460,8 +4469,8 @@ function previewVideo(input, targetId) {
   video.className = 'preview-video';
   video.controls = true;
   video.onloadedmetadata = () => {
-    if (video.duration > 30) {
-      target.innerHTML = '<div class="inline-result result-error">Video exceeds the 30-second limit.</div>';
+    if (videoTooLong(video.duration)) {
+      target.innerHTML = `<div class="inline-result result-error">Video exceeds the ${PPMS_VIDEO_MAX_SECONDS}-second limit.</div>`;
       input.value = '';
       revokePreviewUrl(targetId);
       return;
@@ -4473,7 +4482,7 @@ function previewVideo(input, targetId) {
   meta.querySelector('button').onclick = () => clearFile(input.id, targetId);
   target.appendChild(meta);
   target.appendChild(video);
-  if (file.size > 20 * 1024 * 1024) {
+  if (file.size > PPMS_VIDEO_MAX_BYTES) {
     target.insertAdjacentHTML('beforeend','<div class="inline-result result-error">Video exceeds the 20 MB limit.</div>');
     input.value = '';
   }
@@ -4486,6 +4495,9 @@ function clearFile(inputId, targetId) {
   document.getElementById(targetId).innerHTML = '';
 }
 
+
+/** Half a second of grace, as on the server: a phone that stops at the limit often writes 60.1 s in the file. */
+function videoTooLong(seconds) { return seconds > PPMS_VIDEO_MAX_SECONDS + 0.5; }
 
 function readVideoDuration(file) {
   return new Promise((resolve, reject) => {
@@ -4717,13 +4729,14 @@ async function submitPackage(event) {
   if (stopForOrderNumber()) return;
   const alreadyWaiting = PPMS_QUEUE_ITEMS.find(i => i.kind !== 'return' && i.platform === platform && normalizeOrderIdClient(i.orderId) === normalizeOrderIdClient(orderId));
   if (alreadyWaiting) return showToast(`Order ID ${orderId} (${platform}) is already waiting to upload on this device.`, 'error');
-  const video = document.getElementById('productVideo');
-  if (video.files[0] && video.files[0].size > 20 * 1024 * 1024) return showToast('Product video must be 20 MB or smaller.', 'error');
-  if (video.files[0]) {
+  for (const [inputId, durationId] of [['productVideo', 'videoDuration'], ['productVideo2', 'videoDuration2']]) {
+    const file = document.getElementById(inputId).files[0];
+    if (!file) continue;
+    if (file.size > PPMS_VIDEO_MAX_BYTES) return showToast('Product video must be 20 MB or smaller.', 'error');
     try {
-      const duration = await readVideoDuration(video.files[0]);
-      if (duration > 30) return showToast('Product video must be 30 seconds or shorter.', 'error');
-      document.getElementById('videoDuration').value = String(duration.toFixed(2));
+      const duration = await readVideoDuration(file);
+      if (videoTooLong(duration)) return showToast(`Product video must be ${PPMS_VIDEO_MAX_SECONDS} seconds or shorter.`, 'error');
+      document.getElementById(durationId).value = String(duration.toFixed(2));
     } catch (err) {
       return showToast('The selected video could not be checked. Please choose another MP4 or MOV file.', 'error');
     }
@@ -4758,15 +4771,22 @@ async function submitPackage(event) {
   let files;
   try { files = await collectUploadFiles(form); }
   catch (err) { restoreSubmitPackageButton(button); return showToast('The selected files could not be read. Please choose them again.', 'error'); }
+  const videoSeconds = [document.getElementById('videoDuration').value || '', document.getElementById('videoDuration2').value || ''];
+  if (files.productVideo2 && !files.productVideo) { // only the second place was used: it is the first video
+    files.productVideo = files.productVideo2;
+    delete files.productVideo2;
+    videoSeconds.reverse();
+  }
   const item = {
     id: newClientUploadId(),
     owner: String(PPMS_USER.email || '').toLowerCase(),
     platform: platform,
     orderId: orderId,
     trackingNumber: orderIsPrinted(platform) ? document.getElementById('trackingNumber').value : '',
-    videoDuration: document.getElementById('videoDuration').value || '',
+    videoDuration: videoSeconds[0],
+    videoDuration2: files.productVideo2 ? videoSeconds[1] : '',
     photoCount: PPMS_PHOTO_FIELDS.filter(name => files[name]).length,
-    hasVideo: !!files.productVideo,
+    videoCount: ['productVideo', 'productVideo2'].filter(name => files[name]).length,
     createdAt: Date.now(), attempts: 0, status: 'waiting', lastError: '', nextTryAt: 0, lastTriedAt: 0
   };
   let kept = false;
@@ -4788,6 +4808,11 @@ async function submitPackage(event) {
     try { await queueRemove(item.id); } catch (ignored) {}
   }
   if (kept) await loadUploadQueue();
+  if (outcome.kind === 'more') { // the package is saved; the queue sends its second video while the packer goes on
+    showUploadSaved(response, 'The second video uploads in the background.');
+    processUploadQueue();
+    return;
+  }
   // Not kept on this device: nothing can be sent again later, so show what was and wasn't saved.
   if (outcome.kind === 'saved' || (outcome.partial && !kept)) return showUploadSaved(response);
   if (outcome.kind === 'duplicate') return showUploadDuplicate(response, platform);
@@ -4805,11 +4830,11 @@ async function submitPackage(event) {
   showUploadProblem(response, outcome); // refused, or not kept on this device: the form stays filled in
 }
 
-function showUploadSaved(response) {
+function showUploadSaved(response, also) {
   const result = document.getElementById('uploadResult');
   const warnings = response.warnings || [];
   result.className = warnings.length ? 'inline-result result-warning' : 'inline-result result-success';
-  result.innerHTML = `<strong>${escapeHtml(response.message)}</strong><br>Package ID: ${escapeHtml(response.packageId)}` + (warnings.length ? '<br>' + warnings.map(escapeHtml).join('<br>') : '');
+  result.innerHTML = `<strong>${escapeHtml(also ? 'Package saved.' : response.message)}</strong>${also ? ' ' + escapeHtml(also) : ''}<br>Package ID: ${escapeHtml(response.packageId)}` + (warnings.length ? '<br>' + warnings.map(escapeHtml).join('<br>') : '');
   showToast('Package saved: ' + response.packageId, 'success');
   resetUploadFormForNext();
   // No dashboard refresh here: it reloads when someone opens the Dashboard page, and staff
@@ -5097,7 +5122,7 @@ function fastShutter() {
   if (FAST.recording) { stopFastRecording('tap'); return; }
   if (!FAST.open || FAST.saving || FAST.busy || FAST.shooting || (FAST.state !== 'scan' && FAST.state !== 'photo')) return;
   if (!FAST.platform) { FAST.note = { tone: 'warn', text: 'Choose the platform for this order first.' }; renderFast(); return; }
-  if (fastVideoMode()) { if (!fastBlocked() && !FAST.video) startFastVideo(); return; }
+  if (fastVideoMode()) { if (!fastBlocked() && fastVideoRoom()) startFastVideo(); return; }
   if (fastBlocked() || FAST.photos.length >= FAST_MAX_PHOTOS) return;
   if (fastLiveOn()) { takeLivePhoto(); return; }
   openFastCamera('package');
@@ -5230,7 +5255,7 @@ function cancelFastChoice() {
 }
 /** The Order ID for these photos is wrong: pick another code from the photo, scan or type it. */
 function fastChangeId() {
-  if (!FAST.open || FAST.saving || FAST.busy || FAST.recording || !(FAST.photos.length || FAST.video)) return;
+  if (!FAST.open || FAST.saving || FAST.busy || FAST.recording || !(FAST.photos.length || FAST.videos.length)) return;
   stopFastCountdown();
   // The live camera must not read the same wrong code again at once.
   FAST.ignoreKey = normalizeOrderIdClient(FAST.orderId);
@@ -5273,7 +5298,7 @@ function acceptFastOrder(value, source, code) {
     renderFast();
     return;
   }
-  if (FAST.orderId && (FAST.photos.length || FAST.video)) return; // these photos already belong to an order (Change number first)
+  if (FAST.orderId && (FAST.photos.length || FAST.videos.length)) return; // these photos already belong to an order (Change number first)
   if (value.length > 120) { FAST.note = { tone: 'bad', text: 'That code is too long to be an Order ID. Scan the order barcode.' }; renderFast(); return; }
   if (orderIsPrinted(FAST.platform) && isPrintedOrderForm(value)) value = normalizeOrderIdClient(value); // typed in small letters
   if (code && code.tracking) FAST.tracking = code.tracking;
@@ -5424,8 +5449,8 @@ function stopFastCountdown() {
 function retakeFastPhoto() {
   if (FAST.saving || FAST.busy || FAST.recording) return;
   stopFastCountdown();
-  if (FAST.video && FAST.lastWasVideo) { // "Redo video"
-    FAST.video = null;
+  if (FAST.videos.length && FAST.lastWasVideo) { // "Redo video"
+    FAST.videos.pop();
     FAST.lastWasVideo = false;
     FAST.mode = 'video';
     FAST.state = 'photo';
@@ -5451,18 +5476,17 @@ function addFastPhoto() {
   renderFast();
   if (!fastLiveOn()) fastShutter();
 }
-/* ---------- Fast mode video (optional, one per package) ----------
+/* ---------- Fast mode videos (optional, up to 2 per package) ----------
    The Photo | Video switch beside the shutter, once the order number is in (or + Video after a photo).
-   With the live camera (hosted page) PPMS records the clip itself: no sound, about 2.5 Mbit/s, so even
-   30 seconds stays near 9 MB. Otherwise the phone's camera app records it and PPMS checks its size and
-   length. One photo is still required: the video goes with the photos, never instead of them. */
-const FAST_VIDEO_MAX_SECONDS = 30;                 // PPMS_CONFIG.MAX_VIDEO_SECONDS
-const FAST_VIDEO_MAX_BYTES = 20 * 1024 * 1024;     // PPMS_CONFIG.MAX_VIDEO_BYTES
-const FAST_VIDEO_STOP_BYTES = 17 * 1024 * 1024;    // stop recording here: the last second still has to fit
-const FAST_VIDEO_BITRATE = 2500000;
+   With the live camera (hosted page) PPMS records the clip itself: no sound, about 2 Mbit/s, so a full
+   60 seconds is about 15 MB. Otherwise the phone's camera app records it and PPMS checks its size and
+   length. One photo is still required: the videos go with the photos, never instead of them. */
+const FAST_VIDEO_STOP_BYTES = 17 * 1024 * 1024;    // stop recording here: the last second still has to fit in PPMS_VIDEO_MAX_BYTES
+const FAST_VIDEO_BITRATE = 2000000;
 const FAST_VIDEO_RECORD_TYPES = ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
 const FAST_VIDEO_SAVE_TYPES = ['video/mp4', 'video/quicktime', 'video/webm']; // PPMS_CONFIG.ALLOWED_VIDEO_MIME_TYPES
 
+function fastVideoRoom() { return FAST.videos.length < PPMS_MAX_VIDEOS; }
 function fastVideoMode() { return FAST.mode === 'video' && FAST.state === 'photo' && !!FAST.orderId; }
 /** The first recording format this browser offers, or '' (then the camera app records the video). */
 function fastRecordType() {
@@ -5485,13 +5509,13 @@ function fastVideoExtension(type) { return type === 'video/webm' ? 'webm' : type
 
 function setFastMode(mode) {
   if (FAST.recording || FAST.saving || FAST.busy) return;
-  FAST.mode = mode === 'video' && !FAST.video ? 'video' : 'photo';
+  FAST.mode = mode === 'video' && fastVideoRoom() ? 'video' : 'photo';
   FAST.note = null;
   renderFast();
 }
 /** + Video after a photo. */
 function addFastVideo() {
-  if (FAST.saving || FAST.busy || FAST.recording || FAST.video || !FAST.orderId) return;
+  if (FAST.saving || FAST.busy || FAST.recording || !fastVideoRoom() || !FAST.orderId) return;
   stopFastCountdown();
   FAST.mode = 'video';
   FAST.state = 'photo';
@@ -5544,7 +5568,7 @@ function startFastRecording(type) {
   FAST.recording = rec;
   stopFastCountdown();
   rec.timer = setInterval(() => {
-    if ((Date.now() - rec.startedAt) / 1000 >= FAST_VIDEO_MAX_SECONDS) stopFastRecording('time');
+    if ((Date.now() - rec.startedAt) / 1000 >= PPMS_VIDEO_MAX_SECONDS) stopFastRecording('time');
     else renderFastRecordingClock();
   }, 250);
   fastBeep(988, 60);
@@ -5555,7 +5579,7 @@ function stopFastRecording(reason) {
   const rec = FAST.recording;
   if (!rec || rec.stopReason) return;
   rec.stopReason = reason || 'tap';
-  rec.duration = Math.min(FAST_VIDEO_MAX_SECONDS, (Date.now() - rec.startedAt) / 1000);
+  rec.duration = Math.min(PPMS_VIDEO_MAX_SECONDS, (Date.now() - rec.startedAt) / 1000);
   clearInterval(rec.timer);
   try { if (rec.recorder.state !== 'inactive') rec.recorder.stop(); else finishFastRecording(rec); }
   catch (ignored) { finishFastRecording(rec); }
@@ -5578,42 +5602,42 @@ function finishFastRecording(rec) {
   if (rec.discard || !FAST.open) return;
   const type = String(rec.recorder.mimeType || (rec.chunks[0] && rec.chunks[0].type) || 'video/mp4').split(';')[0].trim().toLowerCase();
   const blob = new Blob(rec.chunks, { type: type });
-  const duration = rec.duration || Math.min(FAST_VIDEO_MAX_SECONDS, (Date.now() - rec.startedAt) / 1000);
+  const duration = rec.duration || Math.min(PPMS_VIDEO_MAX_SECONDS, (Date.now() - rec.startedAt) / 1000);
   let problem = '';
   if (!blob.size || duration < 1) problem = 'The video was too short. Tap the red button to record again.';
-  else if (blob.size > FAST_VIDEO_MAX_BYTES) problem = `This video is ${formatBytes(blob.size)}; the limit is 20 MB. Record a shorter one.`;
+  else if (blob.size > PPMS_VIDEO_MAX_BYTES) problem = `This video is ${formatBytes(blob.size)}; the limit is 20 MB. Record a shorter one.`;
   else if (FAST_VIDEO_SAVE_TYPES.indexOf(type) === -1) problem = 'This phone records videos in a format PPMS can’t keep. Take photos instead.';
   if (problem) { FAST.note = { tone: 'bad', text: problem }; renderFast(); return; }
   const note = rec.stopReason === 'size' ? `Recording stopped at ${fastClock(duration)}: the video reached the size limit.`
-    : rec.stopReason === 'time' ? 'Recording stopped at 0:30, the longest a video can be.'
+    : rec.stopReason === 'time' ? `Recording stopped at ${fastClock(PPMS_VIDEO_MAX_SECONDS)}, the longest a video can be.`
     : rec.stopReason === 'hidden' ? `Recording stopped at ${fastClock(duration)} when PPMS went to the background.` : '';
   keepFastVideo({ blob: blob, type: type, name: 'package-video.' + fastVideoExtension(type), duration: duration, thumb: rec.thumb }, note);
 }
 function renderFastRecordingClock() {
   const rec = FAST.recording;
   if (!rec || !FAST.open) return;
-  document.getElementById('fcTitle').textContent = 'Recording ' + fastClock((Date.now() - rec.startedAt) / 1000) + ' / ' + fastClock(FAST_VIDEO_MAX_SECONDS);
+  document.getElementById('fcTitle').textContent = 'Recording ' + fastClock((Date.now() - rec.startedAt) / 1000) + ' / ' + fastClock(PPMS_VIDEO_MAX_SECONDS);
 }
 
 /** A video came back from the camera app: check its type, size and length like the upload form does. */
 async function onFastVideoFile(input) {
   const file = input.files && input.files[0];
   input.value = '';
-  if (!file || !FAST.open || FAST.saving || FAST.video || !FAST.orderId) return;
+  if (!file || !FAST.open || FAST.saving || !fastVideoRoom() || !FAST.orderId) return;
   const type = fastVideoType(file);
   const fail = text => { FAST.note = { tone: 'bad', text: text }; renderFast(); };
   if (FAST_VIDEO_SAVE_TYPES.indexOf(type) === -1) return fail('PPMS keeps MP4, MOV or WebM videos. Record it again with the phone’s camera.');
-  if (file.size > FAST_VIDEO_MAX_BYTES) return fail(`This video is ${formatBytes(file.size)}; the limit is 20 MB. Record a shorter one (about 10 seconds with the camera app).`);
+  if (file.size > PPMS_VIDEO_MAX_BYTES) return fail(`This video is ${formatBytes(file.size)}; the limit is 20 MB. Record a shorter one (about 10 seconds with the camera app).`);
   FAST.busy = 'Checking the video…';
   renderFast();
   let duration = 0;
   let thumb = '';
   try { duration = await readVideoDuration(file); } catch (ignored) {}
-  if (duration > 0 && duration <= FAST_VIDEO_MAX_SECONDS) { try { thumb = await videoFileThumb(file); } catch (ignored) {} }
+  if (duration > 0 && !videoTooLong(duration)) { try { thumb = await videoFileThumb(file); } catch (ignored) {} }
   FAST.busy = '';
   if (!FAST.open) return;
   if (!(duration > 0) || !Number.isFinite(duration)) return fail('This video’s length could not be read. Record it again.');
-  if (duration > FAST_VIDEO_MAX_SECONDS) return fail(`This video is ${fastClock(duration)} long; videos can be at most 0:30.`);
+  if (videoTooLong(duration)) return fail(`This video is ${fastClock(duration)} long; videos can be at most ${fastClock(PPMS_VIDEO_MAX_SECONDS)}.`);
   keepFastVideo({ blob: file, type: type, name: 'package-video.' + fastVideoExtension(type), duration: duration, thumb: thumb }, '');
 }
 /** A small picture from early in a video file, for the strip of photos. '' when the browser can't draw it. */
@@ -5641,7 +5665,7 @@ function videoFileThumb(file) {
   });
 }
 function keepFastVideo(video, note) {
-  FAST.video = video;
+  FAST.videos.push(video);
   FAST.lastWasVideo = true;
   FAST.mode = 'photo';
   fastBeep(1318, 60);
@@ -5660,7 +5684,7 @@ function keepFastVideo(video, note) {
 function resetFastOrder() {
   stopFastCountdown();
   discardFastRecording();
-  FAST.video = null;
+  FAST.videos = [];
   FAST.mode = 'photo';
   FAST.lastWasVideo = false;
   FAST.photos = [];
@@ -5687,7 +5711,7 @@ function fastScanNext() {
 function fastLeftAction() {
   if (FAST.state === 'scan') return showFastTyping();
   if (FAST.state === 'photo' && FAST.photos.length) { FAST.mode = 'photo'; FAST.state = 'review'; startFastCountdown(); return renderFast(); } // changed their mind about another photo or the video
-  if (FAST.video && !confirm(`Discard the video for order ${FAST.orderId}? It hasn’t been saved.`)) return;
+  if (FAST.videos.length && !confirm(FAST.videos.length > 1 ? `Discard the videos for order ${FAST.orderId}? They haven’t been saved.` : `Discard the video for order ${FAST.orderId}? It hasn’t been saved.`)) return;
   fastScanNext(); // Rescan
 }
 function fastRightAction() {
@@ -5749,10 +5773,10 @@ async function saveFastPackage() {
   const platform = FAST.platform;
   const orderCode = FAST.orderCode;
   const photos = FAST.photos.slice();
-  const video = FAST.video;
+  const videos = FAST.videos.slice();
   const files = {};
   try {
-    if (video) files.productVideo = { name: video.name, type: video.type, data: await video.blob.arrayBuffer() };
+    for (let i = 0; i < videos.length; i++) files[i ? 'productVideo2' : 'productVideo'] = { name: videos[i].name, type: videos[i].type, data: await videos[i].blob.arrayBuffer() };
     for (let i = 0; i < photos.length; i++) {
       const field = FAST_PHOTO_FIELDS[i];
       const stamp = photoStampFor(orderId, platform);
@@ -5773,7 +5797,8 @@ async function saveFastPackage() {
   }
   const item = {
     id: newClientUploadId(), owner: String(PPMS_USER.email || '').toLowerCase(), platform: platform, orderId: orderId,
-    trackingNumber: orderIsPrinted(platform) ? FAST.tracking : '', videoDuration: video ? video.duration.toFixed(2) : '', photoCount: photos.length, hasVideo: !!video, createdAt: Date.now(), attempts: 0, status: 'waiting', lastError: '', nextTryAt: 0, lastTriedAt: 0
+    trackingNumber: orderIsPrinted(platform) ? FAST.tracking : '', videoDuration: videos[0] ? videos[0].duration.toFixed(2) : '', videoDuration2: videos[1] ? videos[1].duration.toFixed(2) : '',
+    photoCount: photos.length, videoCount: videos.length, createdAt: Date.now(), attempts: 0, status: 'waiting', lastError: '', nextTryAt: 0, lastTriedAt: 0
   };
   let kept = false;
   try { await queueAdd(item, files); kept = true; } catch (ignored) {}
@@ -5826,13 +5851,14 @@ function finishFastSave(orderId, platform, packageId, orderCode) {
 function closeFastCapture(force) {
   if (!FAST.open) return;
   if (!force && FAST.saving) return; // a save takes a moment: let it finish
-  const unsaved = FAST.photos.length + (FAST.video || FAST.recording ? 1 : 0);
-  const what = [FAST.photos.length ? (FAST.photos.length > 1 ? 'photos' : 'photo') : '', FAST.video || FAST.recording ? 'video' : ''].filter(Boolean).join(' and ');
+  const clips = FAST.videos.length + (FAST.recording ? 1 : 0);
+  const unsaved = FAST.photos.length + clips;
+  const what = [FAST.photos.length ? (FAST.photos.length > 1 ? 'photos' : 'photo') : '', clips ? (clips > 1 ? 'videos' : 'video') : ''].filter(Boolean).join(' and ');
   if (!force && unsaved && !confirm(`Discard the ${what}${FAST.orderId ? ' for order ' + FAST.orderId : ''}? ${unsaved > 1 ? 'They haven’t' : 'It hasn’t'} been saved.`)) return;
   FAST.open = false;
   stopFastCountdown();
   discardFastRecording();
-  FAST.video = null;
+  FAST.videos = [];
   FAST.mode = 'photo';
   FAST.lastWasVideo = false;
   clearTimeout(FAST.detectTimer);
@@ -5894,12 +5920,13 @@ function renderFast() {
   let detail = '';
   const videoMode = fastVideoMode();
   const recording = !!FAST.recording;
+  const clips = FAST.videos.length;
   const printed = orderIsPrinted(FAST.platform);
   const numberProblem = fastNumberProblem();
   if (recording) {
     tone = 'rec';
-    title = 'Recording ' + fastClock((Date.now() - FAST.recording.startedAt) / 1000) + ' / ' + fastClock(FAST_VIDEO_MAX_SECONDS);
-    detail = FAST.recording.stopReason ? 'Finishing the video…' : 'Tap the red button to stop. Videos can be up to 0:30.';
+    title = 'Recording ' + fastClock((Date.now() - FAST.recording.startedAt) / 1000) + ' / ' + fastClock(PPMS_VIDEO_MAX_SECONDS);
+    detail = FAST.recording.stopReason ? 'Finishing the video…' : `Tap the red button to stop. A video can be up to ${PPMS_VIDEO_MAX_SECONDS} seconds.`;
   } else if (FAST.busy) {
     tone = 'info'; title = FAST.busy; detail = 'One moment…';
   } else if (FAST.saving) {
@@ -5936,9 +5963,9 @@ function renderFast() {
       if (fastPhotoProblem() && !FAST.waitingCheck) { tone = 'warn'; detail = photoProblemText(fastPhotoProblem()) + ' Can you read the label? Tap Retake, or Save anyway.'; }
     } else {
       const what = videoMode
-        ? (fastRecordsInPage() ? 'Tap the red button to record a video of up to 0:30.' : 'Tap the red button: the camera opens for a video. Keep it short, about 10 seconds (20 MB limit).')
+        ? (fastRecordsInPage() ? `Tap the red button to record ${clips ? 'a second video' : 'a video'} of up to ${PPMS_VIDEO_MAX_SECONDS} seconds.` : 'Tap the red button: the camera opens for a video. Keep it short, about 10 seconds (20 MB limit).')
           + (shots ? '' : ' One photo is still required.')
-        : shots ? `Take photo ${shots + 1} (optional)${FAST.video ? '' : ', add a video,'} or tap Save.` : 'Take the package photo.';
+        : shots ? `Take photo ${shots + 1} (optional)${!clips ? ', add a video,' : fastVideoRoom() ? ', add another video,' : ''} or tap Save.` : 'Take the package photo.';
       if (status === 'new') { tone = 'ok'; detail = '✓ New order. ' + what; }
       else if (status === 'checking') detail = what + ' Checking for duplicates…';
       else if (status === 'unknown') detail = what + ' (Duplicates are checked when it uploads.)';
@@ -5958,11 +5985,11 @@ function renderFast() {
   platformName.textContent = FAST.platform || '';
   platformName.className = 'fc-order-platform ' + (FAST.platform ? platformBrandClass(FAST.platform) : '');
   platformName.classList.toggle('hidden', !FAST.platform || !FAST.orderId || !!FAST.busy);
-  el('fcChangeId').classList.toggle('hidden', !(FAST.orderId && (shots || FAST.video) && !busy && !recording));
+  el('fcChangeId').classList.toggle('hidden', !(FAST.orderId && (shots || clips) && !busy && !recording));
 
   // The stage: the last photo while deciding, otherwise a big "tap to take the photo" target.
   const shutterOk = recording ? !FAST.recording.stopReason
-    : (FAST.state === 'scan' || FAST.state === 'photo') && !!FAST.platform && !blocked && !busy && !FAST.shooting && (videoMode ? !FAST.video : shots < FAST_MAX_PHOTOS);
+    : (FAST.state === 'scan' || FAST.state === 'photo') && !!FAST.platform && !blocked && !busy && !FAST.shooting && (videoMode ? fastVideoRoom() : shots < FAST_MAX_PHOTOS);
   const freeze = el('fcFreeze');
   const last = FAST.photos[shots - 1];
   // With the live camera, "Which order is this?" shows the camera, so the packer can aim at the label.
@@ -5972,14 +5999,14 @@ function renderFast() {
   const hint = el('fcHint');
   hint.classList.toggle('hidden', showPhoto || live);
   hint.disabled = !shutterOk;
-  el('fcHintTitle').textContent = !FAST.platform ? 'Choose the platform below' : videoMode ? 'Tap to record the video' : shots ? `Tap to take photo ${shots + 1}` : 'Tap to take the photo';
-  el('fcHintText').textContent = videoMode ? 'Opens the camera for a video. Keep it short, about 10 seconds: videos can be at most 20 MB and 0:30.'
+  el('fcHintTitle').textContent = !FAST.platform ? 'Choose the platform below' : videoMode ? (clips ? 'Tap to record the second video' : 'Tap to record the video') : shots ? `Tap to take photo ${shots + 1}` : 'Tap to take the photo';
+  el('fcHintText').textContent = videoMode ? `Opens the camera for a video. Keep it short, about 10 seconds: a video can be at most 20 MB and ${PPMS_VIDEO_MAX_SECONDS} seconds.`
     : FAST.state === 'photo' ? 'Opens the camera. ' + (shots ? 'Another angle of the package (optional).' : 'Photo of the packed parcel for order ' + FAST.orderId + '.')
     : 'Opens the camera. Take the packed parcel with its shipping label in view.';
 
-  const videoTile = FAST.video ? `<b class="fc-thumb-video" role="img" aria-label="Video, ${fastClock(FAST.video.duration)}">${FAST.video.thumb ? `<img src="${FAST.video.thumb}" alt="">` : ''}<i>▶ ${fastClock(FAST.video.duration)}</i></b>` : '';
-  const thumbsHtml = FAST.state !== 'scan' && (shots || FAST.video)
-    ? FAST.photos.map((p, i) => `<img src="${p.thumb}" alt="Photo ${i + 1}">`).join('') + videoTile + `<span>${shots}/${FAST_MAX_PHOTOS}${FAST.video ? ' + video' : ''}</span>` : '';
+  const videoTiles = FAST.videos.map((v, i) => `<b class="fc-thumb-video" role="img" aria-label="Video ${i + 1}, ${fastClock(v.duration)}">${v.thumb ? `<img src="${v.thumb}" alt="">` : ''}<i>▶ ${fastClock(v.duration)}</i></b>`).join('');
+  const thumbsHtml = FAST.state !== 'scan' && (shots || clips)
+    ? FAST.photos.map((p, i) => `<img src="${p.thumb}" alt="Photo ${i + 1}">`).join('') + videoTiles + `<span>${shots}/${FAST_MAX_PHOTOS}${clips ? ' + ' + (clips > 1 ? clips + ' videos' : 'video') : ''}</span>` : '';
   if (el('fcThumbs').dataset.html !== thumbsHtml) { el('fcThumbs').innerHTML = thumbsHtml; el('fcThumbs').dataset.html = thumbsHtml; }
 
   // Photo | Video, once the order number is in.
@@ -5988,9 +6015,9 @@ function renderFast() {
   mode.querySelectorAll('button').forEach(button => {
     const on = button.dataset.mode === (videoMode || recording ? 'video' : 'photo');
     button.setAttribute('aria-pressed', on ? 'true' : 'false');
-    button.disabled = recording || (button.dataset.mode === 'video' ? !!FAST.video : shots >= FAST_MAX_PHOTOS);
+    button.disabled = recording || (button.dataset.mode === 'video' ? !fastVideoRoom() : shots >= FAST_MAX_PHOTOS);
   });
-  el('fcModeVideo').textContent = FAST.video ? 'Video ✓' : 'Video';
+  el('fcModeVideo').textContent = !clips ? 'Video' : fastVideoRoom() ? 'Video ' + (clips + 1) : 'Videos ✓';
 
   el('fcControls').classList.toggle('hidden', busy || blocked || typing || !(FAST.state === 'scan' || FAST.state === 'photo'));
   const shutter = el('fcShutter');
@@ -6024,9 +6051,9 @@ function renderFast() {
   el('fcDup').classList.toggle('hidden', !blocked || busy);
   el('fcDupOpen').classList.toggle('hidden', !(status === 'exists' && FAST.check.result && FAST.check.result.packageId));
   el('fcMoreBtn').disabled = busy || shots >= FAST_MAX_PHOTOS;
-  el('fcVideoBtn').classList.toggle('hidden', !!FAST.video);
+  el('fcVideoBtn').classList.toggle('hidden', !fastVideoRoom());
   el('fcVideoBtn').disabled = busy;
-  el('fcRetakeBtn').textContent = FAST.video && FAST.lastWasVideo ? 'Redo video' : 'Retake';
+  el('fcRetakeBtn').textContent = clips && FAST.lastWasVideo ? 'Redo video' : 'Retake';
   const save = el('fcSaveBtn');
   save.disabled = busy;
   el('fcSaveLabel').textContent = FAST.saving ? 'Saving…' : FAST.waitingCheck ? 'Checking…' : fastPhotoProblem() ? 'Save anyway' : 'Save';
@@ -6152,6 +6179,20 @@ function queuePatch(id, changes) {
   });
 }
 
+/** The package is saved: keep only what its second video still needs, and free the rest of the phone's space. */
+function queueKeepSecondPart(item, files, changes) {
+  const left = {};
+  uploadPartFields({ firstPartSaved: true }).forEach(name => { if (files[name]) left[name] = files[name]; });
+  return queueTransaction(['uploads', 'files'], 'readwrite', (uploads, store) => {
+    const request = uploads.get(item.id);
+    request.onsuccess = () => {
+      if (!request.result) return; // discarded meanwhile
+      uploads.put(Object.assign(request.result, changes));
+      store.put({ id: item.id, files: left });
+    };
+  });
+}
+
 /*
  * Browsers may delete a site's saved data when the phone runs out of space, unless the site asks them
  * to keep it. PPMS asks, because waiting uploads can hold the only copy of a photo. The browser decides
@@ -6205,13 +6246,32 @@ async function collectUploadFiles(form) {
 /** The text fields of one upload, for uploadPackage or (kind 'return') uploadReturn. */
 function uploadFieldsFor(item, sessionToken) {
   const fields = { sessionToken: sessionToken, clientUploadId: item.id, platform: item.platform, orderId: item.orderId, videoDuration: item.videoDuration || '' };
+  if (item.videoDuration2) fields.videoDuration2 = item.videoDuration2;
+  if (item.firstPartSaved) fields.uploadPart = '2';
   if (item.trackingNumber) fields.trackingNumber = item.trackingNumber;
   if (item.kind === 'return') Object.assign(fields, { returnCondition: item.returnCondition, returnNote: item.returnNote || '' });
   return fields;
 }
 
+/**
+ * What to send now. Two full videos in one request would come too close to Google's limit (50 MB), so a second
+ * video goes in a request of its own once the rest is saved. That request repeats the main photo: to the
+ * server it is the same upload, and it adds only what is missing.
+ */
+function uploadPartFields(item) {
+  if (item.firstPartSaved) return ['primaryPhoto', 'primaryPhotoThumb', 'productVideo2'];
+  return PPMS_UPLOAD_FILE_FIELDS.filter(name => name !== 'productVideo2');
+}
+function hasSecondPart(item, files) { return !item.firstPartSaved && !!(files && files.productVideo2); }
+
+/** How long to wait for PPMS's answer: 4 minutes, or longer when these files need it on slow Wi-Fi (0.5 Mbit/s), up to 10. */
+function uploadWaitMs(files, names) {
+  const bytes = names.reduce((sum, name) => sum + (files && files[name] && files[name].data ? files[name].data.byteLength || 0 : 0), 0);
+  return Math.min(10 * 60 * 1000, Math.max(PPMS_UPLOAD_WATCHDOG_MS, 60000 + bytes * 4 / 3 * 8 / 500));
+}
+
 /** A hidden form for google.script.run carrying one upload's fields and files. */
-function buildUploadFormFor(item, files, sessionToken) {
+function buildUploadFormFor(item, files, sessionToken, names) {
   const form = document.createElement('form');
   form.className = 'hidden';
   form.setAttribute('aria-hidden', 'true');
@@ -6221,7 +6281,7 @@ function buildUploadFormFor(item, files, sessionToken) {
     input.type = 'hidden'; input.name = name; input.value = fields[name];
     form.appendChild(input);
   });
-  PPMS_UPLOAD_FILE_FIELDS.forEach(name => {
+  names.forEach(name => {
     const input = document.createElement('input');
     input.type = 'file'; input.name = name; input.tabIndex = -1;
     const saved = files && files[name];
@@ -6239,21 +6299,23 @@ function buildUploadFormFor(item, files, sessionToken) {
 /** Send one upload (the queue's saved fields and files); resolves with the server's answer. */
 async function sendPackageUpload(item, files, sessionToken) {
   const method = item.kind === 'return' ? 'uploadReturn' : 'uploadPackage';
+  const names = uploadPartFields(item);
+  const waitMs = uploadWaitMs(files, names);
   if (PPMS_HOSTED) {
     const payload = uploadFieldsFor(item, sessionToken);
-    for (const name of PPMS_UPLOAD_FILE_FIELDS) {
+    for (const name of names) {
       const saved = files && files[name];
       if (saved && saved.data) payload[name] = { name: saved.name, type: saved.type, base64: await bytesToBase64(saved.data) };
     }
-    return callPPMS(method, [payload], { timeoutMs: PPMS_UPLOAD_WATCHDOG_MS });
+    return callPPMS(method, [payload], { timeoutMs: waitMs });
   }
-  const form = buildUploadFormFor(item, files, sessionToken);
+  const form = buildUploadFormFor(item, files, sessionToken, names);
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
       const err = new Error('PPMS did not answer in time.');
       err.ppmsNoAnswer = true;
       reject(err);
-    }, PPMS_UPLOAD_WATCHDOG_MS);
+    }, waitMs);
     try {
       google.script.run
         .withSuccessHandler(response => { clearTimeout(timer); resolve(response); })
@@ -6282,7 +6344,7 @@ function classifyUploadResult(response, error) {
     // The package is saved, but a photo or the video isn't. Keep this phone's copy and send it again:
     // the server skips the files it already has. Only files it refused for good are let go.
     const missing = (response.warnings || []).filter(w => !PPMS_REFUSED_FILE.test(w))
-      .map(w => String(w).replace(/^ADDITIONAL_0?(\d+)/, 'photo $1').replace(/^PRODUCT_VIDEO/, 'video'));
+      .map(w => String(w).replace(/^ADDITIONAL_0?(\d+)/, 'photo $1').replace(/^PRODUCT_VIDEO_2/, 'video 2').replace(/^PRODUCT_VIDEO/, 'video'));
     if (missing.length) {
       return { kind: 'retry', partial: true, message: `${missing.length === 1 ? 'One photo or video has' : missing.length + ' photos or videos have'} not been saved yet (${missing.join('; ')}).` };
     }
@@ -6299,12 +6361,17 @@ function nextRetryDelay(attempts, outcome) {
   return Math.min(5 * 60 * 1000, 15000 * Math.pow(2, Math.max(0, attempts - 1))); // 15 s, 30 s, 1 min … 5 min
 }
 
-/** Send one upload. When kept on the device, its queue entry is updated with the outcome. */
+/**
+ * Send one upload, or the next part of it. When kept on the device, its queue entry is updated with the outcome;
+ * outcome 'more' means the package is saved and its second video is next (the queue sends it).
+ */
 async function attemptUpload(item, files, kept) {
   PPMS_QUEUE_SENDING.add(item.id);
   const attempts = (item.attempts || 0) + 1;
-  Object.assign(item, { status: 'sending', attempts: attempts, lastTriedAt: Date.now() });
-  if (kept) { try { await queuePatch(item.id, { status: 'sending', attempts: attempts, lastTriedAt: item.lastTriedAt }); } catch (ignored) {} }
+  const sending = { status: 'sending', attempts: attempts, lastTriedAt: Date.now() };
+  sending.staleAt = sending.lastTriedAt + uploadWaitMs(files, uploadPartFields(item)) + 30000;
+  Object.assign(item, sending);
+  if (kept) { try { await queuePatch(item.id, sending); } catch (ignored) {} }
   renderUploadQueue();
   let response = null;
   let error = null;
@@ -6314,6 +6381,17 @@ async function attemptUpload(item, files, kept) {
   } catch (err) { error = err; }
   PPMS_QUEUE_SENDING.delete(item.id);
   let outcome = classifyUploadResult(response, error);
+  if (outcome.kind === 'saved' && hasSecondPart(item, files)) {
+    outcome = { kind: 'more', message: outcome.message };
+    const next = { status: 'waiting', firstPartSaved: true, earlierWarnings: (response && response.warnings) || [], attempts: 0, lastError: '', nextTryAt: 0 };
+    Object.assign(item, next);
+    if (!kept) return finishUploadUnkept(item, files, response);
+    try { await queueKeepSecondPart(item, files, next); } catch (ignored) {}
+    return { outcome: outcome, response: response, error: null };
+  }
+  if (outcome.kind === 'saved' && (item.earlierWarnings || []).length) { // what the first part said still has to reach the packer
+    response = Object.assign({}, response, { warnings: item.earlierWarnings.concat(response.warnings || []), message: 'Package saved. Some optional media could not be uploaded.' });
+  }
   if (kept && outcome.partial && attempts >= PPMS_PARTIAL_TRIES) outcome = { kind: 'rejected', message: outcome.message };
   if (kept) {
     try {
@@ -6329,6 +6407,20 @@ async function attemptUpload(item, files, kept) {
   return { outcome: outcome, response: response, error: error };
 }
 
+/** This browser can't keep uploads on the device: send the second video straight after the package. */
+async function finishUploadUnkept(item, files, first) {
+  const second = await attemptUpload(item, files, false);
+  if (second.outcome.kind === 'saved') return second;
+  return {
+    outcome: { kind: 'retry', partial: true, message: 'The package is saved, but its second video is not.' },
+    response: Object.assign({}, first, { message: 'Package saved, but the second video is not.', warnings: (first.warnings || []).concat('Second video: ' + second.outcome.message) }),
+    error: second.error
+  };
+}
+
+/** When an upload left as 'sending' by a closed page or another tab can be tried again. */
+function uploadStaleAt(item) { return item.staleAt || (item.lastTriedAt || 0) + PPMS_STALE_SENDING_MS; }
+
 async function loadUploadQueue() {
   const me = PPMS_USER ? String(PPMS_USER.email || '').toLowerCase() : '';
   let all = [];
@@ -6342,7 +6434,7 @@ async function loadUploadQueue() {
 function isQueueItemDue(item, now, force) {
   if (PPMS_QUEUE_SENDING.has(item.id) || item.status === 'attention') return false;
   // 'sending' with no request from this page: left by a closed page or another tab.
-  if (item.status === 'sending') return now - (item.lastTriedAt || 0) > PPMS_STALE_SENDING_MS;
+  if (item.status === 'sending') return now > uploadStaleAt(item);
   return force || (item.nextTryAt || 0) <= now;
 }
 
@@ -6366,6 +6458,7 @@ async function processUploadQueue(options) {
         continue;
       }
       const { outcome, response, error } = await attemptUpload(next, stored.files, true);
+      if (outcome.kind === 'more') continue; // its second video, unless an older upload is due first
       if (outcome.kind === 'saved') {
         if (next.kind === 'return') onReturnUploaded(next);
         if (next.kind !== 'return') sent.push(next.orderId + (response && response.packageId ? ' (' + response.packageId + ')' : ''));
@@ -6402,7 +6495,7 @@ function scheduleUploadQueue() {
   PPMS_QUEUE_TIMER = null;
   if (!PPMS_USER) return;
   const times = PPMS_QUEUE_ITEMS.filter(i => i.status !== 'attention' && !PPMS_QUEUE_SENDING.has(i.id))
-    .map(i => (i.status === 'sending' ? (i.lastTriedAt || 0) + PPMS_STALE_SENDING_MS : (i.nextTryAt || 0)));
+    .map(i => (i.status === 'sending' ? uploadStaleAt(i) : (i.nextTryAt || 0)));
   if (!times.length) return;
   let delay = Math.min(5 * 60 * 1000, Math.max(5000, Math.min(...times) - Date.now()));
   if (navigator.onLine === false) delay = Math.max(delay, 60000); // the 'online' event wakes it sooner
@@ -6428,7 +6521,9 @@ async function retryQueuedUpload(id) {
 async function discardQueuedUpload(id) {
   const item = PPMS_QUEUE_ITEMS.find(i => i.id === id);
   if (!item || PPMS_QUEUE_SENDING.has(id)) return;
-  if (!confirm(`Discard the waiting upload for Order ID ${item.orderId}? Its photos will be deleted from this device and not sent to PPMS.`)) return;
+  if (!confirm(item.firstPartSaved
+    ? `Discard the second video for Order ID ${item.orderId}? The package and its photos are already saved in PPMS; only this video will be deleted from this device.`
+    : `Discard the waiting upload for Order ID ${item.orderId}? Its photos will be deleted from this device and not sent to PPMS.`)) return;
   try { await queueRemove(id); } catch (err) { return showToast('It could not be removed. Please try again.', 'error'); }
   await loadUploadQueue();
   scheduleUploadQueue();
@@ -6441,7 +6536,7 @@ function queueStatusText(item) {
     const short = t.length > 140 ? t.slice(0, 137) + '…' : t;
     return /[.!?…]$/.test(short) ? short : short + '.';
   };
-  if (PPMS_QUEUE_SENDING.has(item.id) || (item.status === 'sending' && Date.now() - (item.lastTriedAt || 0) < PPMS_STALE_SENDING_MS)) return 'Uploading…';
+  if (PPMS_QUEUE_SENDING.has(item.id) || (item.status === 'sending' && Date.now() < uploadStaleAt(item))) return item.firstPartSaved ? 'Package saved. Uploading the second video…' : 'Uploading…';
   if (item.status === 'attention') return 'Needs attention: ' + clip(item.lastError);
   const failed = item.lastError ? 'Last try failed: ' + clip(item.lastError) + ' ' : '';
   if (navigator.onLine === false) return failed + 'Waiting for a connection.';
@@ -6508,7 +6603,8 @@ function renderUploadQueue() {
 /** One waiting upload, with what is happening to it and what can be done. */
 function queueItemHtml(item) {
   const sending = PPMS_QUEUE_SENDING.has(item.id);
-  const media = `${item.photoCount || 0} photo${item.photoCount === 1 ? '' : 's'}` + (item.hasVideo ? ', 1 video' : '');
+  const videos = item.videoCount === undefined ? (item.hasVideo ? 1 : 0) : item.videoCount; // hasVideo: saved by an older version
+  const media = item.firstPartSaved ? 'second video' : `${item.photoCount || 0} photo${item.photoCount === 1 ? '' : 's'}` + (videos ? `, ${videos} video${videos === 1 ? '' : 's'}` : '');
   const saved = new Date(item.createdAt || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   const actions = [];
   if (item.status === 'attention' && item.duplicatePackageId) actions.push(`<button type="button" class="btn btn-light btn-sm" onclick="openPackage('${escapeAttr(item.duplicatePackageId)}')">Open existing</button>`);
@@ -6700,7 +6796,7 @@ function openPackage(packageId) {
   const known = knownPackages[packageId];
   renderDetailHeading(known || { packageId: packageId, orderId: 'Loading…' });
   const tiles = '<div class="skeleton skeleton-tile"></div>'.repeat(Math.max(1, known ? Number(known.photoCount) + Number(known.videoCount) || 1 : 2));
-  document.getElementById('packageDetailContent').innerHTML = `<div class="panel" aria-busy="true"><div class="panel-head"><h3>Photos and video</h3></div><div class="media-gallery">${tiles}</div></div>`;
+  document.getElementById('packageDetailContent').innerHTML = `<div class="panel" aria-busy="true"><div class="panel-head"><h3>Photos and videos</h3></div><div class="media-gallery">${tiles}</div></div>`;
   // Ask for the photos at the same time as the details instead of after them.
   PPMS_PHOTO_REQUEST = { packageId: packageId, promise: requestPackagePhotos(packageId) };
   runPPMS('getPackageDetails', [packageId], pkg => {
@@ -6723,7 +6819,8 @@ function renderDetailHeading(p) {
   document.getElementById('detailSubheading').innerHTML = platform + `<span>${escapeHtml(p.returnOnly ? 'Return only' : p.packageId)}</span>` + status;
 }
 
-const PPMS_MEDIA_SLOTS = [['PRIMARY', 'Primary photo'], ['ADDITIONAL_02', 'Photo 2'], ['ADDITIONAL_03', 'Photo 3'], ['ADDITIONAL_04', 'Photo 4'], ['ADDITIONAL_05', 'Photo 5'], ['PRODUCT_VIDEO', 'Product video']];
+const PPMS_MEDIA_SLOTS = [['PRIMARY', 'Primary photo'], ['ADDITIONAL_02', 'Photo 2'], ['ADDITIONAL_03', 'Photo 3'], ['ADDITIONAL_04', 'Photo 4'], ['ADDITIONAL_05', 'Photo 5'], ['PRODUCT_VIDEO', 'Product video'], ['PRODUCT_VIDEO_2', 'Product video 2']];
+function isVideoSlot(role) { return /^PRODUCT_VIDEO/.test(role); }
 function mediaSlotLabel(role) {
   const slot = PPMS_MEDIA_SLOTS.find(s => s[0] === role);
   return slot ? slot[1] : String(role || 'Photo').replace(/_/g, ' ');
@@ -6786,7 +6883,7 @@ function renderPackageDetails(pkg) {
       : `<div class="panel"><h3>Package actions</h3><p class="muted">Archive this package to remove it from the default repository results. You can restore it later.</p><button class="btn btn-light" type="button" onclick="archiveCurrentPackage('${packageIdAttr}')">Archive package</button></div>`;
   document.getElementById('packageDetailContent').innerHTML = `
     <div class="detail-grid"><div>
-      <div class="panel"><div class="panel-head"><div><h3>Photos and video</h3><p>${mediaCountText(pkg)}</p></div></div><div class="media-gallery">${gallery}</div></div>
+      <div class="panel"><div class="panel-head"><div><h3>Photos and videos</h3><p>${mediaCountText(pkg)}</p></div></div><div class="media-gallery">${gallery}</div></div>
       ${returnPanels}
       <div class="panel"><div class="panel-head"><div><h3>Package information</h3></div></div>
         <div class="detail-info"><div class="detail-packer"><span class="person-avatar" aria-hidden="true">${escapeHtml(packer.charAt(0).toUpperCase())}</span><span><small>Packed by</small><strong>${escapeHtml(packer)}</strong>${pkg.createdBy && packer !== pkg.createdBy ? `<span class="detail-email">${escapeHtml(pkg.createdBy)}</span>` : ''}</span></div><div class="detail-order"><span><small>Order ID</small><strong>${escapeHtml(pkg.orderId)}</strong>${orderIdNoteHtml(pkg, canManage)}</span><span class="detail-order-actions">${canManage && !isArchived ? '<button type="button" class="btn btn-light btn-sm" onclick="openOrderFix()">Correct</button>' : ''}<button type="button" class="btn btn-light btn-sm" onclick="copyText(activePackageRecord.orderId, 'Order ID copied.')">Copy</button></span></div>${pkg.trackingNumber ? `<div class="detail-order"><span><small>Tracking number</small><strong>${escapeHtml(pkg.trackingNumber)}</strong></span><button type="button" class="btn btn-light btn-sm" onclick="copyText(activePackageRecord.trackingNumber, 'Tracking number copied.')">Copy</button></div>` : ''}<div><small>Platform</small><strong><i class="platform-dot ${platformBrandClass(pkg.platform)}" aria-hidden="true"></i>${escapeHtml(pkg.platform)}</strong></div><div><small>Packed on</small><strong>${escapeHtml(formatShortDateTime(pkg.createdAt))}</strong></div><div><small>Package ID</small><strong>${escapeHtml(pkg.packageId)}</strong></div><div><small>Drive folder</small><strong>${escapeHtml(pkg.storageYear + '/' + pkg.storageDate)}</strong></div></div>
@@ -6795,7 +6892,7 @@ function renderPackageDetails(pkg) {
     <div>
       ${archivedNotice}
       ${canPreview ? proofPanelHtml(pkg) : ''}
-      ${canUpload && emptySlots.length ? `<div class="panel"><div class="panel-head"><div><h3>Add a photo or video</h3><p>A package can have 5 photos and 1 video.</p></div></div><form id="addMediaForm" class="add-media-form" onsubmit="submitAdditionalMedia(event)"><input type="hidden" name="sessionToken" value=""><input type="hidden" name="packageId" value="${escapeAttr(pkg.packageId)}"><input type="hidden" name="videoDuration" id="additionalVideoDuration" value=""><input type="file" class="hidden" name="mediaThumb" id="additionalMediaThumb" tabindex="-1" aria-hidden="true"><select name="mediaRole" id="additionalRole" aria-label="Save as">${emptySlots.map(slot => `<option value="${slot[0]}">${slot[1]}</option>`).join('')}</select><label class="btn btn-secondary file-pick" for="additionalMediaFile"><svg class="btn-icon" aria-hidden="true"><use href="#i-camera"/></svg><span id="additionalMediaName">Choose a photo or video</span></label><input class="file-input" type="file" name="mediaFile" id="additionalMediaFile" accept="image/jpeg,image/png,video/mp4,video/quicktime" onchange="onAdditionalFileChosen(this)"><button class="btn btn-primary" type="submit" id="addMediaBtn" disabled>Upload</button><div id="additionalResult" class="inline-result hidden"></div></form></div>` : ''}
+      ${canUpload && emptySlots.length ? `<div class="panel"><div class="panel-head"><div><h3>Add a photo or video</h3><p>A package can have 5 photos and 2 videos of up to ${PPMS_VIDEO_MAX_SECONDS} seconds.</p></div></div><form id="addMediaForm" class="add-media-form" onsubmit="submitAdditionalMedia(event)"><input type="hidden" name="sessionToken" value=""><input type="hidden" name="packageId" value="${escapeAttr(pkg.packageId)}"><input type="hidden" name="videoDuration" id="additionalVideoDuration" value=""><input type="file" class="hidden" name="mediaThumb" id="additionalMediaThumb" tabindex="-1" aria-hidden="true"><select name="mediaRole" id="additionalRole" aria-label="Save as">${emptySlots.map(slot => `<option value="${slot[0]}">${slot[1]}</option>`).join('')}</select><label class="btn btn-secondary file-pick" for="additionalMediaFile"><svg class="btn-icon" aria-hidden="true"><use href="#i-camera"/></svg><span id="additionalMediaName">Choose a photo or video</span></label><input class="file-input" type="file" name="mediaFile" id="additionalMediaFile" accept="image/jpeg,image/png,video/mp4,video/quicktime" onchange="onAdditionalFileChosen(this)"><button class="btn btn-primary" type="submit" id="addMediaBtn" disabled>Upload</button><div id="additionalResult" class="inline-result hidden"></div></form></div>` : ''}
       ${canUpload ? `<div class="panel"><h3>Parcel returned?</h3><p class="muted">Take photos of what came back. They are kept with the packing photos of this order.</p><button class="btn btn-light" type="button" onclick="recordReturnOfPackage()"><svg class="btn-icon"><use href="#i-return"/></svg> Record a return</button></div>` : ''}
       ${actionsPanel}
     </div></div>`;
@@ -6933,7 +7030,7 @@ function proofPanelHtml(pkg) {
       <button class="btn btn-primary" type="button" id="proofPdfBtn" onclick="downloadProof('pdf')"><svg class="btn-icon"><use href="#i-download"/></svg><span>PDF report</span></button>
       <button class="btn btn-light" type="button" id="proofZipBtn" onclick="downloadProof('zip')"><svg class="btn-icon"><use href="#i-download"/></svg><span>ZIP with files</span></button>
     </div>
-    <small class="proof-hint">PDF: one file with the details and photos. ZIP: the PDF plus the original ${hasVideo ? 'photos and video' : 'photos'}${hasVideo ? ' (the video is only in the ZIP)' : ''}.${returns.length && !pkg.returnOnly ? ' Both include the returned parcel.' : ''}</small>
+    <small class="proof-hint">PDF: one file with the details and photos. ZIP: the PDF plus the original ${hasVideo ? 'photos and videos (videos are only in the ZIP)' : 'photos'}.${returns.length && !pkg.returnOnly ? ' Both include the returned parcel.' : ''}</small>
     <div id="proofResult" class="proof-result hidden" aria-live="polite"></div></div>`;
 }
 
@@ -7176,10 +7273,10 @@ function onAdditionalFileChosen(input) {
     note.textContent = photoProblemText(problem) + ' Choose another one, or tap Upload to keep it.';
   });
   const isVideo = /^video\//.test(file.type);
-  if (isVideo === (role.value === 'PRODUCT_VIDEO')) return;
-  const slot = Array.from(role.options).find(o => (o.value === 'PRODUCT_VIDEO') === isVideo);
+  if (isVideo === isVideoSlot(role.value)) return;
+  const slot = Array.from(role.options).find(o => isVideoSlot(o.value) === isVideo);
   if (slot) { role.value = slot.value; return; }
-  showToast(isVideo ? 'This package already has a video.' : 'This package already has 5 photos.', 'error');
+  showToast(isVideo ? 'This package already has 2 videos.' : 'This package already has 5 photos.', 'error');
   input.value = '';
   onAdditionalFileChosen(input);
 }
@@ -7191,11 +7288,11 @@ async function submitAdditionalMedia(event) {
   const role = document.getElementById('additionalRole').value;
   if (!input.files || !input.files[0]) return;
   const file = input.files[0];
-  if (role === 'PRODUCT_VIDEO' && file.size > 20 * 1024 * 1024) return showToast('Video must be 20 MB or smaller.', 'error');
-  if (role === 'PRODUCT_VIDEO') {
+  if (isVideoSlot(role) && file.size > PPMS_VIDEO_MAX_BYTES) return showToast('Video must be 20 MB or smaller.', 'error');
+  if (isVideoSlot(role)) {
     try {
       const duration = await readVideoDuration(file);
-      if (duration > 30) return showToast('Product video must be 30 seconds or shorter.', 'error');
+      if (videoTooLong(duration)) return showToast(`Product video must be ${PPMS_VIDEO_MAX_SECONDS} seconds or shorter.`, 'error');
       document.getElementById('additionalVideoDuration').value = String(duration.toFixed(2));
     } catch (err) {
       return showToast('The selected video could not be checked. Please choose another file.', 'error');
@@ -7204,7 +7301,7 @@ async function submitAdditionalMedia(event) {
   const button = document.getElementById('addMediaBtn');
   button.disabled = true; button.textContent = 'Uploading…';
   const thumbInput = document.getElementById('additionalMediaThumb');
-  const prepare = role === 'PRODUCT_VIDEO'
+  const prepare = isVideoSlot(role)
     ? prepareThumbnailInput(null, thumbInput)
     : replaceInputFile(input, activePackageRecord ? photoStampFor(activePackageRecord.orderId, activePackageRecord.platform) : null)
       .then(() => prepareThumbnailInput(input, thumbInput));
@@ -8596,10 +8693,10 @@ async function onReturnVideo(input) {
   const file = input.files && input.files[0];
   input.value = '';
   if (!file) return;
-  if (file.size > 20 * 1024 * 1024) return showToast('The video must be 20 MB or smaller. Record a shorter one.', 'error');
+  if (file.size > PPMS_VIDEO_MAX_BYTES) return showToast('The video must be 20 MB or smaller. Record a shorter one.', 'error');
   try {
     const duration = await readVideoDuration(file);
-    if (duration > 30) return showToast('The video must be 30 seconds or shorter.', 'error');
+    if (videoTooLong(duration)) return showToast(`The video must be ${PPMS_VIDEO_MAX_SECONDS} seconds or shorter.`, 'error');
     RETURN.video = { file: file, duration: duration };
     renderReturn();
   } catch (err) { showToast('The video could not be checked. Please choose another one.', 'error'); }
@@ -8731,7 +8828,7 @@ async function saveReturn() {
   const item = {
     id: draft.id, kind: 'return', owner: PPMS_RETURN_OWNER + String(PPMS_USER.email || '').toLowerCase(), platform: draft.platform, orderId: draft.orderId,
     returnCondition: draft.condition, returnNote: document.getElementById('returnNote').value.trim(), videoDuration: draft.video ? draft.video.duration.toFixed(2) : '',
-    photoCount: draft.photos.length, hasVideo: !!draft.video, createdAt: Date.now(), attempts: 0, status: 'waiting', lastError: '', nextTryAt: 0, lastTriedAt: 0
+    photoCount: draft.photos.length, videoCount: draft.video ? 1 : 0, createdAt: Date.now(), attempts: 0, status: 'waiting', lastError: '', nextTryAt: 0, lastTriedAt: 0
   };
   let kept = false;
   try { await queueAdd(item, files); kept = true; } catch (ignored) {}
