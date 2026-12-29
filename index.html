@@ -1485,6 +1485,62 @@ button.recent-item:focus-visible{outline:2px solid var(--primary);outline-offset
 .photo-warning-hint{display:block}
 /* Messages on the Upload form appear above the Save button, not on top of it */
 @media(max-width:700px){body:not(.fast-capture-open):has(#page-upload.active) .toast-host{bottom:calc(162px + env(safe-area-inset-bottom))}}
+/* ---------- Returned parcels ---------- */
+.recent-list{grid-template-columns:minmax(0,1fr)} /* long names and notes are cut short instead of widening the page */
+.return-form{max-width:720px}
+.return-form .field{margin:0}
+#returnFind{display:grid;gap:14px}
+.return-draft{display:grid;gap:18px}
+.return-form > .inline-result{margin:0 0 16px}
+.field-title{display:block;margin-bottom:8px;font-size:13px;font-weight:700;color:#46546b}
+.field-title em{color:#d92d20;font-style:normal}
+.return-order{display:grid;gap:10px;padding:14px;border:1px solid #dfe5ef;border-radius:14px;background:#f8fafd}
+.return-order p{margin:0;font-size:14px;line-height:1.5;color:#475467}
+.return-order-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.return-order-head small,.return-strip-label{font-size:12.5px;color:#667085}
+.return-order-head strong{display:block;margin:2px 0 4px;font-size:19px;color:#162033;overflow-wrap:anywhere}
+.return-order-head .platform-label{font-size:13.5px}
+.return-before{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.return-before .btn{flex:none}
+.return-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.return-photo{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#eef1f5}
+.return-photo.has-problem{box-shadow:0 0 0 3px #f79009}
+.return-photo-open{all:unset;display:block;width:100%;height:100%;cursor:pointer}
+.return-photo-open:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+.return-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.return-photo-remove{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.return-photo-remove::before{content:"";position:absolute;inset:7px;border-radius:50%;background:rgba(16,24,40,.72);z-index:-1}
+.return-photo-remove{z-index:1}
+.return-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.return-new{position:relative}
+.field label.return-add{display:grid;place-content:center;justify-items:center;gap:6px;aspect-ratio:1;border:1.5px dashed #9db0e4;border-radius:12px;background:#f3f6ff;color:var(--primary);font-size:13px;font-weight:700;text-align:center;cursor:pointer}
+.return-add svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8}
+.return-input:focus-visible ~ .return-strip .return-add{outline:2px solid var(--primary);outline-offset:2px}
+.return-more{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-top:6px}
+.field .return-more label.link-button,.return-more .link-button{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:650;color:var(--primary);cursor:pointer}
+.return-video{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:#344054}
+.return-conditions{display:flex;flex-wrap:wrap;gap:9px}
+.return-condition{min-height:46px;padding:9px 16px;border:1.5px solid #d0d7e4;border-radius:12px;background:#fff;color:#344054;font:inherit;font-size:14.5px;font-weight:650;cursor:pointer}
+.return-condition.selected{border-color:var(--primary);background:var(--primary);color:#fff}
+.return-condition:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.return-actions{display:flex;justify-content:flex-end;gap:10px}
+.return-actions .btn{min-height:48px;font-size:15px}
+.return-tag{flex:none;padding:5px 11px;border-radius:20px;background:#eef1f6;color:#475467;font-size:12.5px;font-weight:700;white-space:nowrap}
+.return-tag.is-ok{background:#e7f6ee;color:#05603a}
+.return-tag.is-bad{background:#fef0e6;color:#93370d}
+.return-panel{scroll-margin-top:90px;border-left:4px solid #f79009}
+.return-note{margin:0 0 14px;padding:10px 13px;border-radius:11px;background:#f6f8fb;color:#344054;font-size:14px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.return-remove{margin-top:14px}
+.return-search{display:flex;gap:10px;margin-bottom:8px}
+.return-row-note{color:#475467}
+#returnsMore{margin-top:12px}
+#returnsWaiting{margin-bottom:10px}
+@media(max-width:700px){
+  .return-actions{display:grid;grid-template-columns:auto 1fr}
+  #returnFind .btn{min-height:52px;font-size:15px}
+  .return-actions .btn{min-height:54px;font-size:16px}
+  .return-search .search-box{min-width:0}
+}
 </style>
 
 </head>
@@ -1505,6 +1561,7 @@ button.recent-item:focus-visible{outline:2px solid var(--primary);outline-offset
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></symbol>
+    <symbol id="i-return" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
@@ -1563,6 +1620,7 @@ button.recent-item:focus-visible{outline:2px solid var(--primary);outline-offset
         <button class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')"><svg class="nav-icon"><use href="#i-grid"/></svg><span class="nav-text">Dashboard</span></button>
         <button class="nav-item" data-page="upload" data-role="Administrator,Warehouse Supervisor,Packing Staff" onclick="navigate('upload')"><svg class="nav-icon"><use href="#i-upload"/></svg><span class="nav-text">Upload Package</span><span class="nav-badge hidden" data-queue-badge></span><span class="nav-shortcut">NEW</span></button>
         <button class="nav-item" data-page="repository" onclick="navigate('repository')"><svg class="nav-icon"><use href="#i-archive"/></svg><span class="nav-text">Package Repository</span></button>
+        <button class="nav-item" data-page="returns" onclick="navigate('returns')"><svg class="nav-icon"><use href="#i-return"/></svg><span class="nav-text">Returns</span></button>
         <button class="nav-item" data-page="ordercheck" data-role="Administrator,Warehouse Supervisor" onclick="navigate('ordercheck')"><svg class="nav-icon"><use href="#i-photo"/></svg><span class="nav-text">Missing Photos</span></button>
         <button class="nav-item" data-page="reports" data-role="Administrator,Warehouse Supervisor" onclick="navigate('reports')"><svg class="nav-icon"><use href="#i-chart"/></svg><span class="nav-text">Reports</span></button>
         <div class="nav-separator" data-role="Administrator,Warehouse Supervisor"></div>
@@ -1692,6 +1750,38 @@ button.recent-item:focus-visible{outline:2px solid var(--primary);outline-offset
       <section class="page" id="page-details">
         <div class="page-intro details-intro"><button class="btn btn-secondary btn-sm" id="detailsBack" onclick="navigate(detailsBackPage, { back: true })">← Back to repository</button><div><div class="eyebrow">PACKAGE RECORD</div><h2 id="detailHeading">Package details</h2><p id="detailSubheading"></p></div></div>
         <div id="packageDetailContent"></div>
+      </section>
+
+      <section class="page" id="page-returns">
+        <div class="page-intro"><div class="eyebrow">RETURNS</div><h2>Returned parcels</h2><p>Take photos of what came back. They are kept with the packing photos of the order.</p></div>
+        <div class="panel return-form" data-role="Administrator,Warehouse Supervisor,Packing Staff">
+          <div id="returnResult" class="inline-result hidden" role="status"></div>
+          <form id="returnFind" onsubmit="findReturnOrder(event)">
+            <div class="field"><label for="returnOrderId">Order ID of the returned parcel</label><div class="input-with-icon order-input-wrap"><svg><use href="#i-scan"/></svg><input id="returnOrderId" type="text" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="Scan or type Order ID" maxlength="120"><button type="button" class="scan-camera-btn hidden" id="returnScanBtn" onclick="startMobileBarcodeScan(true)" aria-label="Scan barcode using phone camera" title="Scan barcode using phone camera"><svg><use href="#i-camera"/></svg></button></div><small>Use the Order ID, not the tracking number of the return.</small></div>
+            <button type="submit" class="btn btn-primary">Find order</button>
+          </form>
+          <div id="returnDraft" class="return-draft hidden">
+            <div id="returnOrder" class="return-order"></div>
+            <div id="returnPlatforms" class="field hidden"><span class="field-title" id="returnPlatformLabel">Platform <em>*</em></span><div class="platform-quick-picks" role="group" aria-labelledby="returnPlatformLabel"><button type="button" class="platform-pick brand-shopee" data-platform="Shopee" aria-pressed="false" onclick="chooseReturnPlatform('Shopee')">Shopee</button><button type="button" class="platform-pick brand-lazada" data-platform="Lazada" aria-pressed="false" onclick="chooseReturnPlatform('Lazada')">Lazada</button><button type="button" class="platform-pick brand-tiktok" data-platform="TikTok Shop" aria-pressed="false" onclick="chooseReturnPlatform('TikTok Shop')">TikTok Shop</button><button type="button" class="platform-pick brand-website" data-platform="Website" aria-pressed="false" onclick="chooseReturnPlatform('Website')">Website</button></div></div>
+            <div class="field return-new"><span class="field-title">Photos of what came back <em>*</em></span>
+              <input class="return-input" type="file" id="returnCamera" accept="image/jpeg,image/png" capture="environment" onchange="onReturnPhotos(this)" aria-label="Take a photo of the returned parcel">
+              <input class="return-input" type="file" id="returnGallery" accept="image/jpeg,image/png" multiple onchange="onReturnPhotos(this)" aria-label="Choose saved photos">
+              <input class="return-input" type="file" id="returnVideoInput" accept="video/mp4,video/quicktime,video/webm" onchange="onReturnVideo(this)" aria-label="Add a video of up to 30 seconds">
+              <div id="returnPhotos" class="return-strip"></div>
+              <div id="returnPhotoWarning"></div>
+              <div id="returnMore" class="return-more"></div>
+            </div>
+            <div class="field"><span class="field-title" id="returnConditionLabel">Condition <em>*</em></span><div id="returnConditions" class="return-conditions" role="group" aria-labelledby="returnConditionLabel"></div></div>
+            <div class="field"><label for="returnNote">Note (optional)</label><textarea id="returnNote" rows="2" maxlength="500" placeholder="For example: box crushed, one item missing"></textarea></div>
+            <div class="return-actions"><button type="button" class="btn btn-light" onclick="cancelReturn()">Cancel</button><button type="button" class="btn btn-primary" id="returnSaveBtn" onclick="saveReturn()">Save return</button></div>
+          </div>
+        </div>
+        <div class="panel"><div class="panel-head"><div><h3>Recent returns</h3><p>Tap a return to see its photos</p></div></div>
+          <form class="return-search" onsubmit="searchReturns(event)"><div class="search-box"><svg><use href="#i-search"/></svg><input id="returnsQuery" type="search" placeholder="Order ID" autocomplete="off" maxlength="120" aria-label="Find a return by Order ID"><button type="button" onclick="clearReturnsSearch()" aria-label="Clear search">×</button></div><button type="submit" class="btn btn-light">Search</button></form>
+          <ul id="returnsWaiting" class="upload-queue-list hidden" aria-label="Returns waiting to upload"></ul>
+          <div id="returnsList" class="recent-list"></div>
+          <button type="button" class="btn btn-light btn-sm hidden" id="returnsMore" onclick="loadReturns(true)">Show more</button>
+        </div>
       </section>
 
       <section class="page" id="page-ordercheck">
@@ -1824,7 +1914,7 @@ button.recent-item:focus-visible{outline:2px solid var(--primary);outline-offset
     </div>
   </div>
   <div id="toastHost" class="toast-host"></div>
-  <script>window.PPMS_HOSTED = Object.freeze({"apiUrl":"https://script.google.com/macros/s/AKfycbwIgmKnEBVebh2EAv19Ai1fv5XA7WWg9X72YHg-ZvNV_1P0Bjz8v_GlZ7AnS1p8Kuo4xQ/exec","api":1,"build":"2026-12-29 01:33 UTC 04f313e"});</script>
+  <script>window.PPMS_HOSTED = Object.freeze({"apiUrl":"https://script.google.com/macros/s/AKfycbwIgmKnEBVebh2EAv19Ai1fv5XA7WWg9X72YHg-ZvNV_1P0Bjz8v_GlZ7AnS1p8Kuo4xQ/exec","api":1,"build":"2026-12-29 02:00 UTC 8970528"});</script>
 <script>
 let PPMS_USER = null;
 let PPMS_PLATFORMS = [];
@@ -2060,6 +2150,7 @@ async function loadAuthenticatedWorkspace(sessionToken, preloaded) {
     setTimeout(loadStorage, 1500); // after the workspace has drawn; cached on the server for 30 minutes
     PPMS_STAMP_PHOTOS = data.stampPhotos !== false;
     PPMS_CHECK_PHOTOS = data.checkPhotos !== false;
+    PPMS_RETURN_CONDITIONS = data.returnConditions || PPMS_RETURN_CONDITIONS;
     PPMS_HOSTED_APP_URL = data.hostedAppUrl || '';
     document.getElementById('authScreen').classList.add('hidden');
     document.getElementById('appLoading').classList.add('hidden');
@@ -2103,6 +2194,7 @@ function clearLocalSession() {
   renderUploadQueue();
   resetOrderCheck();
   resetRepositoryList();
+  resetReturns();
 }
 
 function showAuthScreen(mode, message, messageType) {
@@ -2266,6 +2358,7 @@ function navigate(page, options) {
     details:['Package Details','View package media and upload history.'],
     reports:['Reports','Monitor package and media totals.'],
     ordercheck:['Missing-Photo Check','Find orders without photos.'],
+    returns:['Returns','Photos of returned parcels.'],
     users:['User Management','Manage approved employees and roles.'],
     logs:['Activity Logs','Review recent system activity.']
   };
@@ -2274,10 +2367,12 @@ function navigate(page, options) {
   if (pageCrumb) pageCrumb.textContent = titles[page][0];
   document.getElementById('pageSubtitle').textContent = titles[page][1];
   closeSidebar();
-  if (page !== 'upload') { stopMobileBarcodeScan(); closeFastCapture(true); }
+  stopMobileBarcodeScan();
+  if (page !== 'upload') closeFastCapture(true);
   if (page === 'dashboard' && !(options && options.skipLoad)) refreshDashboard();
   if (page === 'repository' && !(back && repositoryShown && !repositoryStale)) loadRepository(back ? repositoryPage : 1);
   if (page === 'reports') loadReports();
+  if (page === 'returns') openReturnsPage(back);
   if (page === 'users') loadUsers();
   if (page === 'logs') loadLogs();
   if (page === 'upload') {
@@ -2300,7 +2395,7 @@ function setPlatform(platform) {
 
 function syncPlatformPicks() {
   const selected = document.getElementById('platform')?.value || '';
-  document.querySelectorAll('.platform-pick').forEach(button => {
+  document.querySelectorAll('#uploadForm .platform-pick').forEach(button => {
     const active = button.dataset.platform === selected;
     button.classList.toggle('selected', active);
     button.setAttribute('aria-pressed', active ? 'true' : 'false');
@@ -2717,15 +2812,22 @@ function rememberCodeChoice(platform, code) {
     localStorage.setItem(PPMS_CODE_PREF_KEY, JSON.stringify(prefs));
   } catch (ignored) {}
 }
+const PPMS_ANY_PLATFORM = '*'; // Returns page: which platform the order is from isn't known until PPMS finds it
+/** The codes that look like Order IDs usually do on this platform (or on any); null when PPMS hasn't learned that yet. */
+function usualOrderCodes(codes, platform) {
+  const prefs = orderCodePrefs();
+  const kinds = platform === PPMS_ANY_PLATFORM ? Object.values(prefs) : prefs[platform] ? [prefs[platform]] : [];
+  return kinds.length ? codes.filter(code => kinds.some(kind => code.format === kind.format && code.value.length === kind.length)) : null;
+}
 /** { code } when the Order ID is clear, otherwise { choices, hint } for the packer to tap. */
 function pickOrderCode(codes, platform) {
-  const pref = platform ? orderCodePrefs()[platform] : null;
-  const usual = pref ? codes.filter(code => code.format === pref.format && code.value.length === pref.length) : [];
-  if (usual.length === 1) return { code: usual[0] };
-  if (codes.length === 1 && !pref) return { code: codes[0] };
+  const usual = usualOrderCodes(codes, platform);
+  if (usual && usual.length === 1) return { code: usual[0] };
+  if (codes.length === 1 && !usual) return { code: codes[0] };
   const choices = codes.slice(0, 6);
-  if (codes.length === 1) return { choices: choices, hint: `This code doesn’t look like your usual ${platform} Order IDs. Tap it if it’s right.` };
-  return { choices: choices, hint: `${codes.length} codes found. Tap the Order ID${platform ? ': PPMS remembers it for ' + platform : ''}.` };
+  const name = platform === PPMS_ANY_PLATFORM ? '' : platform;
+  if (codes.length === 1) return { choices: choices, hint: `This code doesn’t look like your usual ${name ? name + ' ' : ''}Order IDs. Tap it if it’s right.` };
+  return { choices: choices, hint: `${codes.length} codes found. Tap the Order ID${name ? ': PPMS remembers it for ' + name : ''}.` };
 }
 function codeFormatLabel(format) {
   return ({ code_128: 'Code 128 barcode', code_39: 'Code 39 barcode', ean_13: 'EAN-13 barcode', ean_8: 'EAN-8 barcode', upc_a: 'UPC-A barcode',
@@ -2813,9 +2915,8 @@ function makeLivePicker(platform) {
     if (now - lastAt > 1500) { seen = new Map(); since = now; } // nothing seen for a while: a new aim
     lastAt = now;
     codes.forEach(code => seen.set(code.value, code));
-    const pref = platform ? orderCodePrefs()[platform] : null;
-    if (pref) {
-      const usual = codes.filter(code => code.format === pref.format && code.value.length === pref.length);
+    const usual = usualOrderCodes(codes, platform);
+    if (usual) {
       if (usual.length === 1) return { code: usual[0] };
       if (now - since < PPMS_LIVE_AIM_MS) return null;
     }
@@ -2895,21 +2996,24 @@ if (PPMS_SCAN_CHECK) {
   }, 500);
 }
 
-/* ---------- Upload form: the camera button next to Order ID ----------
+/* ---------- The camera button next to Order ID (Upload form and Returns page) ----------
  * On the hosted page it opens a live scanner: point the camera at the label, it beeps. Inside Google's
  * page, or when the camera can't start, it opens the camera app and reads the barcode from the photo. */
 let PPMS_FORM_CODE_CHOICES = [];
-const FORM_SCAN = { stream: null, timer: null, picker: null, audio: null, useCameraApp: false };
+const FORM_SCAN = { stream: null, timer: null, picker: null, audio: null, useCameraApp: false, forReturn: false };
+function scanPlatform() { return FORM_SCAN.forReturn ? PPMS_ANY_PLATFORM : document.getElementById('platform').value; }
 function updateCameraScannerAvailability() {
-  const button = document.getElementById('scanCameraBtn');
-  if (!button) return;
   getBarcodeDetector().then(detector => {
-    button.classList.toggle('hidden', !detector);
-    button.setAttribute('aria-hidden', detector ? 'false' : 'true');
+    ['scanCameraBtn', 'returnScanBtn'].forEach(id => {
+      const button = document.getElementById(id);
+      button.classList.toggle('hidden', !detector);
+      button.setAttribute('aria-hidden', detector ? 'false' : 'true');
+    });
   });
 }
 
-async function startMobileBarcodeScan() {
+async function startMobileBarcodeScan(forReturn) {
+  FORM_SCAN.forReturn = !!forReturn;
   if (!FORM_SCAN.useCameraApp && liveCameraPossible() && await getBarcodeDetector()) {
     startLiveFormScan();
     return;
@@ -2942,7 +3046,7 @@ async function startLiveFormScan() {
   }
   if (modal.classList.contains('hidden')) { stopCameraStream(camera.stream, video); return; } // closed while starting
   FORM_SCAN.stream = camera.stream;
-  FORM_SCAN.picker = makeLivePicker(document.getElementById('platform').value);
+  FORM_SCAN.picker = makeLivePicker(scanPlatform());
   const detector = await getBarcodeDetector();
   const stream = camera.stream;
   const loop = async () => {
@@ -2959,7 +3063,7 @@ async function startLiveFormScan() {
 }
 
 function onLiveFormPick(pick) {
-  const platform = document.getElementById('platform').value;
+  const platform = scanPlatform();
   const audio = FORM_SCAN.audio;
   FORM_SCAN.audio = null; // closed below, once the beep has played
   if (pick.code) {
@@ -2993,7 +3097,7 @@ async function onScanLabelFile(input) {
   const file = input.files && input.files[0];
   input.value = '';
   if (!file) return;
-  const button = document.getElementById('scanCameraBtn');
+  const button = document.getElementById(FORM_SCAN.forReturn ? 'returnScanBtn' : 'scanCameraBtn');
   button.disabled = true;
   button.classList.add('is-busy');
   let codes = [];
@@ -3011,7 +3115,7 @@ async function onScanLabelFile(input) {
   }
   if (codes === null) return showToast('This browser can’t read barcodes. Use a paired scanner or type the Order ID.', 'error');
   if (!codes.length) return showToast('No barcode found in that photo. Take it closer to the label, with good light, or type the Order ID.', 'error');
-  const platform = document.getElementById('platform').value;
+  const platform = scanPlatform();
   const pick = pickOrderCode(codes, platform);
   if (pick.code) return fillScannedOrderId(pick.code, platform);
   PPMS_FORM_CODE_CHOICES = pick.choices;
@@ -3028,10 +3132,15 @@ function chooseFormCode(index) {
   const code = PPMS_FORM_CODE_CHOICES[index];
   if (!code) return;
   stopMobileBarcodeScan();
-  fillScannedOrderId(code, document.getElementById('platform').value);
+  fillScannedOrderId(code, scanPlatform());
 }
 
 function fillScannedOrderId(code, platform) {
+  if (FORM_SCAN.forReturn) {
+    if (navigator.vibrate) navigator.vibrate(25);
+    setReturnOrder(code.value, '', code);
+    return;
+  }
   const order = document.getElementById('orderId');
   order.value = code.value;
   order.dispatchEvent(new Event('input', { bubbles: true }));
@@ -3282,8 +3391,8 @@ function photoStampFor(orderId, platform) {
 /** Fit the stamp's two lines to the photo's width: font size, band height, and the text itself. */
 function layoutPhotoStamp(ctx, width, stamp) {
   const lines = [
-    { text: 'Order ' + stamp.orderId + (stamp.platform ? '  ·  ' + stamp.platform : ''), weight: 800 },
-    { text: formatStampTime((stamp.takenAt || Date.now()) + PPMS_CLOCK_OFFSET) + (stamp.by ? '  ·  Packed by ' + stamp.by : ''), weight: 500 }
+    { text: (stamp.returned ? 'Returned order ' : 'Order ') + stamp.orderId + (stamp.platform ? '  ·  ' + stamp.platform : ''), weight: 800 },
+    { text: formatStampTime((stamp.takenAt || Date.now()) + PPMS_CLOCK_OFFSET) + (stamp.by ? '  ·  ' + (stamp.returned ? 'Received by ' : 'Packed by ') + stamp.by : ''), weight: 500 }
   ];
   let size = Math.round(Math.max(14, Math.min(46, width * 0.036)));
   const pad = Math.round(size * 0.75);
@@ -3381,7 +3490,7 @@ async function submitPackage(event) {
   const primary = document.getElementById('primaryPhoto');
   if (!platform || !orderId) return showToast('Select a platform and enter the Order ID.', 'error');
   if (!primary.files || !primary.files[0]) return showToast('The primary package photo is required.', 'error');
-  const alreadyWaiting = PPMS_QUEUE_ITEMS.find(i => i.platform === platform && normalizeOrderIdClient(i.orderId) === normalizeOrderIdClient(orderId));
+  const alreadyWaiting = PPMS_QUEUE_ITEMS.find(i => i.kind !== 'return' && i.platform === platform && normalizeOrderIdClient(i.orderId) === normalizeOrderIdClient(orderId));
   if (alreadyWaiting) return showToast(`Order ID ${orderId} (${platform}) is already waiting to upload on this device.`, 'error');
   const video = document.getElementById('productVideo');
   if (video.files[0] && video.files[0].size > 20 * 1024 * 1024) return showToast('Product video must be 20 MB or smaller.', 'error');
@@ -3921,7 +4030,7 @@ function runFastCheck() {
   if (!FAST.orderId || !FAST.platform) return;
   const key = fastKey(FAST.platform, FAST.orderId);
   if (FAST.savedKeys.has(key)) { FAST.check = { status: 'saved-here' }; return; }
-  if (PPMS_QUEUE_ITEMS.some(item => fastKey(item.platform, item.orderId) === key)) { FAST.check = { status: 'waiting' }; return; }
+  if (PPMS_QUEUE_ITEMS.some(item => item.kind !== 'return' && fastKey(item.platform, item.orderId) === key)) { FAST.check = { status: 'waiting' }; return; }
   if (navigator.onLine === false) { FAST.check = { status: 'unknown' }; return; }
   FAST.check = { status: 'checking' };
   const settle = () => {
@@ -4799,12 +4908,19 @@ async function collectUploadFiles(form) {
   return files;
 }
 
+/** The text fields of one upload, for uploadPackage or (kind 'return') uploadReturn. */
+function uploadFieldsFor(item, sessionToken) {
+  const fields = { sessionToken: sessionToken, clientUploadId: item.id, platform: item.platform, orderId: item.orderId, videoDuration: item.videoDuration || '' };
+  if (item.kind === 'return') Object.assign(fields, { returnCondition: item.returnCondition, returnNote: item.returnNote || '' });
+  return fields;
+}
+
 /** A hidden form for google.script.run carrying one upload's fields and files. */
 function buildUploadFormFor(item, files, sessionToken) {
   const form = document.createElement('form');
   form.className = 'hidden';
   form.setAttribute('aria-hidden', 'true');
-  const fields = { sessionToken: sessionToken, clientUploadId: item.id, platform: item.platform, orderId: item.orderId, videoDuration: item.videoDuration || '' };
+  const fields = uploadFieldsFor(item, sessionToken);
   Object.keys(fields).forEach(name => {
     const input = document.createElement('input');
     input.type = 'hidden'; input.name = name; input.value = fields[name];
@@ -4825,15 +4941,16 @@ function buildUploadFormFor(item, files, sessionToken) {
   return form;
 }
 
-/** Send one upload (the queue's saved fields and files); resolves with uploadPackage's answer. */
+/** Send one upload (the queue's saved fields and files); resolves with the server's answer. */
 async function sendPackageUpload(item, files, sessionToken) {
+  const method = item.kind === 'return' ? 'uploadReturn' : 'uploadPackage';
   if (PPMS_HOSTED) {
-    const payload = { sessionToken: sessionToken, clientUploadId: item.id, platform: item.platform, orderId: item.orderId, videoDuration: item.videoDuration || '' };
+    const payload = uploadFieldsFor(item, sessionToken);
     for (const name of PPMS_UPLOAD_FILE_FIELDS) {
       const saved = files && files[name];
       if (saved && saved.data) payload[name] = { name: saved.name, type: saved.type, base64: await bytesToBase64(saved.data) };
     }
-    return callPPMS('uploadPackage', [payload], { timeoutMs: PPMS_UPLOAD_WATCHDOG_MS });
+    return callPPMS(method, [payload], { timeoutMs: PPMS_UPLOAD_WATCHDOG_MS });
   }
   const form = buildUploadFormFor(item, files, sessionToken);
   return new Promise((resolve, reject) => {
@@ -4845,8 +4962,7 @@ async function sendPackageUpload(item, files, sessionToken) {
     try {
       google.script.run
         .withSuccessHandler(response => { clearTimeout(timer); resolve(response); })
-        .withFailureHandler(error => { clearTimeout(timer); reject(error); })
-        .uploadPackage(form);
+        .withFailureHandler(error => { clearTimeout(timer); reject(error); })[method](form);
     } catch (err) { clearTimeout(timer); reject(err); }
   }).finally(() => form.remove());
 }
@@ -4922,7 +5038,7 @@ async function loadUploadQueue() {
   const me = PPMS_USER ? String(PPMS_USER.email || '').toLowerCase() : '';
   let all = [];
   try { all = await queueListAll(); } catch (ignored) {}
-  PPMS_QUEUE_ITEMS = me ? all.filter(i => i.owner === me).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)) : [];
+  PPMS_QUEUE_ITEMS = me ? all.filter(i => i.owner === me || i.owner === PPMS_RETURN_OWNER + me).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)) : [];
   PPMS_QUEUE_OTHERS = me ? all.length - PPMS_QUEUE_ITEMS.length : 0;
   renderUploadQueue();
   return PPMS_QUEUE_ITEMS;
@@ -4956,9 +5072,11 @@ async function processUploadQueue(options) {
       }
       const { outcome, response, error } = await attemptUpload(next, stored.files, true);
       if (outcome.kind === 'saved') {
-        sent.push(next.orderId + (response && response.packageId ? ' (' + response.packageId + ')' : ''));
+        if (next.kind === 'return') onReturnUploaded(next);
+        if (next.kind !== 'return') sent.push(next.orderId + (response && response.packageId ? ' (' + response.packageId + ')' : ''));
+        else if (currentPage !== 'returns') sent.push('return of order ' + next.orderId); // the Returns page says so itself
         const refused = (response && response.warnings) || [];
-        if (refused.length) showToast(`Order ${next.orderId} was saved, but PPMS refused a file. ${refused.join(' ')}`, 'error');
+        if (refused.length) showToast(`${next.kind === 'return' ? 'The return of order' : 'Order'} ${next.orderId} was saved, but PPMS refused a file. ${refused.join(' ')}`, 'error');
       } else if (outcome.kind === 'auth') {
         handleAuthFailure(error || new Error(outcome.message));
         break;
@@ -5054,6 +5172,7 @@ function renderHostedAppNotice() {
 function renderUploadQueue() {
   renderFastSession();
   renderHostedAppNotice();
+  renderWaitingReturns();
   const mine = PPMS_USER ? PPMS_QUEUE_ITEMS : [];
   document.querySelectorAll('[data-queue-badge]').forEach(badge => {
     badge.textContent = mine.length > 99 ? '99+' : String(mine.length);
@@ -5080,18 +5199,7 @@ function renderUploadQueue() {
   more.classList.toggle('hidden', mine.length <= 3);
   more.textContent = PPMS_QUEUE_EXPANDED ? 'Show fewer' : `Show all ${mine.length}`;
   more.setAttribute('aria-expanded', PPMS_QUEUE_EXPANDED ? 'true' : 'false');
-  document.getElementById('uploadQueueList').innerHTML = shown.map(item => {
-    const sending = PPMS_QUEUE_SENDING.has(item.id);
-    const media = `${item.photoCount || 0} photo${item.photoCount === 1 ? '' : 's'}` + (item.hasVideo ? ', 1 video' : '');
-    const saved = new Date(item.createdAt || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    const actions = [];
-    if (item.status === 'attention' && item.duplicatePackageId) actions.push(`<button type="button" class="btn btn-light btn-sm" onclick="openPackage('${escapeAttr(item.duplicatePackageId)}')">Open existing</button>`);
-    if (item.status === 'attention') actions.push(`<button type="button" class="btn btn-light btn-sm" onclick="retryQueuedUpload('${escapeAttr(item.id)}')">Try again</button>`);
-    actions.push(`<button type="button" class="btn btn-light btn-sm" onclick="discardQueuedUpload('${escapeAttr(item.id)}')"${sending ? ' disabled' : ''}>Discard</button>`);
-    return `<li class="queue-item${item.status === 'attention' ? ' needs-attention' : ''}"><span class="queue-brand ${platformBrandClass(item.platform)}" aria-hidden="true"></span>` +
-      `<div class="queue-main"><strong>${escapeHtml(item.orderId)}</strong><small>${escapeHtml(item.platform)} · ${media} · saved ${escapeHtml(saved)}</small>` +
-      `<small class="queue-status">${escapeHtml(queueStatusText(item))}</small></div><div class="queue-actions">${actions.join('')}</div></li>`;
-  }).join('');
+  document.getElementById('uploadQueueList').innerHTML = shown.map(queueItemHtml).join('');
   const note = document.getElementById('uploadQueueOthers');
   note.classList.toggle('hidden', !others);
   note.textContent = others ? `${others === 1 ? 'One upload' : others + ' uploads'} saved by another account ${others === 1 ? 'is' : 'are'} also waiting on this device. ${others === 1 ? 'It uploads' : 'They upload'} when that employee signs in here.` : '';
@@ -5100,6 +5208,20 @@ function renderUploadQueue() {
     safety.textContent = mine.length || others ? uploadSafetyText(PPMS_DEVICE_STORAGE) : '';
     safety.classList.toggle('hidden', !safety.textContent);
   }
+}
+
+/** One waiting upload, with what is happening to it and what can be done. */
+function queueItemHtml(item) {
+  const sending = PPMS_QUEUE_SENDING.has(item.id);
+  const media = `${item.photoCount || 0} photo${item.photoCount === 1 ? '' : 's'}` + (item.hasVideo ? ', 1 video' : '');
+  const saved = new Date(item.createdAt || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const actions = [];
+  if (item.status === 'attention' && item.duplicatePackageId) actions.push(`<button type="button" class="btn btn-light btn-sm" onclick="openPackage('${escapeAttr(item.duplicatePackageId)}')">Open existing</button>`);
+  if (item.status === 'attention') actions.push(`<button type="button" class="btn btn-light btn-sm" onclick="retryQueuedUpload('${escapeAttr(item.id)}')">Try again</button>`);
+  actions.push(`<button type="button" class="btn btn-light btn-sm" onclick="discardQueuedUpload('${escapeAttr(item.id)}')"${sending ? ' disabled' : ''}>Discard</button>`);
+  return `<li class="queue-item${item.status === 'attention' ? ' needs-attention' : ''}"><span class="queue-brand ${platformBrandClass(item.platform)}" aria-hidden="true"></span>` +
+    `<div class="queue-main"><strong>${escapeHtml(item.orderId)}</strong><small>${item.kind === 'return' ? 'Return · ' : ''}${escapeHtml(item.platform)} · ${media} · saved ${escapeHtml(saved)}</small>` +
+    `<small class="queue-status">${escapeHtml(queueStatusText(item))}</small></div><div class="queue-actions">${actions.join('')}</div></li>`;
 }
 
 window.addEventListener('online', () => { updateConnectionIndicator(); renderUploadQueue(); processUploadQueue({ force: true }); });
@@ -5262,8 +5384,9 @@ function statusPillClass(status) {
   return 'status-pending';
 }
 
-const PPMS_BACK_LABELS = { dashboard: 'Back to dashboard', upload: 'Back to upload', ordercheck: 'Back to the check', repository: 'Back to repository' };
+const PPMS_BACK_LABELS = { dashboard: 'Back to dashboard', upload: 'Back to upload', ordercheck: 'Back to the check', returns: 'Back to returns', repository: 'Back to repository' };
 let detailsBackPage = 'repository';
+/** packageId may be a return's ID: its package then opens, at the return. */
 function openPackage(packageId) {
   // Back returns to the page the package was opened from, as it was; reloading the same package keeps its way back.
   if (currentPage !== 'details') {
@@ -5280,7 +5403,13 @@ function openPackage(packageId) {
   document.getElementById('packageDetailContent').innerHTML = `<div class="panel" aria-busy="true"><div class="panel-head"><h3>Photos and video</h3></div><div class="media-gallery">${tiles}</div></div>`;
   // Ask for the photos at the same time as the details instead of after them.
   PPMS_PHOTO_REQUEST = { packageId: packageId, promise: requestPackagePhotos(packageId) };
-  runPPMS('getPackageDetails', [packageId], renderPackageDetails, error => {
+  runPPMS('getPackageDetails', [packageId], pkg => {
+    if (activePackageId !== packageId) return; // a slow answer for a package the user has already left
+    if (pkg && pkg.packageId) activePackageId = pkg.packageId;
+    renderPackageDetails(pkg);
+    const opened = pkg && pkg.packageId !== packageId && !pkg.returnOnly ? document.getElementById('return-' + packageId) : null;
+    if (opened) opened.scrollIntoView({ block: 'start' });
+  }, error => {
     if (activePackageId !== packageId) return;
     document.getElementById('packageDetailContent').innerHTML = `<div class="panel"><p class="muted">This package could not be loaded.</p><button type="button" class="btn btn-primary" onclick="openPackage('${escapeAttr(packageId)}')">Try again</button></div>`;
     showToastError(error);
@@ -5291,7 +5420,7 @@ function renderDetailHeading(p) {
   document.getElementById('detailHeading').textContent = p.orderId;
   const platform = p.platform ? `<span class="platform-label"><i class="platform-dot ${platformBrandClass(p.platform)}" aria-hidden="true"></i>${escapeHtml(p.platform)}</span>` : '';
   const status = p.status ? `<span class="status-pill ${statusPillClass(p.status)}">${escapeHtml(p.status)}</span>` : '';
-  document.getElementById('detailSubheading').innerHTML = platform + `<span>${escapeHtml(p.packageId)}</span>` + status;
+  document.getElementById('detailSubheading').innerHTML = platform + `<span>${escapeHtml(p.returnOnly ? 'Return only' : p.packageId)}</span>` + status;
 }
 
 const PPMS_MEDIA_SLOTS = [['PRIMARY', 'Primary photo'], ['ADDITIONAL_02', 'Photo 2'], ['ADDITIONAL_03', 'Photo 3'], ['ADDITIONAL_04', 'Photo 4'], ['ADDITIONAL_05', 'Photo 5'], ['PRODUCT_VIDEO', 'Product video']];
@@ -5311,33 +5440,38 @@ function renderPackageDetails(pkg) {
     document.getElementById('packageDetailContent').innerHTML = '<div class="panel">Package details could not be loaded. Please go back and try again.</div>';
     return;
   }
-  // Ignore a slow response for a package the user has already navigated away from.
-  if (activePackageId && pkg.packageId !== activePackageId) return;
   activePackageRecord = { orderId: pkg.orderId, platform: pkg.platform };
   clearProofDownload();
   renderDetailHeading(pkg);
   const media = pkg.media || [];
-  PPMS_CURRENT_MEDIA = media;
+  const returns = pkg.returns || [];
+  returns.forEach(ret => {
+    let photos = 0;
+    ret.media.forEach(m => { m.label = 'Returned · ' + (m.mediaType === 'VIDEO' ? 'video' : 'photo ' + (++photos)); });
+  });
+  PPMS_CURRENT_MEDIA = returns.reduce((all, ret) => all.concat(ret.media), media);
   const isArchived = pkg.status === 'ARCHIVED';
   const canManage = canManageArchive();
   // Archived media previews are only served to the roles that can restore the package.
   const canPreview = !isArchived || canManage;
-  const gallery = media.length ? media.map(m => {
-    const isVideo = m.mediaType === 'VIDEO';
-    const fileId = escapeAttr(m.mediaId || '');
-    const mediaKey = escapeAttr(m.mediaId || '');
-    const visual = !canPreview
-      ? `<div class="private-image-wrap"><small>Preview hidden while the package is archived.</small></div>`
-      : isVideo
-      ? `<div class="private-video-wrap"><video class="video-preview hidden" id="private-video-${mediaKey}" controls playsinline preload="none"></video><button class="btn btn-secondary private-video-load" type="button" onclick="loadPackageVideo('${fileId}','${mediaKey}',this)">Load video</button></div>`
-      : `<div class="private-image-wrap"><button type="button" class="photo-open" onclick="openPhotoViewer('${mediaKey}')" aria-label="Open full size: ${escapeAttr(mediaSlotLabel(m.mediaRole))}"><img class="private-image" id="private-image-${mediaKey}" alt="${escapeAttr(mediaSlotLabel(m.mediaRole))}" loading="lazy"></button><small id="private-image-status-${mediaKey}">Loading photo…</small></div>`;
-    // Changes to an archived package wait until it is restored.
-    const remove = PPMS_USER.role === 'Administrator' && !isArchived ? `<button class="btn btn-light btn-sm" type="button" onclick="deactivatePackageMedia('${mediaKey}')">Remove</button>` : '';
-    // Who added it is only news when it wasn't the packer.
-    const addedBy = m.uploadedBy && m.uploadedBy !== pkg.createdBy ? `<small>Added by ${escapeHtml(personLabel(m.uploadedByName, m.uploadedBy))}</small>` : '';
-    return `<div class="media-tile">${visual}<strong>${escapeHtml(mediaSlotLabel(m.mediaRole))}</strong><small>${escapeHtml(formatShortDateTime(m.uploadedAt))} · ${formatBytes(m.fileSize)}</small>${addedBy}<small class="media-file" title="${escapeAttr(m.filename)}">${escapeHtml(m.filename)}</small>${remove}</div>`;
-  }).join('') : '<div class="empty-cell">No photos or video saved yet.</div>';
+  const canRemove = PPMS_USER.role === 'Administrator' && !isArchived; // changes to an archived package wait until it is restored
+  // Who added a file is only news when it wasn't the packer (or the person who received the return).
+  const tile = (m, usualPerson) => mediaTileHtml(m, { canPreview: canPreview, canRemove: canRemove, usualPerson: usualPerson });
+  const gallery = media.length ? media.map(m => tile(m, pkg.createdBy)).join('') : '<div class="empty-cell">No photos or video saved yet.</div>';
+  const returnPanels = returns.map(ret => returnPanelHtml(ret, ret.media.map(m => tile(m, ret.receivedBy)).join(''), canManage)).join('');
   const canUpload = PPMS_UPLOAD_ROLES.includes(PPMS_USER.role) && !isArchived;
+  const loadPhotos = () => {
+    if (!canPreview) return;
+    loadPackagePhotos(pkg.packageId, media.filter(m => m.mediaType === 'PHOTO'));
+    returns.forEach(ret => loadPackagePhotos(ret.returnId, ret.media.filter(m => m.mediaType === 'PHOTO')));
+  };
+  if (pkg.returnOnly) {
+    document.getElementById('packageDetailContent').innerHTML = `<div class="detail-grid"><div>
+      <div class="panel archived-notice"><strong>No packing photos for this order</strong><p class="muted">PPMS has only the return. If the package is saved later with the same platform and Order ID, both show together.</p></div>
+      ${returnPanels}</div><div>${proofPanelHtml(pkg)}</div></div>`;
+    loadPhotos();
+    return;
+  }
   const emptySlots = PPMS_MEDIA_SLOTS.filter(slot => !media.some(m => m.mediaRole === slot[0])); // the server refuses a filled one
   const packer = personLabel(pkg.createdByName, pkg.createdBy);
   const packageIdAttr = escapeAttr(pkg.packageId);
@@ -5353,6 +5487,7 @@ function renderPackageDetails(pkg) {
   document.getElementById('packageDetailContent').innerHTML = `
     <div class="detail-grid"><div>
       <div class="panel"><div class="panel-head"><div><h3>Photos and video</h3><p>${mediaCountText(pkg)}</p></div></div><div class="media-gallery">${gallery}</div></div>
+      ${returnPanels}
       <div class="panel"><div class="panel-head"><div><h3>Package information</h3></div></div>
         <div class="detail-info"><div class="detail-packer"><span class="person-avatar" aria-hidden="true">${escapeHtml(packer.charAt(0).toUpperCase())}</span><span><small>Packed by</small><strong>${escapeHtml(packer)}</strong>${pkg.createdBy && packer !== pkg.createdBy ? `<span class="detail-email">${escapeHtml(pkg.createdBy)}</span>` : ''}</span></div><div class="detail-order"><span><small>Order ID</small><strong>${escapeHtml(pkg.orderId)}</strong></span><button type="button" class="btn btn-light btn-sm" onclick="copyText(activePackageRecord.orderId, 'Order ID copied.')">Copy</button></div><div><small>Platform</small><strong><i class="platform-dot ${platformBrandClass(pkg.platform)}" aria-hidden="true"></i>${escapeHtml(pkg.platform)}</strong></div><div><small>Packed on</small><strong>${escapeHtml(formatShortDateTime(pkg.createdAt))}</strong></div><div><small>Package ID</small><strong>${escapeHtml(pkg.packageId)}</strong></div><div><small>Drive folder</small><strong>${escapeHtml(pkg.storageYear + '/' + pkg.storageDate)}</strong></div></div>
       </div>
@@ -5361,9 +5496,32 @@ function renderPackageDetails(pkg) {
       ${archivedNotice}
       ${canPreview ? proofPanelHtml(pkg) : ''}
       ${canUpload && emptySlots.length ? `<div class="panel"><div class="panel-head"><div><h3>Add a photo or video</h3><p>A package can have 5 photos and 1 video.</p></div></div><form id="addMediaForm" class="add-media-form" onsubmit="submitAdditionalMedia(event)"><input type="hidden" name="sessionToken" value=""><input type="hidden" name="packageId" value="${escapeAttr(pkg.packageId)}"><input type="hidden" name="videoDuration" id="additionalVideoDuration" value=""><input type="file" class="hidden" name="mediaThumb" id="additionalMediaThumb" tabindex="-1" aria-hidden="true"><select name="mediaRole" id="additionalRole" aria-label="Save as">${emptySlots.map(slot => `<option value="${slot[0]}">${slot[1]}</option>`).join('')}</select><label class="btn btn-secondary file-pick" for="additionalMediaFile"><svg class="btn-icon" aria-hidden="true"><use href="#i-camera"/></svg><span id="additionalMediaName">Choose a photo or video</span></label><input class="file-input" type="file" name="mediaFile" id="additionalMediaFile" accept="image/jpeg,image/png,video/mp4,video/quicktime" onchange="onAdditionalFileChosen(this)"><button class="btn btn-primary" type="submit" id="addMediaBtn" disabled>Upload</button><div id="additionalResult" class="inline-result hidden"></div></form></div>` : ''}
+      ${canUpload ? `<div class="panel"><h3>Parcel returned?</h3><p class="muted">Take photos of what came back. They are kept with the packing photos of this order.</p><button class="btn btn-light" type="button" onclick="recordReturnOfPackage()"><svg class="btn-icon"><use href="#i-return"/></svg> Record a return</button></div>` : ''}
       ${actionsPanel}
     </div></div>`;
-  if (canPreview) loadPackagePhotos(pkg.packageId, media.filter(m => m.mediaType === 'PHOTO'));
+  loadPhotos();
+}
+
+/** One saved photo or video on the package page. */
+function mediaTileHtml(m, options) {
+  const label = m.label || mediaSlotLabel(m.mediaRole);
+  const mediaKey = escapeAttr(m.mediaId || '');
+  const visual = !options.canPreview
+    ? `<div class="private-image-wrap"><small>Preview hidden while the package is archived.</small></div>`
+    : m.mediaType === 'VIDEO'
+    ? `<div class="private-video-wrap"><video class="video-preview hidden" id="private-video-${mediaKey}" controls playsinline preload="none"></video><button class="btn btn-secondary private-video-load" type="button" onclick="loadPackageVideo('${mediaKey}','${mediaKey}',this)">Load video</button></div>`
+    : `<div class="private-image-wrap"><button type="button" class="photo-open" onclick="openPhotoViewer('${mediaKey}')" aria-label="Open full size: ${escapeAttr(label)}"><img class="private-image" id="private-image-${mediaKey}" alt="${escapeAttr(label)}" loading="lazy"></button><small id="private-image-status-${mediaKey}">Loading photo…</small></div>`;
+  const remove = options.canRemove ? `<button class="btn btn-light btn-sm" type="button" onclick="deactivatePackageMedia('${mediaKey}')">Remove</button>` : '';
+  const addedBy = m.uploadedBy && m.uploadedBy !== options.usualPerson ? `<small>Added by ${escapeHtml(personLabel(m.uploadedByName, m.uploadedBy))}</small>` : '';
+  return `<div class="media-tile">${visual}<strong>${escapeHtml(label)}</strong><small>${escapeHtml(formatShortDateTime(m.uploadedAt))} · ${formatBytes(m.fileSize)}</small>${addedBy}<small class="media-file" title="${escapeAttr(m.filename)}">${escapeHtml(m.filename)}</small>${remove}</div>`;
+}
+
+/** A returned parcel on the package page, next to the packing photos. */
+function returnPanelHtml(ret, tiles, canRemove) {
+  return `<div class="panel return-panel" id="return-${escapeAttr(ret.returnId)}"><div class="panel-head"><div><h3>Returned parcel</h3><p>${escapeHtml(formatShortDateTime(ret.receivedAt))} · Received by ${escapeHtml(personLabel(ret.receivedByName, ret.receivedBy))}</p></div>${returnConditionTag(ret.condition)}</div>
+    ${ret.note ? `<p class="return-note">${escapeHtml(ret.note)}</p>` : ''}
+    <div class="media-gallery">${tiles || '<div class="empty-cell">No photos left in this return.</div>'}</div>
+    ${canRemove ? `<button class="btn btn-light btn-sm return-remove" type="button" onclick="removeSavedReturn('${escapeAttr(ret.returnId)}')">Remove this return</button>` : ''}</div>`;
 }
 
 /* ---------- Proof downloads: a PDF report, or a ZIP with the report and the original files ---------- */
@@ -5468,13 +5626,14 @@ function buildZipBlob(entries, when) {
 }
 
 function proofPanelHtml(pkg) {
-  const hasVideo = Number(pkg.videoCount) > 0;
+  const returns = pkg.returns || [];
+  const hasVideo = Number(pkg.videoCount) > 0 || returns.some(ret => ret.videoCount > 0);
   return `<div class="panel proof-panel"><div class="panel-head"><div><h3>Proof for disputes</h3><p>The order details and photos, ready to attach to a ${escapeHtml(pkg.platform)} claim or dispute.</p></div></div>
     <div class="proof-actions">
       <button class="btn btn-primary" type="button" id="proofPdfBtn" onclick="downloadProof('pdf')"><svg class="btn-icon"><use href="#i-download"/></svg><span>PDF report</span></button>
       <button class="btn btn-light" type="button" id="proofZipBtn" onclick="downloadProof('zip')"><svg class="btn-icon"><use href="#i-download"/></svg><span>ZIP with files</span></button>
     </div>
-    <small class="proof-hint">PDF: one file with the details and photos. ZIP: the PDF plus the original ${hasVideo ? 'photos and video' : 'photos'}${hasVideo ? ' (the video is only in the ZIP)' : ''}.</small>
+    <small class="proof-hint">PDF: one file with the details and photos. ZIP: the PDF plus the original ${hasVideo ? 'photos and video' : 'photos'}${hasVideo ? ' (the video is only in the ZIP)' : ''}.${returns.length && !pkg.returnOnly ? ' Both include the returned parcel.' : ''}</small>
     <div id="proofResult" class="proof-result hidden" aria-live="polite"></div></div>`;
 }
 
@@ -5561,9 +5720,10 @@ async function downloadProof(format) {
   }
 }
 
-/** Fill the photo tiles from the batched preview request; anything it skipped loads one by one. */
+/** Fill the photo tiles of a package, or of one of its returns, from the batched preview request; anything it skipped loads one by one. */
 async function loadPackagePhotos(packageId, photos) {
   if (!photos.length) return;
+  const shownId = activePackageId;
   const request = PPMS_PHOTO_REQUEST && PPMS_PHOTO_REQUEST.packageId === packageId
     ? PPMS_PHOTO_REQUEST.promise : requestPackagePhotos(packageId);
   const byId = {};
@@ -5573,7 +5733,7 @@ async function loadPackagePhotos(packageId, photos) {
   } catch (error) {
     if (handleAuthFailure(error)) return;
   }
-  if (activePackageId !== packageId) return; // the user has moved on to another package
+  if (activePackageId !== shownId) return; // the user has moved on to another package
   photos.forEach(media => {
     const item = byId[media.mediaId];
     if (item && item.base64) showPackageImage(media, base64ToBlob(item.base64, item.mimeType), !item.thumbnail);
@@ -5599,8 +5759,8 @@ async function openPhotoViewer(mediaId) {
   const image = document.getElementById('photoViewerImage');
   const status = document.getElementById('photoViewerStatus');
   if (!viewer || !image) return;
-  const media = PPMS_CURRENT_MEDIA.find(m => m.mediaId === mediaId) || { mediaId: mediaId, mediaRole: 'PHOTO', filename: '' };
-  const label = mediaSlotLabel(media.mediaRole);
+  const media = PPMS_CURRENT_MEDIA.find(m => m.mediaId === mediaId) || { mediaId: mediaId, label: 'Photo', filename: '' };
+  const label = media.label || mediaSlotLabel(media.mediaRole);
   viewer.dataset.mediaId = mediaId;
   document.getElementById('photoViewerTitle').textContent = label + (media.filename ? ' · ' + media.filename : '');
   image.alt = label;
@@ -5793,7 +5953,7 @@ function restoreCurrentPackage(packageId) {
 function deactivatePackageMedia(mediaId) {
   if (!confirm('Remove this file from the package? The original stays in Google Drive for audit.')) return;
   runPPMS('deactivateMedia', [mediaId], () => {
-    showToast('Removed. You can now upload a replacement.', 'success');
+    showToast('Photo or video removed.', 'success');
     repositoryStale = true;
     openPackage(activePackageId);
   });
@@ -5995,7 +6155,7 @@ function renderStorageAlert() {
 const PPMS_LOGS_PAGE = 100;
 let PPMS_LOGS = { items: [], selected: new Set(), total: 0, hasMore: false, canDelete: false, loading: false };
 const PPMS_LOG_ACTIONS = {
-  CREATE: 'Package uploaded', UPLOAD: 'Media added', UPLOAD_RETRY: 'Upload finished on retry', UPLOAD_FAILED: 'Upload failed',
+  CREATE: 'Package uploaded', CREATE_RETURN: 'Return saved', REMOVE_RETURN: 'Return removed', UPLOAD: 'Media added', UPLOAD_RETRY: 'Upload finished on retry', UPLOAD_FAILED: 'Upload failed',
   ARCHIVE: 'Package archived', RESTORE: 'Package restored', DEACTIVATE_MEDIA: 'Media removed', VIEW_MEDIA: 'Photos viewed', DOWNLOAD_PROOF: 'Proof downloaded', EXPORT_CSV: 'CSV exported', CHECK_ORDERS: 'Order list checked',
   LOGIN: 'Signed in', LOGOUT: 'Signed out', PASSWORD_CHANGED: 'Password changed', CREATE_USER: 'Employee added',
   UPDATE_USER: 'Employee updated', VIEW_USERS: 'Employee list viewed', BOOTSTRAP_ADMIN: 'First administrator created',
@@ -6007,7 +6167,7 @@ function logActionLabel(action) {
 }
 function logActionTone(action) {
   const code = String(action || '');
-  if (/DELETED|FAILED|DEACTIVATE|ARCHIVE/.test(code)) return 'tone-red';
+  if (/DELETED|FAILED|DEACTIVATE|ARCHIVE|REMOVE/.test(code)) return 'tone-red';
   if (/CREATE|UPLOAD|RESTORE/.test(code)) return 'tone-green';
   if (/LOGIN|LOGOUT|PASSWORD|USER/.test(code)) return 'tone-blue';
   return 'tone-grey';
@@ -6803,6 +6963,426 @@ async function copyText(text, done, blocked) {
   if (!copied) { try { await navigator.clipboard.writeText(text); copied = true; } catch (ignored) {} }
   showToast(copied ? done : blocked || 'Copying is blocked here. Press and hold the text to copy it.', copied ? 'success' : 'error');
 }
+/* ---------- Returned parcels ----------
+ * Scan or type the Order ID, compare with the packing photos, take photos of what came back, choose the
+ * condition, save. A return waits in the same upload queue as packages, with kind: 'return'.
+ */
+// Marks a waiting return's owner, so a page still running a version without returns leaves it alone instead
+// of sending it as a package.
+const PPMS_RETURN_OWNER = 'return:';
+let PPMS_RETURN_CONDITIONS = ['Good condition', 'Damaged', 'Wrong item', 'Missing items', 'Other'];
+let RETURN = newReturnDraft();
+let returnCheckRequest = 0;
+let RETURNS_LIST = { items: [], nextOffset: 0, hasMore: false, query: '', stale: true };
+let returnsRequest = 0;
+let returnPhotoCount = 0; // gives each chosen photo its own ID
+
+/** check: null, or { status: 'checking' | 'done' | 'unknown', packages, returns }. packing: the packing photos shown for comparison. */
+function newReturnDraft() {
+  return { id: '', orderId: '', platform: '', scanned: null, changing: false, check: null, packing: null, photos: [], video: null, condition: '', saving: false };
+}
+
+function returnConditionTag(condition) {
+  const tone = /^good/i.test(condition) ? 'is-ok' : /^other$/i.test(condition) ? '' : 'is-bad';
+  return `<span class="return-tag ${tone}">${escapeHtml(condition || 'Returned')}</span>`;
+}
+
+function openReturnsPage(back) {
+  renderReturn();
+  renderWaitingReturns();
+  if (!back || RETURNS_LIST.stale) loadReturns();
+  if (!back && !RETURN.orderId && PPMS_UPLOAD_ROLES.includes(PPMS_USER.role)) setTimeout(() => {
+    if (currentPage === 'returns' && !RETURN.orderId) document.getElementById('returnOrderId').focus({ preventScroll: true });
+  }, 120);
+}
+
+/** Forget the return being made and the list (sign-out). */
+function resetReturns() {
+  resetReturnDraft();
+  returnsRequest++;
+  RETURNS_LIST = { items: [], nextOffset: 0, hasMore: false, query: '', stale: true };
+  document.getElementById('returnsQuery').value = '';
+  document.getElementById('returnsList').innerHTML = '';
+  document.getElementById('returnsMore').classList.add('hidden');
+  document.getElementById('returnResult').className = 'inline-result hidden';
+}
+
+function dropReturnPackingPhotos() {
+  if (RETURN.packing) RETURN.packing.photos.forEach(photo => URL.revokeObjectURL(photo.url));
+  RETURN.packing = null;
+}
+
+function resetReturnDraft() {
+  RETURN.photos.forEach(photo => URL.revokeObjectURL(photo.url));
+  dropReturnPackingPhotos();
+  returnCheckRequest++;
+  RETURN = newReturnDraft();
+  document.getElementById('returnOrderId').value = '';
+  document.getElementById('returnNote').value = '';
+  renderReturn();
+}
+
+function findReturnOrder(event) {
+  event.preventDefault();
+  const orderId = document.getElementById('returnOrderId').value.trim();
+  if (!orderId) return showToast('Scan or type the Order ID first.', 'error');
+  setReturnOrder(orderId, '');
+}
+
+/** The return is for this order. Photos already taken stay: the number may just have been corrected. */
+function setReturnOrder(orderId, platform, scannedCode) {
+  document.getElementById('returnOrderId').value = orderId;
+  document.getElementById('returnResult').className = 'inline-result hidden';
+  document.activeElement?.blur?.(); // close the phone's keyboard
+  dropReturnPackingPhotos();
+  Object.assign(RETURN, { orderId: orderId, platform: platform || '', scanned: scannedCode || null, changing: false });
+  checkReturnOrder();
+}
+
+function changeReturnOrder() {
+  RETURN.changing = true;
+  renderReturn();
+  const input = document.getElementById('returnOrderId');
+  input.focus({ preventScroll: true });
+  if (input.select) input.select();
+}
+
+function cancelReturn() {
+  if ((RETURN.photos.length || RETURN.video) && !confirm('Discard this return? Its photos have not been saved.')) return;
+  resetReturnDraft();
+}
+
+/** From the package page: record a return of the order that is open. */
+function recordReturnOfPackage() {
+  const order = activePackageRecord;
+  if (!order) return;
+  const same = normalizeOrderIdClient(order.orderId) === normalizeOrderIdClient(RETURN.orderId);
+  if (!same && (RETURN.photos.length || RETURN.video)) {
+    if (!confirm(`You have an unsaved return for order ${RETURN.orderId}. Discard its photos and start this one?`)) return;
+  }
+  if (!same) resetReturnDraft();
+  navigate('returns');
+  setReturnOrder(order.orderId, order.platform);
+}
+
+/** What PPMS has for the order: its platform, its packing photos, and earlier returns. */
+function checkReturnOrder() {
+  const request = ++returnCheckRequest;
+  const draft = RETURN;
+  draft.check = { status: navigator.onLine === false ? 'unknown' : 'checking' };
+  renderReturn();
+  if (draft.check.status === 'unknown') return;
+  runPPMS('checkOrderForReturn', [draft.orderId], result => {
+    if (request !== returnCheckRequest) return; // another order meanwhile
+    const packages = result.packages || [];
+    draft.check = { status: 'done', packages: packages, returns: result.returns || [] };
+    if (packages.length === 1) {
+      draft.orderId = packages[0].orderId; // as it was packed: capitals, no spaces
+      document.getElementById('returnOrderId').value = draft.orderId;
+      chooseReturnPlatform(packages[0].platform);
+    } else renderReturn();
+    if (packages.length === 1 && draft.scanned) rememberCodeChoice(packages[0].platform, draft.scanned); // this kind of code was the Order ID
+  }, error => {
+    if (request !== returnCheckRequest || !PPMS_USER) return;
+    draft.check = { status: 'unknown' };
+    renderReturn();
+  });
+}
+
+function returnPackage() {
+  return (RETURN.check && RETURN.check.packages || []).find(p => p.platform === RETURN.platform) || null;
+}
+
+function chooseReturnPlatform(platform) {
+  RETURN.platform = platform;
+  loadReturnPackingPhotos();
+  renderReturn();
+}
+
+async function loadReturnPackingPhotos() {
+  const pkg = returnPackage();
+  const draft = RETURN;
+  if (draft.packing && pkg && draft.packing.packageId === pkg.packageId) return;
+  dropReturnPackingPhotos();
+  if (!pkg || (pkg.archived && !canManageArchive())) return;
+  const packing = draft.packing = { packageId: pkg.packageId, loading: true, photos: [] };
+  try {
+    const result = await requestPackagePhotos(pkg.packageId);
+    if (RETURN !== draft || draft.packing !== packing) return;
+    packing.photos = ((result && result.items) || []).filter(item => item.base64).map(item => {
+      return { mediaId: item.mediaId, url: URL.createObjectURL(base64ToBlob(item.base64, item.mimeType)), full: !item.thumbnail };
+    });
+  } catch (error) {
+    if (handleAuthFailure(error)) return;
+  }
+  packing.loading = false;
+  if (RETURN === draft) renderReturn();
+}
+
+/** Full size: a packing photo (loaded from PPMS) or one just taken. */
+function viewReturnPhoto(id) {
+  const photo = RETURN.photos.find(p => p.id === id) || ((RETURN.packing && RETURN.packing.photos) || []).find(p => p.mediaId === id);
+  if (!photo) return;
+  if (!PPMS_PHOTO_VIEW[id] || !PPMS_PHOTO_VIEW[id].full) PPMS_PHOTO_VIEW[id] = { url: photo.url, full: photo.full !== false };
+  openPhotoViewer(id);
+}
+
+function onReturnPhotos(input) {
+  const files = Array.from(input.files || []);
+  input.value = '';
+  const room = PPMS_PHOTO_FIELDS.length - RETURN.photos.length;
+  const usable = files.filter(file => /^image\/(jpeg|png)$/.test(file.type));
+  if (usable.length < files.length) showToast('Photos must be JPG or PNG.', 'error');
+  else if (usable.length > room) showToast(`A return can have ${PPMS_PHOTO_FIELDS.length} photos. The rest were left out.`, 'error');
+  usable.slice(0, room).forEach(file => {
+    const photo = { id: 'new-photo-' + (++returnPhotoCount), file: file, url: URL.createObjectURL(file), problem: '', seen: false };
+    photo.checked = filePhotoProblem(file).then(problem => {
+      if (!problem || !RETURN.photos.includes(photo)) return;
+      photo.problem = problem;
+      renderReturn();
+    });
+    RETURN.photos.push(photo);
+  });
+  renderReturn();
+}
+
+function removeReturnPhoto(id) {
+  RETURN.photos = RETURN.photos.filter(photo => {
+    if (photo.id === id) URL.revokeObjectURL(photo.url);
+    return photo.id !== id;
+  });
+  renderReturn();
+}
+
+async function onReturnVideo(input) {
+  const file = input.files && input.files[0];
+  input.value = '';
+  if (!file) return;
+  if (file.size > 20 * 1024 * 1024) return showToast('The video must be 20 MB or smaller. Record a shorter one.', 'error');
+  try {
+    const duration = await readVideoDuration(file);
+    if (duration > 30) return showToast('The video must be 30 seconds or shorter.', 'error');
+    RETURN.video = { file: file, duration: duration };
+    renderReturn();
+  } catch (err) { showToast('The video could not be checked. Please choose another one.', 'error'); }
+}
+function removeReturnVideo() { RETURN.video = null; renderReturn(); }
+
+function chooseReturnCondition(index) {
+  RETURN.condition = PPMS_RETURN_CONDITIONS[index] || '';
+  renderReturn();
+}
+
+/** Put html in an element only when it changed, so photos don't flicker and focus isn't lost. */
+function setHtmlIfChanged(id, html) {
+  const el = document.getElementById(id);
+  if (el.dataset.html === html) return;
+  el.innerHTML = html;
+  el.dataset.html = html;
+}
+
+function returnOrderHtml() {
+  const check = RETURN.check || {};
+  const pkg = returnPackage();
+  const platform = RETURN.platform ? `<span class="platform-label"><i class="platform-dot ${platformBrandClass(RETURN.platform)}" aria-hidden="true"></i>${escapeHtml(RETURN.platform)}</span>` : '';
+  let text = '';
+  let photos = '';
+  if (check.status === 'checking') {
+    text = '<p>Looking for the packing photos…</p>';
+    photos = '<div class="return-strip" aria-hidden="true"><div class="skeleton return-photo"></div><div class="skeleton return-photo"></div></div>';
+  } else if (check.status === 'unknown') {
+    text = `<p>PPMS could not look up this order now. You can still save the return: choose its platform. <button type="button" class="link-button" onclick="checkReturnOrder()">Try again</button></p>`;
+  } else if (pkg) {
+    text = `<p>Packed ${escapeHtml(formatShortDateTime(pkg.createdAt))} by ${escapeHtml(personLabel(pkg.createdByName, pkg.createdBy))}</p>`;
+    const packing = RETURN.packing;
+    if (pkg.archived && !canManageArchive()) photos = '<p class="muted">The packing photos are hidden because this package is archived.</p>';
+    else if (packing && packing.photos.length) {
+      photos = `<small class="return-strip-label">What was packed. Tap to enlarge.</small><div class="return-strip">${packing.photos.map((p, i) =>
+        `<div class="return-photo"><button type="button" class="return-photo-open" onclick="viewReturnPhoto('${escapeAttr(p.mediaId)}')" aria-label="Enlarge packing photo ${i + 1}"><img src="${p.url}" alt="Packing photo ${i + 1}"></button></div>`).join('')}</div>`;
+    } else if (packing && packing.loading) photos = `<div class="return-strip" aria-hidden="true">${'<div class="skeleton return-photo"></div>'.repeat(Math.min(5, Math.max(1, pkg.photoCount)))}</div>`;
+    else photos = '<p class="muted">The packing photos could not be shown here.</p>';
+  } else if ((check.packages || []).length) {
+    text = '<p>This Order ID was packed on more than one platform. Choose the one for this parcel.</p>';
+  } else {
+    text = '<p>This order has no packing photos in PPMS. You can still save the return: choose its platform.</p>';
+  }
+  const earlier = (check.returns || []).filter(r => !RETURN.platform || r.platform === RETURN.platform);
+  const key = normalizeOrderIdClient(RETURN.orderId);
+  const waiting = PPMS_QUEUE_ITEMS.some(i => i.kind === 'return' && normalizeOrderIdClient(i.orderId) === key);
+  const before = waiting ? 'A return of this order is already waiting to upload on this phone.'
+    : earlier.length ? `Already recorded as returned: ${formatShortDateTime(earlier[0].receivedAt)}, ${earlier[0].condition}, by ${personLabel(earlier[0].receivedByName, earlier[0].receivedBy)}.` : '';
+  const notice = !before ? '' : `<div class="check-info is-warn return-before"><span>${escapeHtml(before)} Save again only if another parcel came back.</span>${waiting ? '' : `<button type="button" class="btn btn-light btn-sm" onclick="openPackage('${escapeAttr(earlier[0].returnId)}')">Open</button>`}</div>`;
+  return `<div class="return-order-head"><div><small>Order ID</small><strong>${escapeHtml(RETURN.orderId)}</strong>${platform}</div><button type="button" class="btn btn-light btn-sm" onclick="changeReturnOrder()">Change</button></div>${text}${photos}${notice}`;
+}
+
+function renderReturn() {
+  const el = id => document.getElementById(id);
+  const draft = RETURN;
+  const open = !!draft.orderId && !draft.changing;
+  el('returnFind').classList.toggle('hidden', open);
+  el('returnDraft').classList.toggle('hidden', !open);
+  if (!open) return;
+  setHtmlIfChanged('returnOrder', returnOrderHtml());
+  const checking = draft.check && draft.check.status === 'checking';
+  const packages = (draft.check && draft.check.packages) || [];
+  el('returnPlatforms').classList.toggle('hidden', checking || packages.length === 1);
+  document.querySelectorAll('#returnPlatforms .platform-pick').forEach(button => {
+    const on = button.dataset.platform === draft.platform;
+    button.classList.toggle('selected', on);
+    button.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const full = draft.photos.length >= PPMS_PHOTO_FIELDS.length;
+  setHtmlIfChanged('returnPhotos', draft.photos.map((p, i) =>
+    `<div class="return-photo${p.problem ? ' has-problem' : ''}"><button type="button" class="return-photo-open" onclick="viewReturnPhoto('${p.id}')" aria-label="Enlarge photo ${i + 1}"><img src="${p.url}" alt="Returned parcel, photo ${i + 1}"></button><button type="button" class="return-photo-remove" onclick="removeReturnPhoto('${p.id}')" aria-label="Remove photo ${i + 1}">×</button></div>`).join('') +
+    (full ? '' : `<label class="return-add" for="returnCamera"><svg><use href="#i-camera"/></svg><span>${draft.photos.length ? 'Add photo' : 'Take photo'}</span></label>`));
+  const flagged = draft.photos.map((p, i) => ({ n: i + 1, problem: p.problem })).filter(p => p.problem);
+  setHtmlIfChanged('returnPhotoWarning', flagged.length ? `<div class="photo-warning" role="alert"><span><strong>${flagged.map(p => `Photo ${p.n} looks ${p.problem === 'dark' ? 'too dark' : 'blurry'}.`).join(' ')}</strong> Remove it and take another, or save it as it is.</span></div>` : '');
+  setHtmlIfChanged('returnMore', (full ? '' : '<label class="link-button" for="returnGallery">Choose saved photos</label>') +
+    (draft.video ? `<span class="return-video">Video, ${Math.max(1, Math.round(draft.video.duration))} s <button type="button" class="link-button" onclick="removeReturnVideo()">Remove</button></span>` : '<label class="link-button" for="returnVideoInput">Add a video</label>'));
+  setHtmlIfChanged('returnConditions', PPMS_RETURN_CONDITIONS.map((name, i) =>
+    `<button type="button" class="return-condition${name === draft.condition ? ' selected' : ''}" aria-pressed="${name === draft.condition}" onclick="chooseReturnCondition(${i})">${escapeHtml(name)}</button>`).join(''));
+  const save = el('returnSaveBtn');
+  save.disabled = draft.saving;
+  save.textContent = draft.saving ? 'Saving…' : flagged.length && draft.photos.every(p => !p.problem || p.seen) ? 'Save anyway' : 'Save return';
+}
+
+async function saveReturn() {
+  const draft = RETURN;
+  if (draft.saving || !draft.orderId) return;
+  const missing = !draft.platform ? ['Choose the platform of this order.', 'returnPlatforms']
+    : !draft.photos.length ? ['Take at least one photo of what came back.', 'returnPhotos']
+    : !draft.condition ? ['Choose the condition of the parcel.', 'returnConditions'] : null;
+  if (missing) {
+    document.getElementById(missing[1]).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return showToast(missing[0], 'error');
+  }
+  draft.saving = true;
+  renderReturn();
+  const stop = message => { draft.saving = false; renderReturn(); if (message) showToast(message, 'error'); };
+  await Promise.all(draft.photos.map(photo => photo.checked));
+  const unseen = draft.photos.filter(photo => photo.problem && !photo.seen);
+  if (unseen.length) { // the first Save shows the warning, the next one keeps the photo
+    unseen.forEach(photo => { photo.seen = true; });
+    stop();
+    document.getElementById('returnPhotos').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (navigator.vibrate) navigator.vibrate([70, 50, 70]);
+    return;
+  }
+  const files = {};
+  try {
+    const stamp = photoStampFor(draft.orderId, draft.platform);
+    const keep = async (field, file, name) => { files[field] = { name: name, type: file.type, data: await file.arrayBuffer() }; };
+    for (let i = 0; i < draft.photos.length; i++) {
+      const field = PPMS_PHOTO_FIELDS[i];
+      const photo = await compressImageFile(draft.photos[i].file, stamp ? Object.assign({ takenAt: photoTakenAt(draft.photos[i].file), returned: true }, stamp) : null);
+      await keep(field, photo, `return-photo-${i + 1}.jpg`);
+      try {
+        const thumbnail = await makeThumbnailFile(photo);
+        if (thumbnail.size <= PPMS_THUMBNAIL_MAX_BYTES) await keep(field + 'Thumb', thumbnail, 'thumbnail.jpg');
+      } catch (ignored) {} // previews then use the full photo
+    }
+    if (draft.video) await keep('productVideo', draft.video.file, draft.video.file.name || 'return-video.mp4');
+  } catch (err) {
+    return stop('The photos could not be prepared. Remove them and take them again.');
+  }
+  if (!PPMS_USER || RETURN !== draft) return; // signed out meanwhile
+  draft.id = draft.id || newClientUploadId(); // kept when a save is tried again, so it can't be saved twice
+  const item = {
+    id: draft.id, kind: 'return', owner: PPMS_RETURN_OWNER + String(PPMS_USER.email || '').toLowerCase(), platform: draft.platform, orderId: draft.orderId,
+    returnCondition: draft.condition, returnNote: document.getElementById('returnNote').value.trim(), videoDuration: draft.video ? draft.video.duration.toFixed(2) : '',
+    photoCount: draft.photos.length, hasVideo: !!draft.video, createdAt: Date.now(), attempts: 0, status: 'waiting', lastError: '', nextTryAt: 0, lastTriedAt: 0
+  };
+  let kept = false;
+  try { await queueAdd(item, files); kept = true; } catch (ignored) {}
+  if (kept) {
+    protectWaitingUploads(); // not awaited: some browsers ask the user first
+    finishReturn(`Return of order ${item.orderId} saved on this phone. It uploads in the background.`);
+    await loadUploadQueue();
+    processUploadQueue();
+    return;
+  }
+  // This browser can't keep uploads on the phone: send it now and wait for PPMS.
+  const { outcome, response, error } = await attemptUpload(item, files, false);
+  if (outcome.kind === 'saved' || outcome.partial) {
+    finishReturn(outcome.partial ? outcome.message : `Return of order ${item.orderId} saved.`, outcome.partial);
+    RETURNS_LIST.stale = true;
+    if (currentPage === 'returns') loadReturns();
+  } else if (outcome.kind === 'auth' && handleAuthFailure(error || new Error(outcome.message))) return;
+  else stop('Not saved: ' + outcome.message);
+}
+
+function finishReturn(message, warning) {
+  resetReturnDraft();
+  const result = document.getElementById('returnResult');
+  result.className = 'inline-result ' + (warning ? 'result-warning' : 'result-success');
+  result.textContent = message;
+  if (navigator.vibrate) navigator.vibrate(35);
+  if (currentPage === 'returns') window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/** The queue has sent a return. */
+function onReturnUploaded(item) {
+  RETURNS_LIST.stale = true;
+  const result = document.getElementById('returnResult');
+  if (result.textContent.includes(`order ${item.orderId} saved on this phone`)) result.textContent = `Return of order ${item.orderId} saved and uploaded.`;
+  if (currentPage === 'returns') loadReturns();
+}
+
+/** Returns still on this phone, above the list. */
+function renderWaitingReturns() {
+  const waiting = PPMS_USER ? PPMS_QUEUE_ITEMS.filter(item => item.kind === 'return') : [];
+  const box = document.getElementById('returnsWaiting');
+  box.classList.toggle('hidden', !waiting.length);
+  box.innerHTML = waiting.map(queueItemHtml).join('');
+}
+
+function returnRowHtml(r) {
+  return `<button type="button" class="recent-item" onclick="openPackage('${escapeAttr(r.returnId)}')"><span class="platform-chip ${platformBrandClass(r.platform)}">${platformInitial(r.platform)}</span><span class="recent-main"><strong>${escapeHtml(r.orderId)}</strong><small>${escapeHtml(formatShortDateTime(r.receivedAt))} · ${escapeHtml(personLabel(r.receivedByName, r.receivedBy))}</small>${r.note ? `<small class="return-row-note">${escapeHtml(r.note)}</small>` : ''}</span>${returnConditionTag(r.condition)}<svg class="result-card-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>`;
+}
+
+function searchReturns(event) {
+  if (event) event.preventDefault();
+  loadReturns();
+}
+function clearReturnsSearch() {
+  document.getElementById('returnsQuery').value = '';
+  loadReturns();
+}
+
+function loadReturns(more) {
+  const request = ++returnsRequest;
+  const list = document.getElementById('returnsList');
+  const moreButton = document.getElementById('returnsMore');
+  const query = document.getElementById('returnsQuery').value.trim();
+  if (!more && !RETURNS_LIST.items.length) list.innerHTML = '<div class="empty-cell">Loading returns…</div>';
+  moreButton.disabled = true;
+  runPPMS('getReturns', [{ query: query, offset: more ? RETURNS_LIST.nextOffset : 0 }], data => {
+    if (request !== returnsRequest) return; // a newer search has started
+    const known = new Set(more ? RETURNS_LIST.items.map(r => r.returnId) : []);
+    const items = (more ? RETURNS_LIST.items : []).concat(data.items.filter(r => !known.has(r.returnId))); // a return saved meanwhile moves the pages
+    RETURNS_LIST = { items: items, nextOffset: data.nextOffset, hasMore: data.hasMore, query: query, stale: false };
+    rememberPackages(items.map(r => ({ packageId: r.returnId, orderId: r.orderId, platform: r.platform, photoCount: r.photoCount, videoCount: r.videoCount })));
+    list.innerHTML = items.length ? items.map(returnRowHtml).join('') : `<div class="empty-cell">${query ? 'No return with this Order ID.' : 'No returns yet.'}</div>`;
+    moreButton.disabled = false;
+    moreButton.classList.toggle('hidden', !data.hasMore);
+  }, error => {
+    if (request !== returnsRequest || !PPMS_USER) return;
+    moreButton.disabled = false;
+    if (!RETURNS_LIST.items.length) list.innerHTML = '<div class="empty-cell">Returns could not be loaded. <button type="button" class="link-button" onclick="loadReturns()">Try again</button></div>';
+    else showToastError(error);
+  });
+}
+
+function removeSavedReturn(returnId) {
+  if (!confirm('Remove this return? It will no longer show in PPMS. Its photos stay in Google Drive.')) return;
+  runPPMS('removeReturn', [returnId], () => {
+    showToast('Return removed.', 'success');
+    RETURNS_LIST.stale = true;
+    if (isReturnId(activePackageId)) navigate(detailsBackPage, { back: true }); // there is no package to go on showing
+    else openPackage(activePackageId);
+  });
+}
+function isReturnId(id) { return /^RET-/.test(String(id || '')); }
 </script>
 
 </body>
