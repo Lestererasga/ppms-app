@@ -1426,6 +1426,58 @@ a.btn,a.btn:hover,a.btn:focus{text-decoration:none}
 .check-row-item small{display:block;margin-top:2px;font-size:12.5px;color:#56637a}
 .check-row-item .btn{flex:none}
 @media(max-width:700px){.field textarea{font-size:16px}.check-panel > .btn{min-height:52px;font-size:15px}.check-actions .btn{flex:1 1 auto}}
+/* ---------- Clearer lists and package page (2026-12): larger small text, names, loading placeholders ---------- */
+.stat-card .stat-label{font-size:12.5px;color:#475467}
+.stat-card .stat-foot{font-size:12px;color:#667085}
+.stat-icon svg{width:18px;height:18px}
+.stat-card:after{display:none}
+.platform-row-top{font-size:13.5px;color:#475467}
+button.recent-item{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 6px;border-bottom:1px solid #edf0f5;border-radius:10px;cursor:pointer}
+button.recent-item:last-child{border-bottom:0}
+button.recent-item:hover{background:#f7f9fd}
+button.recent-item:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+.recent-main{display:block}
+.recent-main strong{font-size:14.5px;color:#1d2939}
+.recent-main small{font-size:12.5px;color:#667085;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recent-item .result-card-chevron{flex:none}
+.cell-note{display:block;margin-top:2px;font-size:12px;color:#667085}
+.result-card-person{color:#475467;font-weight:600;overflow-wrap:anywhere}
+.log-meta b{color:#344054;font-weight:650}
+
+.detail-info small{font-size:11px;color:#667085}
+.detail-info strong{font-size:14px;color:#1d2939}
+.detail-info{grid-template-columns:repeat(2,minmax(0,1fr))}
+.detail-info .detail-packer,.detail-info .detail-order{grid-column:1/-1;display:flex;align-items:center;gap:12px}
+.detail-info .detail-order{justify-content:space-between}
+.detail-info .detail-order .btn{flex:none;min-height:40px}
+.detail-packer strong{display:block;font-size:16px}
+.detail-email{display:block;margin-top:2px;font-size:12.5px;color:#667085;overflow-wrap:anywhere}
+.person-avatar{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);font-size:17px;font-weight:750}
+.media-tile strong{font-size:14px;color:#1d2939}
+.media-tile small{font-size:12px;color:#667085}
+.media-tile .media-file{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8a94a6}
+.media-tile .btn{margin-top:9px;min-height:40px}
+.private-image-wrap small{font-size:12px;color:#667085}
+.file-pick{cursor:pointer;min-height:48px;justify-content:center;overflow:hidden}
+.file-pick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.add-media-form{position:relative}
+.add-media-form .file-input{width:1px;padding:0;border:0}
+.file-input:focus-visible + .btn{outline:2px solid var(--primary);outline-offset:2px}
+
+.repository-panel{position:relative}
+.repository-panel .table-wrap,.repository-panel .result-cards{transition:opacity .15s ease}
+.repository-panel.is-updating .table-wrap,.repository-panel.is-updating .result-cards{opacity:.45;pointer-events:none}
+.repository-panel.is-updating::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--primary),transparent);background-size:40% 100%;background-repeat:no-repeat;animation:listProgress 1.1s linear infinite}
+@keyframes listProgress{from{background-position:-60% 0}to{background-position:160% 0}}
+.skeleton{border-radius:14px;background:linear-gradient(100deg,#eef1f6 30%,#f8fafc 50%,#eef1f6 70%);background-size:220% 100%;animation:skeletonShine 1.3s linear infinite}
+@keyframes skeletonShine{from{background-position:120% 0}to{background-position:-100% 0}}
+.skeleton-card{height:102px}
+.skeleton-tile{height:210px}
+@media(max-width:700px){
+  .detail-info small{font-size:11.5px}
+  .detail-info strong{font-size:14.5px}
+  .detail-packer strong{font-size:16.5px}
+}
 </style>
 
 </head>
@@ -1537,7 +1589,7 @@ a.btn,a.btn:hover,a.btn:focus{text-decoration:none}
         <div class="stats-grid" id="dashboardCards"></div>
         <div class="content-grid">
           <div class="panel"><div class="panel-head"><div><div class="panel-kicker">CHANNEL PERFORMANCE</div><h3>Packages by platform</h3><p>Package records grouped by sales channel</p></div><span class="panel-head-icon"><svg><use href="#i-chart"/></svg></span></div><div id="platformStats" class="platform-stats"></div></div>
-          <div class="panel"><div class="panel-head"><div><div class="panel-kicker">LATEST ACTIVITY</div><h3>Recent uploads</h3><p>Most recently added package records</p></div><button class="btn btn-quiet btn-sm" onclick="navigate('repository')">View repository <span>→</span></button></div><div id="recentUploads" class="recent-list"></div></div>
+          <div class="panel"><div class="panel-head"><div><div class="panel-kicker">LATEST ACTIVITY</div><h3>Recent uploads</h3><p>Tap an order to open its photos</p></div><button class="btn btn-quiet btn-sm" onclick="navigate('repository')">View all <span>→</span></button></div><div id="recentUploads" class="recent-list"></div></div>
         </div>
       </section>
 
@@ -1618,7 +1670,7 @@ a.btn,a.btn:hover,a.btn:focus{text-decoration:none}
 
       <section class="page" id="page-repository">
         <div class="page-intro"><div class="eyebrow">PACKAGE LIBRARY</div><h2>Package repository</h2><p>Search and retrieve package media using an Order ID or Order Number.</p></div>
-        <div class="panel repository-panel">
+        <div class="panel repository-panel" id="repositoryPanel">
           <div class="repository-toolbar"><div class="search-box"><svg><use href="#i-search"/></svg><input id="searchQuery" type="text" placeholder="Enter or scan an Order ID…" onkeydown="if(event.key==='Enter'){event.preventDefault();loadRepository(1)}"><button onclick="clearSearch()" aria-label="Clear search">×</button></div><select id="filterPlatform" onchange="loadRepository(1)"><option value="All">All platforms</option><option>Shopee</option><option>Lazada</option><option>TikTok Shop</option><option>Website</option></select><select id="filterStatus" data-role="Administrator,Warehouse Supervisor" onchange="loadRepository(1)" aria-label="Package status"><option value="ACTIVE">Active only</option><option value="ARCHIVED">Archived only</option><option value="ALL">All statuses</option></select><select id="repoRange" onchange="onRepositoryDateChange()" aria-label="Upload date"><option value="any">Any date</option><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="7d">Last 7 days</option><option value="30d">Last 30 days</option><option value="month">This month</option><option value="lastmonth">Last month</option><option value="custom">Custom dates…</option></select><button class="btn btn-primary" onclick="loadRepository(1)"><svg class="btn-icon"><use href="#i-search"/></svg> Search</button></div>
           <div id="repoCustomDates" class="date-range-row hidden"><label>From<input type="date" id="repoDateFrom" onchange="loadRepository(1)"></label><label>To<input type="date" id="repoDateTo" onchange="loadRepository(1)"></label></div>
           <div class="repository-resultbar"><div id="repositoryRangeNote" class="range-note" role="status"></div><button type="button" class="btn btn-light btn-sm export-csv-btn" id="exportCsvBtn" data-role="Administrator,Warehouse Supervisor" onclick="exportRepositoryCsv()"><svg class="btn-icon"><use href="#i-download"/></svg><span>Export CSV</span></button></div>
@@ -1631,7 +1683,7 @@ a.btn,a.btn:hover,a.btn:focus{text-decoration:none}
       </section>
 
       <section class="page" id="page-details">
-        <div class="page-intro details-intro"><button class="btn btn-secondary btn-sm" id="detailsBack" onclick="navigate(detailsBackPage)">← Back to repository</button><div><div class="eyebrow">PACKAGE RECORD</div><h2 id="detailHeading">Package details</h2><p id="detailSubheading"></p></div></div>
+        <div class="page-intro details-intro"><button class="btn btn-secondary btn-sm" id="detailsBack" onclick="navigate(detailsBackPage, { back: true })">← Back to repository</button><div><div class="eyebrow">PACKAGE RECORD</div><h2 id="detailHeading">Package details</h2><p id="detailSubheading"></p></div></div>
         <div id="packageDetailContent"></div>
       </section>
 
@@ -1765,7 +1817,7 @@ a.btn,a.btn:hover,a.btn:focus{text-decoration:none}
     </div>
   </div>
   <div id="toastHost" class="toast-host"></div>
-  <script>window.PPMS_HOSTED = Object.freeze({"apiUrl":"https://script.google.com/macros/s/AKfycbwIgmKnEBVebh2EAv19Ai1fv5XA7WWg9X72YHg-ZvNV_1P0Bjz8v_GlZ7AnS1p8Kuo4xQ/exec","api":1,"build":"2026-12-29 00:17 UTC 69c2fa1"});</script>
+  <script>window.PPMS_HOSTED = Object.freeze({"apiUrl":"https://script.google.com/macros/s/AKfycbwIgmKnEBVebh2EAv19Ai1fv5XA7WWg9X72YHg-ZvNV_1P0Bjz8v_GlZ7AnS1p8Kuo4xQ/exec","api":1,"build":"2026-12-29 00:58 UTC 189040d"});</script>
 <script>
 let PPMS_USER = null;
 let PPMS_PLATFORMS = [];
@@ -1785,6 +1837,10 @@ let PPMS_PHOTO_REQUEST = null;
 // Repository search: 'auto' finds the exact Order ID first; 'partial' lists every Order ID containing the text.
 let repositoryMatchMode = 'auto';
 let repositoryLastQuery = '';
+let repositoryShown = false;   // a list is on screen, so a new search only dims it until its answer arrives
+let repositoryStale = false;   // a package changed since the list was read
+let knownPackages = {};        // packages listed so far, by ID: shown at once while the rest of a package loads
+let pageScroll = {};           // how far down each page was when a package was opened from it
 let repositoryRequest = 0; // number of the newest search; slower answers to older ones are ignored
 let reportRequest = 0;     // the same for Reports
 // Photo previews: small copies made at upload; the full photo loads when someone taps a tile.
@@ -2037,6 +2093,7 @@ function clearLocalSession() {
   PPMS_QUEUE_OTHERS = 0;
   renderUploadQueue();
   resetOrderCheck();
+  resetRepositoryList();
 }
 
 function showAuthScreen(mode, message, messageType) {
@@ -2185,6 +2242,7 @@ function navigate(page, options) {
   if (page === 'logs' && !['Administrator','Warehouse Supervisor'].includes(PPMS_USER.role)) return;
   if (page === 'ordercheck' && !PPMS_CHECK_ROLES.includes(PPMS_USER.role)) return;
   if (page === 'users' && PPMS_USER.role !== 'Administrator') return;
+  const back = !!(options && options.back); // returning from a package: the page as it was left
   currentPage = page;
   closePhotoViewer();
   document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
@@ -2209,7 +2267,7 @@ function navigate(page, options) {
   closeSidebar();
   if (page !== 'upload') { stopMobileBarcodeScan(); closeFastCapture(true); }
   if (page === 'dashboard' && !(options && options.skipLoad)) refreshDashboard();
-  if (page === 'repository') loadRepository(1);
+  if (page === 'repository' && !(back && repositoryShown && !repositoryStale)) loadRepository(back ? repositoryPage : 1);
   if (page === 'reports') loadReports();
   if (page === 'users') loadUsers();
   if (page === 'logs') loadLogs();
@@ -2219,6 +2277,7 @@ function navigate(page, options) {
       if (order) order.focus({ preventScroll: true });
     }, 120);
   }
+  window.scrollTo({ top: back ? pageScroll[page] || 0 : 0, behavior: 'instant' });
 }
 
 function setPlatform(platform) {
@@ -2256,17 +2315,18 @@ function refreshDashboard() {
 function renderDashboard(stats) {
   stats = stats || {};
   const cards = [
-    ['Total packages', stats.totalPackages || 0, '▣', 'All active package records'],
-    ['Photos uploaded', stats.totalPhotos || 0, '▧', 'Primary and additional photos'],
-    ['Product videos', stats.totalVideos || 0, '▶', 'Optional video attachments'],
-    ["Today's uploads", stats.todayUploads || 0, '↥', 'Packages created today']
+    ["Today's uploads", stats.todayUploads || 0, 'i-upload', 'Packages saved today'],
+    ['Total packages', stats.totalPackages || 0, 'i-archive', 'Not counting archived'],
+    ['Photos', stats.totalPhotos || 0, 'i-photo', 'All package photos'],
+    ['Videos', stats.totalVideos || 0, 'i-video', 'All package videos']
   ];
-  document.getElementById('dashboardCards').innerHTML = cards.map(c => `<div class="stat-card"><span class="stat-icon">${c[2]}</span><div class="stat-label">${escapeHtml(c[0])}</div><div class="stat-value">${Number(c[1]).toLocaleString()}</div><div class="stat-foot">${escapeHtml(c[3])}</div></div>`).join('');
+  document.getElementById('dashboardCards').innerHTML = cards.map(c => `<div class="stat-card"><span class="stat-icon"><svg aria-hidden="true"><use href="#${c[2]}"/></svg></span><div class="stat-label">${escapeHtml(c[0])}</div><div class="stat-value">${Number(c[1]).toLocaleString()}</div><div class="stat-foot">${escapeHtml(c[3])}</div></div>`).join('');
   const platforms = stats.byPlatform || {};
   const max = Math.max(1, ...Object.values(platforms).map(Number));
-  document.getElementById('platformStats').innerHTML = PPMS_PLATFORMS.map(p => `<div><div class="platform-row-top"><span>${escapeHtml(p)}</span><span>${Number(platforms[p] || 0)}</span></div><div class="bar-track"><div class="bar-fill ${platformBrandClass(p)}" style="width:${(Number(platforms[p] || 0) / max * 100)}%"></div></div></div>`).join('');
+  document.getElementById('platformStats').innerHTML = PPMS_PLATFORMS.map(p => `<div><div class="platform-row-top"><span>${escapeHtml(p)}</span><span>${Number(platforms[p] || 0).toLocaleString()}</span></div><div class="bar-track"><div class="bar-fill ${platformBrandClass(p)}" style="width:${(Number(platforms[p] || 0) / max * 100)}%"></div></div></div>`).join('');
   const recent = stats.recent || [];
-  document.getElementById('recentUploads').innerHTML = recent.length ? recent.map(p => `<div class="recent-item"><div class="platform-chip ${platformBrandClass(p.platform)}">${platformInitial(p.platform)}</div><div class="recent-main"><strong>${escapeHtml(p.orderId)}</strong><small>${escapeHtml(p.platform)} · ${escapeHtml(formatDate(p.createdAt))}</small></div><span class="status-pill ${statusPillClass(p.status)}">${escapeHtml(p.status)}</span></div>`).join('') : '<div class="empty-cell">No package uploads yet.</div>';
+  rememberPackages(recent);
+  document.getElementById('recentUploads').innerHTML = recent.length ? recent.map(p => `<button type="button" class="recent-item" onclick="openPackage('${escapeAttr(p.packageId)}')"><span class="platform-chip ${platformBrandClass(p.platform)}">${platformInitial(p.platform)}</span><span class="recent-main"><strong>${escapeHtml(p.orderId)}</strong><small>${escapeHtml(formatShortDateTime(p.createdAt))} · ${escapeHtml(personLabel(p.createdByName, p.createdBy))}</small></span><span class="status-pill ${statusPillClass(p.status)}">${escapeHtml(p.status)}</span><svg class="result-card-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>`).join('') : '<div class="empty-cell">No package uploads yet.</div>';
 }
 
 /* ---------- Reading barcodes ----------
@@ -4946,26 +5006,69 @@ function loadRepository(page) {
   if (query !== repositoryLastQuery) repositoryMatchMode = 'auto'; // a new search starts exact-first again
   repositoryLastQuery = query;
   clearCsvExport(); // a file made for the previous filters would be misleading
-  document.getElementById('repositoryRows').innerHTML = '<tr><td colspan="7" class="empty-cell">Searching…</td></tr>';
-  setRepositoryCards('<div class="empty-cell">Searching…</div>');
+  setRepositoryBusy(true);
+  if (!repositoryShown) {
+    document.getElementById('repositoryRows').innerHTML = '<tr><td colspan="7" class="empty-cell">Searching…</td></tr>';
+    setRepositoryCards('<div class="skeleton skeleton-card"></div>'.repeat(4));
+  }
   const request = ++repositoryRequest;
   runPPMS('searchPackages', [Object.assign(currentRepositoryFilters(), { match: repositoryMatchMode })], data => {
     if (request !== repositoryRequest) return; // a newer search has started: its answer is the one to show
+    setRepositoryBusy(false);
+    repositoryShown = true;
+    repositoryStale = false;
+    repositoryPage = data.page || repositoryPage;
+    rememberPackages(data.items);
     renderSearchMatchNote(data, query);
     renderRepositoryRangeNote(data);
     repositoryPages = data.pages || 1;
-    document.getElementById('repositoryCount').textContent = `${data.total} package(s)`;
-    document.getElementById('pageLabel').textContent = `Page ${data.page} of ${data.pages}`;
+    document.getElementById('repositoryCount').textContent = `${Number(data.total).toLocaleString()} package${data.total === 1 ? '' : 's'}`;
+    document.getElementById('pageLabel').textContent = `Page ${Number(data.page).toLocaleString()} of ${Number(data.pages).toLocaleString()}`;
     document.getElementById('prevPage').disabled = data.page <= 1;
     document.getElementById('nextPage').disabled = data.page >= data.pages;
-    document.getElementById('repositoryRows').innerHTML = data.items.length ? data.items.map(p => `<tr><td data-label="Package"><button class="package-link" onclick="openPackage('${escapeAttr(p.packageId)}')">${escapeHtml(p.packageId)}</button></td><td data-label="Platform"><span class="platform-label"><i class="platform-dot ${platformBrandClass(p.platform)}" aria-hidden="true"></i>${escapeHtml(p.platform)}</span></td><td data-label="Order ID"><strong>${escapeHtml(p.orderId)}</strong></td><td data-label="Uploaded">${escapeHtml(formatDate(p.createdAt))}</td><td data-label="Media">${p.photoCount} photo(s) · ${p.videoCount} video(s)</td><td data-label="Status"><span class="status-pill ${statusPillClass(p.status)}">${escapeHtml(p.status)}</span></td><td data-label="Action"><button class="btn btn-light btn-sm" onclick="openPackage('${escapeAttr(p.packageId)}')">View package</button></td></tr>`).join('') : '<tr><td colspan="7" class="empty-cell">No matching packages found.</td></tr>';
+    document.getElementById('repositoryRows').innerHTML = data.items.length ? data.items.map(p => `<tr><td data-label="Package"><button class="package-link" onclick="openPackage('${escapeAttr(p.packageId)}')">${escapeHtml(p.packageId)}</button></td><td data-label="Platform"><span class="platform-label"><i class="platform-dot ${platformBrandClass(p.platform)}" aria-hidden="true"></i>${escapeHtml(p.platform)}</span></td><td data-label="Order ID"><strong>${escapeHtml(p.orderId)}</strong></td><td data-label="Uploaded">${escapeHtml(formatShortDateTime(p.createdAt))}<small class="cell-note">${escapeHtml(personLabel(p.createdByName, p.createdBy))}</small></td><td data-label="Media">${mediaCountText(p)}</td><td data-label="Status"><span class="status-pill ${statusPillClass(p.status)}">${escapeHtml(p.status)}</span></td><td data-label="Action"><button class="btn btn-light btn-sm" onclick="openPackage('${escapeAttr(p.packageId)}')">View package</button></td></tr>`).join('') : '<tr><td colspan="7" class="empty-cell">No matching packages found.</td></tr>';
     setRepositoryCards(data.items.length ? data.items.map(repositoryCardHtml).join('') : '<div class="empty-cell">No matching packages found.</div>');
   }, error => {
     if (request !== repositoryRequest) return;
+    setRepositoryBusy(false);
+    repositoryShown = false;
     document.getElementById('repositoryRows').innerHTML = '<tr><td colspan="7" class="empty-cell">Packages could not be loaded. Search again to retry.</td></tr>';
     setRepositoryCards('<div class="empty-cell">Packages could not be loaded. Search again to retry.</div>');
     showToastError(error); // runPPMS has already handled an expired session
   });
+}
+
+/** While a search runs, the previous list stays readable but can't be tapped. */
+function setRepositoryBusy(busy) {
+  const panel = document.getElementById('repositoryPanel');
+  panel.classList.toggle('is-updating', busy);
+  panel.setAttribute('aria-busy', busy ? 'true' : 'false');
+  if (busy) document.getElementById('repositoryCount').textContent = 'Searching…';
+}
+
+/** Signing out: the next employee on this phone must not see this one's list. */
+function resetRepositoryList() {
+  repositoryRequest++; // an answer still on its way is ignored
+  repositoryShown = false;
+  repositoryStale = false;
+  knownPackages = {};
+  pageScroll = {};
+  setRepositoryBusy(false);
+  document.getElementById('repositoryRows').innerHTML = '';
+  setRepositoryCards('');
+  document.getElementById('recentUploads').innerHTML = '';
+  document.getElementById('packageDetailContent').innerHTML = '';
+}
+
+function rememberPackages(items) { (items || []).forEach(p => { knownPackages[p.packageId] = p; }); }
+
+/** An employee's full name, or their email if they are no longer in the employee list. */
+function personLabel(name, email) { return String(name || '').trim() || String(email || '').trim() || '—'; }
+
+/** "2 photos · 1 video" */
+function mediaCountText(p) {
+  const count = (n, word) => `${Number(n) || 0} ${word}${Number(n) === 1 ? '' : 's'}`;
+  return count(p.photoCount, 'photo') + (Number(p.videoCount) ? ' · ' + count(p.videoCount, 'video') : '');
 }
 
 function setRepositoryCards(html) {
@@ -4979,7 +5082,7 @@ function repositoryCardHtml(p) {
   return `<button type="button" class="result-card ${platformBrandClass(p.platform)}" onclick="openPackage('${escapeAttr(p.packageId)}')">
     <span class="result-card-main"><span class="result-card-label">Order ID</span><strong class="result-card-order">${escapeHtml(p.orderId)}</strong>
       <span class="result-card-meta"><span class="platform-label"><i class="platform-dot ${platformBrandClass(p.platform)}" aria-hidden="true"></i>${escapeHtml(p.platform)}</span><span>${escapeHtml(when)}</span></span>
-      <span class="result-card-media"><span><svg><use href="#i-photo"/></svg>${Number(p.photoCount) || 0}</span><span><svg><use href="#i-video"/></svg>${Number(p.videoCount) || 0}</span><span class="result-card-id">${escapeHtml(p.packageId)}</span></span></span>
+      <span class="result-card-media"><span><svg><use href="#i-photo"/></svg>${Number(p.photoCount) || 0}</span><span><svg><use href="#i-video"/></svg>${Number(p.videoCount) || 0}</span><span class="result-card-person">${escapeHtml(personLabel(p.createdByName, p.createdBy))}</span></span></span>
     <span class="result-card-side"><span class="status-pill ${statusPillClass(p.status)}">${escapeHtml(p.status)}</span><svg class="result-card-chevron"><use href="#i-chevron"/></svg></span>
   </button>`;
 }
@@ -5026,18 +5129,42 @@ function statusPillClass(status) {
   return 'status-pending';
 }
 
+const PPMS_BACK_LABELS = { dashboard: 'Back to dashboard', upload: 'Back to upload', ordercheck: 'Back to the check', repository: 'Back to repository' };
 let detailsBackPage = 'repository';
-function openPackage(packageId, from) {
-  // A package opened from the missing-photo check goes back there; reloading the same package keeps its way back.
-  if (from || packageId !== activePackageId || currentPage !== 'details') detailsBackPage = from || 'repository';
-  document.getElementById('detailsBack').textContent = detailsBackPage === 'ordercheck' ? '← Back to the check' : '← Back to repository';
+function openPackage(packageId) {
+  // Back returns to the page the package was opened from, as it was; reloading the same package keeps its way back.
+  if (currentPage !== 'details') {
+    detailsBackPage = PPMS_BACK_LABELS[currentPage] ? currentPage : 'repository';
+    pageScroll[currentPage] = window.scrollY;
+  }
+  document.getElementById('detailsBack').textContent = '← ' + PPMS_BACK_LABELS[detailsBackPage];
   releaseMediaObjectUrls();
   activePackageId = packageId;
   navigate('details');
-  document.getElementById('packageDetailContent').innerHTML = '<div class="panel">Loading package details…</div>';
+  const known = knownPackages[packageId];
+  renderDetailHeading(known || { packageId: packageId, orderId: 'Loading…' });
+  const tiles = '<div class="skeleton skeleton-tile"></div>'.repeat(Math.max(1, known ? Number(known.photoCount) + Number(known.videoCount) || 1 : 2));
+  document.getElementById('packageDetailContent').innerHTML = `<div class="panel" aria-busy="true"><div class="panel-head"><h3>Photos and video</h3></div><div class="media-gallery">${tiles}</div></div>`;
   // Ask for the photos at the same time as the details instead of after them.
   PPMS_PHOTO_REQUEST = { packageId: packageId, promise: requestPackagePhotos(packageId) };
-  runPPMS('getPackageDetails', [packageId], renderPackageDetails);
+  runPPMS('getPackageDetails', [packageId], renderPackageDetails, error => {
+    if (activePackageId !== packageId) return;
+    document.getElementById('packageDetailContent').innerHTML = `<div class="panel"><p class="muted">This package could not be loaded.</p><button type="button" class="btn btn-primary" onclick="openPackage('${escapeAttr(packageId)}')">Try again</button></div>`;
+    showToastError(error);
+  });
+}
+
+function renderDetailHeading(p) {
+  document.getElementById('detailHeading').textContent = p.orderId;
+  const platform = p.platform ? `<span class="platform-label"><i class="platform-dot ${platformBrandClass(p.platform)}" aria-hidden="true"></i>${escapeHtml(p.platform)}</span>` : '';
+  const status = p.status ? `<span class="status-pill ${statusPillClass(p.status)}">${escapeHtml(p.status)}</span>` : '';
+  document.getElementById('detailSubheading').innerHTML = platform + `<span>${escapeHtml(p.packageId)}</span>` + status;
+}
+
+const PPMS_MEDIA_SLOTS = [['PRIMARY', 'Primary photo'], ['ADDITIONAL_02', 'Photo 2'], ['ADDITIONAL_03', 'Photo 3'], ['ADDITIONAL_04', 'Photo 4'], ['ADDITIONAL_05', 'Photo 5'], ['PRODUCT_VIDEO', 'Product video']];
+function mediaSlotLabel(role) {
+  const slot = PPMS_MEDIA_SLOTS.find(s => s[0] === role);
+  return slot ? slot[1] : String(role || 'Photo').replace(/_/g, ' ');
 }
 
 function requestPackagePhotos(packageId) {
@@ -5055,8 +5182,7 @@ function renderPackageDetails(pkg) {
   if (activePackageId && pkg.packageId !== activePackageId) return;
   activePackageRecord = { orderId: pkg.orderId, platform: pkg.platform };
   clearProofDownload();
-  document.getElementById('detailHeading').textContent = pkg.orderId;
-  document.getElementById('detailSubheading').innerHTML = `<span class="platform-label"><i class="platform-dot ${platformBrandClass(pkg.platform)}" aria-hidden="true"></i>${escapeHtml(pkg.platform)}</span><span>${escapeHtml(pkg.packageId)}</span><span class="status-pill ${statusPillClass(pkg.status)}">${escapeHtml(pkg.status)}</span>`;
+  renderDetailHeading(pkg);
   const media = pkg.media || [];
   PPMS_CURRENT_MEDIA = media;
   const isArchived = pkg.status === 'ARCHIVED';
@@ -5070,13 +5196,17 @@ function renderPackageDetails(pkg) {
     const visual = !canPreview
       ? `<div class="private-image-wrap"><small>Preview hidden while the package is archived.</small></div>`
       : isVideo
-      ? `<div class="private-video-wrap"><video class="video-preview hidden" id="private-video-${mediaKey}" controls playsinline preload="none"></video><button class="btn btn-secondary private-video-load" type="button" onclick="loadPackageVideo('${fileId}','${mediaKey}',this)">Load video preview</button></div>`
-      : `<div class="private-image-wrap"><button type="button" class="photo-open" onclick="openPhotoViewer('${mediaKey}')" aria-label="Open the full-size ${escapeAttr(m.mediaRole.replace(/_/g,' ').toLowerCase())} photo"><img class="private-image" id="private-image-${mediaKey}" alt="${escapeAttr(m.mediaRole.replace(/_/g,' '))}" loading="lazy"></button><small id="private-image-status-${mediaKey}">Loading secure preview…</small></div>`;
+      ? `<div class="private-video-wrap"><video class="video-preview hidden" id="private-video-${mediaKey}" controls playsinline preload="none"></video><button class="btn btn-secondary private-video-load" type="button" onclick="loadPackageVideo('${fileId}','${mediaKey}',this)">Load video</button></div>`
+      : `<div class="private-image-wrap"><button type="button" class="photo-open" onclick="openPhotoViewer('${mediaKey}')" aria-label="Open full size: ${escapeAttr(mediaSlotLabel(m.mediaRole))}"><img class="private-image" id="private-image-${mediaKey}" alt="${escapeAttr(mediaSlotLabel(m.mediaRole))}" loading="lazy"></button><small id="private-image-status-${mediaKey}">Loading photo…</small></div>`;
     // Changes to an archived package wait until it is restored.
-    const remove = PPMS_USER.role === 'Administrator' && !isArchived ? `<button class="btn btn-light btn-sm" type="button" onclick="deactivatePackageMedia('${mediaKey}')">Remove slot</button>` : '';
-    return `<div class="media-tile">${visual}<strong>${escapeHtml(m.mediaRole.replace(/_/g,' '))}</strong><small>${escapeHtml(m.filename)} · ${formatBytes(m.fileSize)}</small><small>${escapeHtml(formatDate(m.uploadedAt))}</small>${remove}</div>`;
-  }).join('') : '<div class="empty-cell">No completed media files.</div>';
+    const remove = PPMS_USER.role === 'Administrator' && !isArchived ? `<button class="btn btn-light btn-sm" type="button" onclick="deactivatePackageMedia('${mediaKey}')">Remove</button>` : '';
+    // Who added it is only news when it wasn't the packer.
+    const addedBy = m.uploadedBy && m.uploadedBy !== pkg.createdBy ? `<small>Added by ${escapeHtml(personLabel(m.uploadedByName, m.uploadedBy))}</small>` : '';
+    return `<div class="media-tile">${visual}<strong>${escapeHtml(mediaSlotLabel(m.mediaRole))}</strong><small>${escapeHtml(formatShortDateTime(m.uploadedAt))} · ${formatBytes(m.fileSize)}</small>${addedBy}<small class="media-file" title="${escapeAttr(m.filename)}">${escapeHtml(m.filename)}</small>${remove}</div>`;
+  }).join('') : '<div class="empty-cell">No photos or video saved yet.</div>';
   const canUpload = PPMS_UPLOAD_ROLES.includes(PPMS_USER.role) && !isArchived;
+  const emptySlots = PPMS_MEDIA_SLOTS.filter(slot => !media.some(m => m.mediaRole === slot[0])); // the server refuses a filled one
+  const packer = personLabel(pkg.createdByName, pkg.createdBy);
   const packageIdAttr = escapeAttr(pkg.packageId);
   const archivedNotice = isArchived
     ? `<div class="panel archived-notice"><strong>Archived package</strong><p class="muted">${canManage
@@ -5089,15 +5219,15 @@ function renderPackageDetails(pkg) {
       : `<div class="panel"><h3>Package actions</h3><p class="muted">Archive this package to remove it from the default repository results. You can restore it later.</p><button class="btn btn-light" type="button" onclick="archiveCurrentPackage('${packageIdAttr}')">Archive package</button></div>`;
   document.getElementById('packageDetailContent').innerHTML = `
     <div class="detail-grid"><div>
-      <div class="panel"><div class="panel-head"><div><h3>Package media</h3><p>${pkg.photoCount} photo(s) · ${pkg.videoCount} video(s)</p></div></div><div class="media-gallery">${gallery}</div></div>
-      <div class="panel"><div class="panel-head"><div><h3>Package information</h3><p>Order and storage details</p></div><span class="status-pill ${statusPillClass(pkg.status)}">${escapeHtml(pkg.status)}</span></div>
-        <div class="detail-info"><div><small>Platform</small><strong><i class="platform-dot ${platformBrandClass(pkg.platform)}" aria-hidden="true"></i>${escapeHtml(pkg.platform)}</strong></div><div><small>Order ID</small><strong>${escapeHtml(pkg.orderId)}</strong></div><div><small>Package ID</small><strong>${escapeHtml(pkg.packageId)}</strong></div><div><small>Created</small><strong>${escapeHtml(formatDate(pkg.createdAt))}</strong></div><div><small>Created by</small><strong>${escapeHtml(pkg.createdBy)}</strong></div><div><small>Drive folder</small><strong>${escapeHtml(pkg.storageYear + '/' + pkg.storageDate)}</strong></div></div>
+      <div class="panel"><div class="panel-head"><div><h3>Photos and video</h3><p>${mediaCountText(pkg)}</p></div></div><div class="media-gallery">${gallery}</div></div>
+      <div class="panel"><div class="panel-head"><div><h3>Package information</h3></div></div>
+        <div class="detail-info"><div class="detail-packer"><span class="person-avatar" aria-hidden="true">${escapeHtml(packer.charAt(0).toUpperCase())}</span><span><small>Packed by</small><strong>${escapeHtml(packer)}</strong>${pkg.createdBy && packer !== pkg.createdBy ? `<span class="detail-email">${escapeHtml(pkg.createdBy)}</span>` : ''}</span></div><div class="detail-order"><span><small>Order ID</small><strong>${escapeHtml(pkg.orderId)}</strong></span><button type="button" class="btn btn-light btn-sm" onclick="copyText(activePackageRecord.orderId, 'Order ID copied.')">Copy</button></div><div><small>Platform</small><strong><i class="platform-dot ${platformBrandClass(pkg.platform)}" aria-hidden="true"></i>${escapeHtml(pkg.platform)}</strong></div><div><small>Packed on</small><strong>${escapeHtml(formatShortDateTime(pkg.createdAt))}</strong></div><div><small>Package ID</small><strong>${escapeHtml(pkg.packageId)}</strong></div><div><small>Drive folder</small><strong>${escapeHtml(pkg.storageYear + '/' + pkg.storageDate)}</strong></div></div>
       </div>
     </div>
     <div>
       ${archivedNotice}
       ${canPreview ? proofPanelHtml(pkg) : ''}
-      ${canUpload ? `<div class="panel"><div class="panel-head"><div><h3>Add missing media</h3><p>Upload an empty slot to this package.</p></div></div><form id="addMediaForm" class="add-media-form" onsubmit="submitAdditionalMedia(event)"><input type="hidden" name="sessionToken" value=""><input type="hidden" name="packageId" value="${escapeAttr(pkg.packageId)}"><input type="hidden" name="videoDuration" id="additionalVideoDuration" value=""><input type="file" class="hidden" name="mediaThumb" id="additionalMediaThumb" tabindex="-1" aria-hidden="true"><select name="mediaRole" id="additionalRole"><option value="PRIMARY">Primary photo (retry)</option><option value="ADDITIONAL_02">Additional photo 2</option><option value="ADDITIONAL_03">Additional photo 3</option><option value="ADDITIONAL_04">Additional photo 4</option><option value="ADDITIONAL_05">Additional photo 5</option><option value="PRODUCT_VIDEO">Product video</option></select><input type="file" name="mediaFile" id="additionalMediaFile" accept="image/jpeg,image/png,video/mp4,video/quicktime" required><button class="btn btn-primary" type="submit" id="addMediaBtn">Upload media</button><div id="additionalResult" class="inline-result hidden"></div></form></div>` : ''}
+      ${canUpload && emptySlots.length ? `<div class="panel"><div class="panel-head"><div><h3>Add a photo or video</h3><p>A package can have 5 photos and 1 video.</p></div></div><form id="addMediaForm" class="add-media-form" onsubmit="submitAdditionalMedia(event)"><input type="hidden" name="sessionToken" value=""><input type="hidden" name="packageId" value="${escapeAttr(pkg.packageId)}"><input type="hidden" name="videoDuration" id="additionalVideoDuration" value=""><input type="file" class="hidden" name="mediaThumb" id="additionalMediaThumb" tabindex="-1" aria-hidden="true"><select name="mediaRole" id="additionalRole" aria-label="Save as">${emptySlots.map(slot => `<option value="${slot[0]}">${slot[1]}</option>`).join('')}</select><label class="btn btn-secondary file-pick" for="additionalMediaFile"><svg class="btn-icon" aria-hidden="true"><use href="#i-camera"/></svg><span id="additionalMediaName">Choose a photo or video</span></label><input class="file-input" type="file" name="mediaFile" id="additionalMediaFile" accept="image/jpeg,image/png,video/mp4,video/quicktime" onchange="onAdditionalFileChosen(this)"><button class="btn btn-primary" type="submit" id="addMediaBtn" disabled>Upload</button><div id="additionalResult" class="inline-result hidden"></div></form></div>` : ''}
       ${actionsPanel}
     </div></div>`;
   if (canPreview) loadPackagePhotos(pkg.packageId, media.filter(m => m.mediaType === 'PHOTO'));
@@ -5327,7 +5457,7 @@ function showPackageImage(media, blob, isFull) {
   PPMS_MEDIA_OBJECT_URLS.push(url);
   PPMS_PHOTO_VIEW[media.mediaId] = { url: url, full: isFull !== false };
   image.src = url;
-  setPackageImageStatus(media, isFull === false ? 'Preview · tap for full size' : 'Private preview · tap to enlarge');
+  setPackageImageStatus(media, 'Tap to enlarge');
 }
 
 /** Full-size photo on top of the page. Uses the photo already loaded, or fetches it. */
@@ -5337,7 +5467,7 @@ async function openPhotoViewer(mediaId) {
   const status = document.getElementById('photoViewerStatus');
   if (!viewer || !image) return;
   const media = PPMS_CURRENT_MEDIA.find(m => m.mediaId === mediaId) || { mediaId: mediaId, mediaRole: 'PHOTO', filename: '' };
-  const label = String(media.mediaRole || 'PHOTO').replace(/_/g, ' ');
+  const label = mediaSlotLabel(media.mediaRole);
   viewer.dataset.mediaId = mediaId;
   document.getElementById('photoViewerTitle').textContent = label + (media.filename ? ' · ' + media.filename : '');
   image.alt = label;
@@ -5438,6 +5568,22 @@ async function loadPackageVideo(fileId, mediaId, button) {
   }
 }
 
+/** Shows the chosen file's name, and moves a video to the video slot (or a photo out of it). */
+function onAdditionalFileChosen(input) {
+  const file = input.files && input.files[0];
+  const role = document.getElementById('additionalRole');
+  document.getElementById('additionalMediaName').textContent = file ? file.name : 'Choose a photo or video';
+  document.getElementById('addMediaBtn').disabled = !file;
+  if (!file) return;
+  const isVideo = /^video\//.test(file.type);
+  if (isVideo === (role.value === 'PRODUCT_VIDEO')) return;
+  const slot = Array.from(role.options).find(o => (o.value === 'PRODUCT_VIDEO') === isVideo);
+  if (slot) { role.value = slot.value; return; }
+  showToast(isVideo ? 'This package already has a video.' : 'This package already has 5 photos.', 'error');
+  input.value = '';
+  onAdditionalFileChosen(input);
+}
+
 async function submitAdditionalMedia(event) {
   event.preventDefault();
   const form = document.getElementById('addMediaForm');
@@ -5480,13 +5626,14 @@ async function submitAdditionalMedia(event) {
     const out = document.getElementById('additionalResult');
     out.className = 'inline-result result-success'; out.textContent = result.message;
     showToast(result.message, 'success');
+    repositoryStale = true;
     openPackage(activePackageId);
   }).catch(err => { button.disabled = false; button.textContent = 'Upload media'; showToast(err.message, 'error'); });
 }
 
 function archiveCurrentPackage(packageId) {
   if (!confirm('Archive this package? It will be hidden from the default repository results. You can restore it later.')) return;
-  runPPMS('archivePackage', [packageId], () => { showToast('Package archived.', 'success'); navigate('repository'); });
+  runPPMS('archivePackage', [packageId], () => { showToast('Package archived.', 'success'); repositoryStale = true; navigate(detailsBackPage, { back: true }); });
 }
 
 function restoreCurrentPackage(packageId) {
@@ -5495,6 +5642,7 @@ function restoreCurrentPackage(packageId) {
   if (button) { button.disabled = true; button.textContent = 'Restoring…'; }
   runPPMS('restorePackage', [packageId], result => {
     showToast('Package restored' + (result && result.status ? ' (' + result.status + ').' : '.'), 'success');
+    repositoryStale = true;
     openPackage(packageId);
   }, error => {
     if (button) { button.disabled = false; button.textContent = 'Restore package'; }
@@ -5503,9 +5651,10 @@ function restoreCurrentPackage(packageId) {
 }
 
 function deactivatePackageMedia(mediaId) {
-  if (!confirm('Remove this media from the active package gallery? The Drive file will be retained for audit.')) return;
+  if (!confirm('Remove this file from the package? The original stays in Google Drive for audit.')) return;
   runPPMS('deactivateMedia', [mediaId], () => {
-    showToast('Media slot removed. You can now upload a replacement.', 'success');
+    showToast('Removed. You can now upload a replacement.', 'success');
+    repositoryStale = true;
     openPackage(activePackageId);
   });
 }
@@ -5760,7 +5909,7 @@ function visibleLogs() {
   const words = (document.getElementById('logsFilter').value || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (!words.length) return PPMS_LOGS.items;
   return PPMS_LOGS.items.filter(i => {
-    const text = [i.userEmail, i.action, logActionLabel(i.action), i.entityType, i.entityId, i.details, formatShortDateTime(i.timestamp)].join(' ').toLowerCase();
+    const text = [i.userName, i.userEmail, i.action, logActionLabel(i.action), i.entityType, i.entityId, i.details, formatShortDateTime(i.timestamp)].join(' ').toLowerCase();
     return words.every(w => text.includes(w));
   });
 }
@@ -5796,7 +5945,7 @@ function renderLogs() {
       const checked = selectable && PPMS_LOGS.selected.has(i.logId);
       const body = `<span class="log-icon ${logActionTone(i.action)}" aria-hidden="true">${escapeHtml(logActionLabel(i.action).charAt(0))}</span>
         <span class="log-body"><span class="log-top"><strong>${escapeHtml(logActionLabel(i.action))}</strong><time>${escapeHtml(time)}</time></span>
-          <span class="log-meta">${escapeHtml(i.userEmail || '—')}${record ? ' · ' + escapeHtml(record) : ''}</span>
+          <span class="log-meta"><b>${escapeHtml(personLabel(i.userName, i.userEmail))}</b>${i.userName ? ' · ' + escapeHtml(i.userEmail) : ''}${record ? ' · ' + escapeHtml(record) : ''}</span>
           ${i.details ? `<span class="log-details">${escapeHtml(i.details)}</span>` : ''}</span>`;
       if (selectable) {
         return header + `<label class="log-item selectable${checked ? ' selected' : ''}"><input type="checkbox" class="log-check" data-log-id="${escapeAttr(i.logId)}" ${checked ? 'checked' : ''} onchange="toggleLog(this)" aria-label="Select this entry">${body}</label>`;
@@ -5882,7 +6031,6 @@ function platformBrandClass(platform) {
 function platformInitial(platform) {
   return ({'Shopee':'S','Lazada':'L','TikTok Shop':'T','Website':'W'})[platform] || 'P';
 }
-function formatDate(value) { if (!value) return '—'; const d = new Date(value); return isNaN(d.getTime()) ? String(value) : d.toLocaleString(); }
 function formatBytes(bytes) {
   const n = Number(bytes || 0);
   if (n < 1024) return n + ' B';
@@ -6467,7 +6615,7 @@ function renderOrderResult(data) {
   const time = new Date(data.checkedAt);
   const checked = `${data.platform === 'All' ? 'All platforms' : data.platform} · checked ${isNaN(time) ? 'just now' : 'at ' + time.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
   const row = item => `<li class="check-row-item ${item.platform ? platformBrandClass(item.platform) : ''}"><div><strong>${escapeHtml(item.orderId)}</strong><small>${escapeHtml(orderResultText(item, data.platform))}</small></div>${
-    item.packageId ? `<button type="button" class="btn btn-light btn-sm" onclick="openPackage('${escapeAttr(item.packageId)}', 'ordercheck')">Open</button>` : ''}</li>`;
+    item.packageId ? `<button type="button" class="btn btn-light btn-sm" onclick="openPackage('${escapeAttr(item.packageId)}')">Open</button>` : ''}</li>`;
   const group = (name, items) => !items.length ? '' : `<h4>${escapeHtml(name)} <span>${items.length.toLocaleString()}</span></h4><ul class="check-list">${items.slice(0, PPMS_CHECK_SHOWN).map(row).join('')}</ul>${
     items.length > PPMS_CHECK_SHOWN ? `<p class="check-note">Showing the first ${PPMS_CHECK_SHOWN}. Download the CSV for all of them.</p>` : ''}`;
   const wrongList = !ok && !look.length && data.checked >= 5
@@ -6496,10 +6644,12 @@ function orderResultCsv(data) {
   return '\uFEFF' + lines.join('\r\n') + '\r\n';
 }
 
-async function copyMissingOrders() {
+function copyMissingOrders() {
   const items = ORDER_CHECK.result ? ORDER_CHECK.result.items.filter(i => i.result === 'missing' || i.result === 'nophotos') : [];
-  const text = items.map(i => i.orderId).join('\n');
-  if (!text) return;
+  if (items.length) copyText(items.map(i => i.orderId).join('\n'), `Copied ${orderCount(items.length)}.`, 'Copying is blocked here. Use Download CSV instead.');
+}
+
+async function copyText(text, done, blocked) {
   // The older way first: inside Google's page the browser blocks the newer one.
   const area = document.createElement('textarea');
   area.value = text;
@@ -6511,7 +6661,7 @@ async function copyMissingOrders() {
   try { copied = document.execCommand('copy'); } catch (ignored) {}
   area.remove();
   if (!copied) { try { await navigator.clipboard.writeText(text); copied = true; } catch (ignored) {} }
-  showToast(copied ? `Copied ${orderCount(items.length)}.` : 'Copying is blocked here. Use Download CSV instead.', copied ? 'success' : 'error');
+  showToast(copied ? done : blocked || 'Copying is blocked here. Press and hold the text to copy it.', copied ? 'success' : 'error');
 }
 </script>
 
